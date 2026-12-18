@@ -1,10 +1,18 @@
 #!/usr/bin/env python3
 """
-Two-way sync between Google Sheets ('規格總表') and the Car Comparison Web App.
+Two-way sync between Google Sheets ('規格總表'), Cloudflare Worker ('car-compare-api'),
+and the Car Comparison Web App (matching Tent-compare's latest automation workflow).
 
 Usage:
-  python3 scripts/sync.py push   # Push local site/data/cars.json -> Google Sheet '規格總表' (with formatting & =IMAGE())
-  python3 scripts/sync.py pull   # Pull latest rows from Google Sheet '規格總表' -> update web app & download new images
+  python3 scripts/sync.py push        # Push local site/data/cars.json -> Google Sheet '規格總表'
+  python3 scripts/sync.py pull        # Pull latest rows from Google Sheet '規格總表' -> update web app
+  python3 scripts/sync.py inbox       # List pending add-car requests from Cloudflare Worker KV
+  python3 scripts/sync.py mark-done <req_id> --car-id <id>
+  python3 scripts/sync.py notes       # List cloud-synced pros/cons notes
+  python3 scripts/sync.py delete-note <car_id> <note_id>
+  python3 scripts/sync.py fetch-page <url> [--out /tmp/page.html]
+  python3 scripts/sync.py download-image <url> --out <filename>
+  python3 scripts/sync.py add-car <json_path>
 """
 import argparse
 import hashlib
@@ -22,6 +30,37 @@ DATA_JSON = os.path.join(ROOT, "site", "data", "cars.json")
 DATA_JS = os.path.join(ROOT, "site", "data", "cars.js")
 IMG_DIR = os.path.join(ROOT, "site", "images")
 CONFIG_PATH = os.path.join(ROOT, ".sheet-config.json")
+WORKER_CONFIG_PATH = os.path.join(ROOT, ".worker-config.json")
+
+
+def load_worker_config():
+    url = os.environ.get("CAR_WORKER_URL", "").rstrip("/")
+    token = os.environ.get("CAR_WORKER_ADMIN_TOKEN", "")
+    if os.path.exists(WORKER_CONFIG_PATH):
+        with open(WORKER_CONFIG_PATH, "r", encoding="utf-8") as f:
+            cfg = json.load(f)
+            url = cfg.get("worker_url", url).rstrip("/")
+            token = cfg.get("admin_token", token)
+    if not url:
+        raise RuntimeError("Missing worker_url in .worker-config.json or CAR_WORKER_URL env var")
+    return url, token
+
+
+def worker_api(method, path, body=None, admin=False):
+    base, token = load_worker_config()
+    headers = {"User-Agent": "car-compare-sync/1.0"}
+    if admin:
+        if not token:
+            raise RuntimeError("Missing admin_token in .worker-config.json or CAR_WORKER_ADMIN_TOKEN")
+        headers["X-Admin-Token"] = token
+    data = None
+    if body is not None:
+        data = json.dumps(body).encode("utf-8")
+        headers["Content-Type"] = "application/json"
+    req = urllib.request.Request(f"{base}{path}", data=data, headers=headers, method=method)
+    with urllib.request.urlopen(req, timeout=20) as resp:
+        raw = resp.read().decode("utf-8")
+        return json.loads(raw) if raw else {}
 
 
 def load_sheet_config():
@@ -48,45 +87,49 @@ HEADERS = [
     "車身型式",                # 5  F
     "台灣總代理 / 經銷商",     # 6  G
     "產地",                    # 7  H
-    "外觀圖預覽",              # 8  I  -> =IF(AR2<>"",IMAGE(AR2),"")
-    "內裝圖預覽",              # 9  J  -> =IF(AS2<>"",IMAGE(AS2),"")
-    "建議售價 (萬)",           # 10 K
-    "建議售價明細",            # 11 L
-    "動力型式",                # 12 M
-    "引擎規格",                # 13 N
-    "排氣量 (c.c.)",           # 14 O
-    "最大馬力 (ps)",           # 15 P
-    "最大扭力 (kg-m)",         # 16 Q
-    "動力輸出明細",            # 17 R
-    "0-100 km/h (秒)",         # 18 S
-    "變速箱",                  # 19 T
-    "驅動方式",                # 20 U
-    "四輪驅動",                # 21 V
-    "平均油耗 (km/L)",         # 22 W
-    "油耗與能效等級",          # 23 X
-    "年度稅金合計 (元)",       # 24 Y
-    "稅金明細",                # 25 Z
-    "車長 (mm)",               # 26 AA
-    "車寬 (mm)",               # 27 AB
-    "車高 (mm)",               # 28 AC
-    "軸距 (mm)",               # 29 AD
-    "車身尺碼 (mm)",           # 30 AE
-    "空車重 (kg)",             # 31 AF
-    "最小迴轉半徑 (m)",        # 32 AG
-    "行李廂容積 (L)",          # 33 AH
-    "行李廂容積明細",          # 34 AI
-    "懸吊與煞車底盤",          # 35 AJ
-    "輪胎與鋁圈規格",          # 36 AK
-    "座艙與科技配備",          # 37 AL
-    "主被動安全與氣囊",        # 38 AM
-    "氣囊數",                  # 39 AN
-    "優點筆記",                # 40 AO
-    "缺點筆記",                # 41 AP
-    "補充說明",                # 42 AQ
-    "台灣總代理官方連結",      # 43 AR
-    "官方型錄 / 規配表連結",   # 44 AS
-    "外觀圖網址",              # 45 AT
-    "內裝圖網址",              # 46 AU
+    "推薦人",                  # 8  I
+    "外觀圖預覽",              # 9  J  -> =IF(EXT_COL<>"",IMAGE(EXT_COL),"")
+    "內裝圖預覽",              # 10 K  -> =IF(INT_COL<>"",IMAGE(INT_COL),"")
+    "建議售價 (萬)",           # 11 L
+    "建議售價明細",            # 12 M
+    "動力型式",                # 13 N
+    "引擎規格",                # 14 O
+    "排氣量 (c.c.)",           # 15 P
+    "最大馬力 (ps)",           # 16 Q
+    "最大扭力 (kg-m)",         # 17 R
+    "動力輸出明細",            # 18 S
+    "0-100 km/h (秒)",         # 19 T
+    "變速箱",                  # 20 U
+    "驅動方式",                # 21 V
+    "四輪驅動",                # 22 W
+    "電子懸吊",                # 23 X
+    "電子懸吊明細",            # 24 Y
+    "平均油耗 (km/L)",         # 25 Z
+    "油耗與能效等級",          # 26 AA
+    "年度稅金合計 (元)",       # 27 AB
+    "稅金明細",                # 28 AC
+    "車長 (mm)",               # 29 AD
+    "車寬 (mm)",               # 30 AE
+    "車高 (mm)",               # 31 AF
+    "軸距 (mm)",               # 32 AG
+    "車身尺碼 (mm)",           # 33 AH
+    "空車重 (kg)",             # 34 AI
+    "最小迴轉半徑 (m)",        # 35 AJ
+    "行李廂標準 (L)",          # 36 AK
+    "行李廂傾倒最大 (L)",      # 37 AL
+    "行李廂容積明細",          # 38 AM
+    "懸吊與煞車底盤",          # 39 AN
+    "輪胎與鋁圈規格",          # 40 AO
+    "座艙與科技配備",          # 41 AP
+    "主被動安全與氣囊",        # 42 AQ
+    "氣囊數",                  # 43 AR
+    "優點筆記",                # 44 AS
+    "缺點筆記",                # 45 AT
+    "補充說明",                # 46 AU
+    "台灣總代理官方連結",      # 47 AV
+    "官方型錄 / 規配表連結",   # 48 AW
+    "外觀圖網址",              # 49 AX
+    "內裝圖網址",              # 50 AY
 ]
 
 
@@ -104,6 +147,8 @@ def col_letter(idx):
 
 EXT_URL_COL = col_letter(HEADERS.index("外觀圖網址"))
 INT_URL_COL = col_letter(HEADERS.index("內裝圖網址"))
+EXT_IMG_IDX = HEADERS.index("外觀圖預覽")
+INT_IMG_IDX = HEADERS.index("內裝圖預覽")
 
 
 def run_gsheets(args):
@@ -129,6 +174,15 @@ def get_sheets_map():
     return result
 
 
+def adaptive_status_label(c):
+    code = c.get("adaptive_suspension_code")
+    if code == "standard" or c.get("has_adaptive_suspension"):
+        return f"標配（{c.get('adaptive_suspension_short', '電子懸吊').replace('標配 ', '')}）"
+    if code == "optional":
+        return c.get("adaptive_suspension_short") or "選配（非標配）"
+    return c.get("adaptive_suspension_short") or "無"
+
+
 def car_to_row(c, row_num):
     imgs = c.get("images", {})
     return [
@@ -140,6 +194,7 @@ def car_to_row(c, row_num):
         c.get("category", ""),
         c.get("distributor", ""),
         c.get("origin", ""),
+        c.get("recommended_by", "Stewen"),
         f'=IF({EXT_URL_COL}{row_num}<>"",IMAGE({EXT_URL_COL}{row_num}),"")',
         f'=IF({INT_URL_COL}{row_num}<>"",IMAGE({INT_URL_COL}{row_num}),"")',
         "" if c.get("price_wan") is None else c.get("price_wan"),
@@ -154,6 +209,8 @@ def car_to_row(c, row_num):
         c.get("transmission", ""),
         c.get("drivetrain", ""),
         "是" if c.get("is_awd") else "否",
+        adaptive_status_label(c),
+        c.get("adaptive_suspension_detail", ""),
         "" if c.get("fuel_economy_kml") is None else c.get("fuel_economy_kml"),
         c.get("fuel_economy_detail", ""),
         "" if c.get("tax_annual_twd") is None else c.get("tax_annual_twd"),
@@ -166,6 +223,7 @@ def car_to_row(c, row_num):
         "" if c.get("weight_kg") is None else c.get("weight_kg"),
         "" if c.get("turning_radius_m") is None else c.get("turning_radius_m"),
         "" if c.get("cargo_std_l") is None else c.get("cargo_std_l"),
+        "" if c.get("cargo_max_l") is None else c.get("cargo_max_l"),
         c.get("cargo_detail", ""),
         c.get("chassis_brakes", ""),
         c.get("tires_wheels", ""),
@@ -189,7 +247,6 @@ def push_to_sheet():
 
     sheets = get_sheets_map()
     if SHEET_TAB not in sheets:
-        # Repurpose default tab (sheetId 0) if only 1 default sheet exists
         if len(sheets) == 1:
             first_title, first_id = next(iter(sheets.items()))
             print(f"Renaming default sheet '{first_title}' (sheetId={first_id}) -> '{SHEET_TAB}'...")
@@ -201,7 +258,7 @@ def push_to_sheet():
             sheets = get_sheets_map()
 
     sheet_id = sheets[SHEET_TAB]
-    print(f"Target sheet '{SHEET_TAB}' (sheetId={sheet_id}), writing {len(cars)} cars...")
+    print(f"Target sheet '{SHEET_TAB}' (sheetId={sheet_id}), writing {len(cars)} cars ({len(HEADERS)} columns)...")
 
     rows = [HEADERS]
     for i, c in enumerate(cars, start=2):
@@ -210,7 +267,6 @@ def push_to_sheet():
     num_rows = len(rows)
     num_cols = len(HEADERS)
 
-    # Ensure grid size & freeze header + first 3 columns
     resize_req = [
         {
             "updateSheetProperties": {
@@ -218,7 +274,7 @@ def push_to_sheet():
                     "sheetId": sheet_id,
                     "gridProperties": {
                         "rowCount": max(40, num_rows + 20),
-                        "columnCount": max(50, num_cols + 3),
+                        "columnCount": max(54, num_cols + 3),
                         "frozenRowCount": 1,
                         "frozenColumnCount": 3,
                     },
@@ -235,7 +291,6 @@ def push_to_sheet():
     finally:
         os.unlink(resize_path)
 
-    # Write values with batch op
     batch_ops = [
         {"op": "write", "range": f"'{SHEET_TAB}'!A1", "data": rows}
     ]
@@ -247,15 +302,16 @@ def push_to_sheet():
     finally:
         os.unlink(batch_path)
 
-    # Styling & widths matching Tent-compare's warm pine editorial theme
     col_widths = [
-        155, 110, 235, 165, 165, 95, 175, 130,     # A..H
-        195, 195,                                   # I..J image previews
-        95, 240, 120, 240, 95, 95, 95, 230,         # K..R
-        95, 200, 200, 75, 95, 220, 105, 200,        # S..Z
-        85, 85, 85, 85, 210, 85, 95, 95, 230,       # AA..AI
-        280, 210, 320, 320, 75, 220, 220, 280,      # AJ..AQ
-        240, 240, 200, 200,                         # AR..AU
+        155, 110, 235, 165, 155, 95, 175, 130, 95,      # A..I
+        195, 195,                                        # J..K image previews
+        95, 240, 120, 240, 95, 95, 95, 230,              # L..S
+        95, 200, 190, 75, 195, 290,                      # T..Y (incl. 電子懸吊)
+        95, 220, 105, 200,                               # Z..AC
+        85, 85, 85, 85, 210, 85, 95,                     # AD..AJ
+        105, 120, 260,                                   # AK..AM (標準 + 傾倒最大 + 明細)
+        280, 210, 320, 320, 75, 220, 220, 280,           # AN..AU
+        240, 240, 200, 200,                              # AV..AY
     ]
 
     fmt_reqs = [
@@ -289,7 +345,7 @@ def push_to_sheet():
         },
         {
             "repeatCell": {
-                "range": {"sheetId": sheet_id, "startRowIndex": 1, "endRowIndex": num_rows, "startColumnIndex": 8, "endColumnIndex": 10},
+                "range": {"sheetId": sheet_id, "startRowIndex": 1, "endRowIndex": num_rows, "startColumnIndex": EXT_IMG_IDX, "endColumnIndex": INT_IMG_IDX + 1},
                 "cell": {
                     "userEnteredFormat": {
                         "horizontalAlignment": "CENTER",
@@ -331,14 +387,14 @@ def push_to_sheet():
         if r_idx % 2 == 0:
             fmt_reqs.append({
                 "repeatCell": {
-                    "range": {"sheetId": sheet_id, "startRowIndex": r_idx, "endRowIndex": r_idx + 1, "startColumnIndex": 0, "endColumnIndex": 8},
+                    "range": {"sheetId": sheet_id, "startRowIndex": r_idx, "endRowIndex": r_idx + 1, "startColumnIndex": 0, "endColumnIndex": EXT_IMG_IDX},
                     "cell": {"userEnteredFormat": {"backgroundColor": {"red": 0.976, "green": 0.969, "blue": 0.949}}},
                     "fields": "userEnteredFormat.backgroundColor",
                 }
             })
             fmt_reqs.append({
                 "repeatCell": {
-                    "range": {"sheetId": sheet_id, "startRowIndex": r_idx, "endRowIndex": r_idx + 1, "startColumnIndex": 10, "endColumnIndex": num_cols},
+                    "range": {"sheetId": sheet_id, "startRowIndex": r_idx, "endRowIndex": r_idx + 1, "startColumnIndex": INT_IMG_IDX + 1, "endColumnIndex": num_cols},
                     "cell": {"userEnteredFormat": {"backgroundColor": {"red": 0.976, "green": 0.969, "blue": 0.949}}},
                     "fields": "userEnteredFormat.backgroundColor",
                 }
@@ -361,7 +417,7 @@ def push_to_sheet():
     finally:
         os.unlink(fmt_path)
 
-    print(f"Successfully pushed {len(cars)} cars to Google Sheet tab '{SHEET_TAB}'!")
+    print(f"Successfully pushed {len(cars)} cars ({num_cols} columns) to Google Sheet tab '{SHEET_TAB}'!")
 
 
 def download_image_if_needed(url, prefix):
@@ -474,6 +530,24 @@ def pull_from_sheet(download_images=True):
         is_hybrid = any(k in pt_type for k in ["油電", "Hybrid", "PHEV", "純電"])
         price_wan = to_num(cell(r, "建議售價 (萬)"))
 
+        adap_txt = cell(r, "電子懸吊")
+        if adap_txt:
+            if adap_txt.startswith("標配") or adap_txt in ("是", "有", "TRUE", "true"):
+                has_adap = True
+                adap_code = "standard"
+            elif "選配" in adap_txt:
+                has_adap = False
+                adap_code = "optional"
+            else:
+                has_adap = False
+                adap_code = "none"
+        else:
+            has_adap = bool(old.get("has_adaptive_suspension", False))
+            adap_code = old.get("adaptive_suspension_code", "standard" if has_adap else "none")
+
+        cargo_std = to_num(cell(r, "行李廂標準 (L)") or cell(r, "行李廂容積 (L)"))
+        cargo_max = to_num(cell(r, "行李廂傾倒最大 (L)")) or old.get("cargo_max_l")
+
         entry = {
             **old,
             "order": row_i,
@@ -482,6 +556,7 @@ def pull_from_sheet(download_images=True):
             "brand_full": old.get("brand_full") or f"{brand}（{cell(r, '台灣總代理 / 經銷商')}）",
             "display_name": name or old.get("display_name", cid),
             "model_code": cell(r, "年式 / 代碼") or "—",
+            "recommended_by": cell(r, "推薦人") or old.get("recommended_by", "Stewen"),
             "status": status,
             "status_code": status_code,
             "category": cell(r, "車身型式") or old.get("category", "旅行車"),
@@ -501,6 +576,10 @@ def pull_from_sheet(download_images=True):
             "drivetrain": cell(r, "驅動方式") or "—",
             "is_awd": is_awd,
             "is_hybrid": is_hybrid,
+            "has_adaptive_suspension": has_adap,
+            "adaptive_suspension_code": adap_code,
+            "adaptive_suspension_short": adap_txt or old.get("adaptive_suspension_short", "—"),
+            "adaptive_suspension_detail": cell(r, "電子懸吊明細") or old.get("adaptive_suspension_detail", "—"),
             "fuel_economy_kml": to_num(cell(r, "平均油耗 (km/L)")),
             "fuel_economy_detail": cell(r, "油耗與能效等級") or "—",
             "tax_annual_twd": to_num(cell(r, "年度稅金合計 (元)")),
@@ -512,7 +591,8 @@ def pull_from_sheet(download_images=True):
             "dimensions_text": cell(r, "車身尺碼 (mm)") or "—",
             "weight_kg": to_num(cell(r, "空車重 (kg)")),
             "turning_radius_m": to_num(cell(r, "最小迴轉半徑 (m)")),
-            "cargo_std_l": to_num(cell(r, "行李廂容積 (L)")),
+            "cargo_std_l": cargo_std,
+            "cargo_max_l": cargo_max,
             "cargo_detail": cell(r, "行李廂容積明細") or "—",
             "chassis_brakes": cell(r, "懸吊與煞車底盤") or "—",
             "tires_wheels": cell(r, "輪胎與鋁圈規格") or "—",
@@ -556,15 +636,156 @@ def pull_from_sheet(download_images=True):
     print(f"Pulled {len(cars)} cars from Google Sheet '{SHEET_TAB}' -> updated site/data/cars.json & cars.js!")
 
 
+def list_inbox_requests(status="pending"):
+    data = worker_api("GET", f"/api/requests?status={status}")
+    items = data.get("requests") or []
+    if not items:
+        print(f"目前沒有 status={status} 的新增車款申請。")
+        return
+    print(f"找到 {len(items)} 筆（status={status}）車款申請：")
+    for it in items:
+        title = it.get("official_title") or it.get("brand_hint") or it.get("host") or "(未抓取標題)"
+        print(f"  [{it.get('id')}] ({it.get('status')}) {title}")
+        print(f"    總代理網址: {it.get('official_url', '')}")
+        print(f"    推薦人: {it.get('submitter', '—')} | 時間: {(it.get('submitted_at') or '')[:16]}")
+        if it.get("tw_trim_note") or it.get("pros") or it.get("cons"):
+            print(f"    備註: 編成/價={it.get('tw_trim_note', '')} | 優={it.get('pros', '')} | 缺={it.get('cons', '')}")
+
+
+def mark_request_status(req_id, status="done", car_id=""):
+    payload = {"status": status}
+    if car_id:
+        payload["car_id"] = car_id
+    res = worker_api("PATCH", f"/api/requests/{req_id}", body=payload, admin=True)
+    print(f"已更新申請 {req_id} -> {res.get('request', {}).get('status')}")
+
+
+def list_cloud_notes():
+    data = worker_api("GET", "/api/notes")
+    notes_map = data.get("notes") or {}
+    if not notes_map:
+        print("目前雲端尚無訪客新增的優缺點筆記。")
+        return
+    total = sum(len(v) for v in notes_map.values())
+    print(f"目前雲端共有 {total} 則訪客優缺點筆記（涵蓋 {len(notes_map)} 台車）：")
+    for cid, arr in notes_map.items():
+        print(f"  [{cid}]")
+        for n in arr:
+            tag = "優點" if n.get("type") == "pro" else "缺點"
+            print(f"    - ({n.get('id')}) [{tag}] {n.get('author')}: {n.get('text')}")
+
+
+def delete_cloud_note(car_id, note_id):
+    worker_api("DELETE", f"/api/notes/{car_id}/{note_id}", admin=True)
+    print(f"已刪除雲端筆記 {car_id}/{note_id}")
+
+
+def fetch_page_summary(url, out_path=""):
+    ua = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+    req = urllib.request.Request(url, headers={"User-Agent": ua})
+    with urllib.request.urlopen(req, timeout=20) as resp:
+        raw = resp.read()
+        html = raw.decode("utf-8", errors="replace")
+    if out_path:
+        with open(out_path, "w", encoding="utf-8") as f:
+            f.write(html)
+    title_m = re.search(r"<title[^>]*>(.*?)</title>", html, re.S | re.I)
+    title = re.sub(r"\s+", " ", title_m.group(1)).strip() if title_m else ""
+    imgs = sorted(set(re.findall(r'https?://[^\s"\'<>\\]+?\.(?:jpg|jpeg|png|webp)(?:\?[^\s"\'<>\\]*)?', html, re.I)))
+    print(f"HTTP 200 | bytes={len(raw)} | title={title}")
+    if out_path:
+        print(f"Saved HTML -> {out_path}")
+    print(f"Found {len(imgs)} image URLs (showing up to 30):")
+    for u in imgs[:30]:
+        print(f"  {u}")
+
+
+def download_official_image(url, filename):
+    if not filename or "/" in filename or "\\" in filename or ".." in filename:
+        raise ValueError("filename must be a single basename under site/images/")
+    ua = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+    req = urllib.request.Request(url, headers={"User-Agent": ua})
+    with urllib.request.urlopen(req, timeout=25) as resp:
+        data = resp.read()
+    if len(data) < 500:
+        raise RuntimeError(f"Downloaded image too small ({len(data)} bytes)")
+    dest = os.path.join(IMG_DIR, filename)
+    with open(dest, "wb") as f:
+        f.write(data)
+    print(f"Saved {dest} ({len(data)} bytes)")
+
+
+def add_car_from_json(json_path):
+    with open(json_path, "r", encoding="utf-8") as f:
+        new_car = json.load(f)
+    if not isinstance(new_car, dict) or not new_car.get("id") or not new_car.get("display_name"):
+        raise ValueError("Car JSON must contain 'id' and 'display_name'")
+    with open(DATA_JSON, "r", encoding="utf-8") as f:
+        payload = json.load(f)
+    cars = [c for c in payload["cars"] if c.get("id") != new_car["id"]]
+    new_car.setdefault("recommended_by", "Stewen")
+    # Insert newly added official car at the top (order 1, newest first)
+    cars.insert(0, new_car)
+    for idx, c in enumerate(cars, start=1):
+        c["order"] = idx
+    tz_tw = timezone(timedelta(hours=8))
+    public_meta = {k: v for k, v in (payload.get("meta") or {}).items() if k not in ("spreadsheet_id", "spreadsheet_url", "sheet_tab")}
+    payload["meta"] = {
+        **public_meta,
+        "count": len(cars),
+        "updated_at": datetime.now(tz_tw).strftime("%Y-%m-%d %H:%M"),
+    }
+    payload["cars"] = cars
+    with open(DATA_JSON, "w", encoding="utf-8") as f:
+        json.dump(payload, f, ensure_ascii=False, indent=2)
+    with open(DATA_JS, "w", encoding="utf-8") as f:
+        f.write("// Auto-generated by scripts/sync.py\nwindow.CAR_DATA = ")
+        json.dump(payload, f, ensure_ascii=False, indent=2)
+        f.write(";\n")
+    print(f"Added car '{new_car['id']}' at position #1, total={len(cars)}")
+
+
 def main():
-    parser = argparse.ArgumentParser(description="Sync Car Comparison Web App with Google Sheet")
-    parser.add_argument("action", choices=["pull", "push"], help="pull: Sheet -> Web; push: Web -> Sheet")
+    parser = argparse.ArgumentParser(description="Sync Car Comparison Web App with Google Sheet & Cloudflare Worker")
+    parser.add_argument(
+        "action",
+        choices=["pull", "push", "inbox", "mark-done", "notes", "delete-note", "fetch-page", "download-image", "add-car"],
+        help="pull: Sheet->Web; push: Web->Sheet; inbox: list Worker requests; mark-done: mark request done; notes: list cloud notes; delete-note: admin delete note; fetch-page: fetch official page; download-image: save image; add-car: prepend car JSON",
+    )
+    parser.add_argument("args", nargs="*", help="Optional positional args")
     parser.add_argument("--no-download", action="store_true", help="Skip downloading new remote images during pull")
-    args = parser.parse_args()
-    if args.action == "push":
+    parser.add_argument("--all", action="store_true", help="Show all requests (not only pending) in inbox")
+    parser.add_argument("--car-id", default="", help="Associated car ID when marking a request done")
+    parser.add_argument("--out", default="", help="Output file path or image basename")
+    parsed = parser.parse_args()
+    if parsed.action == "push":
         push_to_sheet()
+    elif parsed.action == "inbox":
+        list_inbox_requests(status="all" if parsed.all else "pending")
+    elif parsed.action == "mark-done":
+        if not parsed.args:
+            parser.error("mark-done requires <req_id>")
+        mark_request_status(parsed.args[0], status="done", car_id=parsed.car_id)
+    elif parsed.action == "notes":
+        list_cloud_notes()
+    elif parsed.action == "delete-note":
+        if len(parsed.args) < 2:
+            parser.error("delete-note requires <car_id> <note_id>")
+        delete_cloud_note(parsed.args[0], parsed.args[1])
+    elif parsed.action == "fetch-page":
+        if not parsed.args:
+            parser.error("fetch-page requires <url>")
+        fetch_page_summary(parsed.args[0], out_path=parsed.out)
+    elif parsed.action == "download-image":
+        if not parsed.args or not parsed.out:
+            parser.error("download-image requires <url> --out <filename>")
+        download_official_image(parsed.args[0], parsed.out)
+    elif parsed.action == "add-car":
+        if not parsed.args:
+            parser.error("add-car requires <json_path>")
+        add_car_from_json(parsed.args[0])
     else:
-        pull_from_sheet(download_images=not args.no_download)
+        pull_from_sheet(download_images=not parsed.no_download)
 
 
 if __name__ == "__main__":

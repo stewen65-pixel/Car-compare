@@ -1,21 +1,23 @@
 (() => {
   "use strict";
 
+  const REPO_OWNER = "stewen65-pixel";
+  const REPO_NAME = "Car-compare";
+  const ISSUE_LABEL = "car-request";
   const STORAGE_COMPARE = "car_compare_selected_v1";
-  const STORAGE_CUSTOM_CARS = "car_compare_custom_cars_v1";
   const STORAGE_USER_NOTES = "car_user_notes_v1";
+  const STORAGE_NOTE_TOKENS = "car_user_note_tokens_v1";
   const STORAGE_NICKNAME = "car_user_nickname_v1";
-  const NOTES_API_BASE = "";
+  const NOTES_API_BASE = "https://car-compare-api.stewen65.workers.dev";
 
   const state = {
     meta: {},
-    builtinCars: [],
-    customCars: [],
     cars: [],
     activeView: "catalog",
     search: "",
     category: "全部",
     filters: {
+      adaptiveSusp: false,
       awd: false,
       hp280: false,
       cam360: false,
@@ -27,6 +29,8 @@
     openNotesCards: {},
     noteDraftType: {},
     userNotes: {},
+    noteTokens: {},
+    notesCloudStatus: "loading", // 'loading' | 'online' | 'offline'
     nickname: "",
     compareIds: [],
     compareMediaMode: {}, // id -> 'dim' | 'interior'
@@ -62,6 +66,21 @@
         ? "badge-updated"
         : "badge-active";
     return `<span class="badge ${cls}">${esc(c.status)}</span>`;
+  }
+
+  function adaptiveSuspBadge(c) {
+    const tip = esc(c.adaptive_suspension_detail || c.adaptive_suspension_short || "");
+    if (c.has_adaptive_suspension || c.adaptive_suspension_code === "standard") {
+      return `<span class="badge badge-susp-std" title="${tip}">⚡ 電子懸吊標配</span>`;
+    }
+    if (c.adaptive_suspension_code === "optional") {
+      return `<span class="badge badge-susp-opt" title="${tip}">⚡ 電子懸吊（選配）</span>`;
+    }
+    return `<span class="badge badge-susp-none" title="${tip}">無電子懸吊</span>`;
+  }
+
+  function fmtAdaptiveSuspShort(c) {
+    return c.adaptive_suspension_short || (c.has_adaptive_suspension ? "標配電子懸吊" : "無");
   }
 
   function getCar(id) {
@@ -100,16 +119,21 @@
     return c.price_wan != null ? `NT$${c.price_wan} 萬` : c.price_short || "—";
   }
 
-  function fmtCargoShort(c) {
-    if (c.cargo_std_l && c.cargo_max_l) return `${c.cargo_std_l}–${c.cargo_max_l.toLocaleString()} L`;
-    if (c.cargo_std_l) return `約 ${c.cargo_std_l} L`;
-    return "—";
+  function fmtCargoPair(c) {
+    const std = c.cargo_std_l != null ? `${c.cargo_std_l.toLocaleString()} L` : "—";
+    const max = c.cargo_max_l != null ? `${c.cargo_max_l.toLocaleString()} L` : "—";
+    if (c.cargo_std_l != null && c.cargo_max_l != null) {
+      return `${std} ／ ${max}`;
+    }
+    return std;
   }
 
-  function fmtMpgCargo(c) {
-    const mpg = c.fuel_economy_kml != null ? `${c.fuel_economy_kml} km/L` : "—";
-    const cargo = c.cargo_std_l != null ? `${c.cargo_std_l} L` : "—";
-    return `${mpg}・${cargo}`;
+  function fmtCargoShort(c) {
+    if (c.cargo_std_l != null && c.cargo_max_l != null) {
+      return `標準 ${c.cargo_std_l.toLocaleString()} L ／ 傾倒 ${c.cargo_max_l.toLocaleString()} L`;
+    }
+    if (c.cargo_std_l != null) return `標準 ${c.cargo_std_l.toLocaleString()} L`;
+    return "—";
   }
 
   function fmtTax(c) {
@@ -122,50 +146,13 @@
     } catch (_) {}
   }
 
-  function loadCustomCars() {
-    try {
-      const raw = JSON.parse(localStorage.getItem(STORAGE_CUSTOM_CARS) || "[]");
-      state.customCars = Array.isArray(raw) ? raw.filter((c) => c && c.id && c.display_name) : [];
-    } catch (_) {
-      state.customCars = [];
-    }
-  }
-
-  function saveCustomCars() {
-    try {
-      localStorage.setItem(STORAGE_CUSTOM_CARS, JSON.stringify(state.customCars));
-    } catch (_) {}
-  }
-
-  function mergeAllCars() {
-    const merged = [
-      ...state.customCars.map((c) => ({ ...c, is_custom: true })),
-      ...state.builtinCars,
-    ];
-    merged.forEach((c, idx) => {
-      c.order = idx + 1;
-    });
-    state.cars = merged;
-  }
-
-  function deleteCustomCar(id) {
-    const c = state.customCars.find((x) => x.id === id);
-    if (!c) return;
-    if (!confirm(`確定要刪除本機自訂車款「${c.brand} ${c.display_name}」嗎？`)) return;
-    state.customCars = state.customCars.filter((x) => x.id !== id);
-    saveCustomCars();
-    mergeAllCars();
-    state.compareIds = state.compareIds.filter((cid) => cid !== id);
-    saveCompareIds();
-    if (state.detailId === id) closeDetail();
-    renderAll();
-  }
-
-  // ---------- Collapsible Online Pros/Cons Notes Service ----------
+  // ---------- Live Pending Count & Cloud-Synced Notes (Matching Tent-compare) ----------
   function loadLocalNotes() {
     try {
       const raw = JSON.parse(localStorage.getItem(STORAGE_USER_NOTES) || "{}");
       if (raw && typeof raw === "object") state.userNotes = raw;
+      const tokens = JSON.parse(localStorage.getItem(STORAGE_NOTE_TOKENS) || "{}");
+      if (tokens && typeof tokens === "object") state.noteTokens = tokens;
       state.nickname = localStorage.getItem(STORAGE_NICKNAME) || "";
     } catch (_) {}
   }
@@ -173,8 +160,84 @@
   function saveLocalNotes() {
     try {
       localStorage.setItem(STORAGE_USER_NOTES, JSON.stringify(state.userNotes));
+      localStorage.setItem(STORAGE_NOTE_TOKENS, JSON.stringify(state.noteTokens));
       if (state.nickname) localStorage.setItem(STORAGE_NICKNAME, state.nickname);
     } catch (_) {}
+  }
+
+  async function fetchPendingCount() {
+    const el = $("#header-pending-badge");
+    if (!el) return;
+    let count = null;
+
+    if (NOTES_API_BASE) {
+      try {
+        const res = await fetch(`${NOTES_API_BASE}/api/requests?status=pending&t=${Date.now()}`);
+        if (res.ok) {
+          const data = await res.json();
+          if (data && data.ok && Array.isArray(data.requests)) {
+            count = data.requests.length;
+          }
+        }
+      } catch (_) {}
+    }
+
+    // Fallback to open GitHub Issues queue if Cloudflare Worker is not yet deployed
+    if (count === null) {
+      try {
+        const res = await fetch(
+          `https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/issues?labels=${ISSUE_LABEL}&state=open&per_page=30`
+        );
+        if (res.ok) {
+          const issues = await res.json();
+          if (Array.isArray(issues)) count = issues.length;
+        }
+      } catch (_) {}
+    }
+
+    const finalCount = count ?? 0;
+    el.classList.toggle("has-pending", finalCount > 0);
+    el.textContent = finalCount > 0 ? `⏳ 待加入 ${finalCount} 台` : "待加入 0 台";
+  }
+
+  async function fetchCloudNotes() {
+    if (!NOTES_API_BASE) {
+      state.notesCloudStatus = "offline";
+      return;
+    }
+    try {
+      const res = await fetch(`${NOTES_API_BASE}/api/notes?t=${Date.now()}`);
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = await res.json();
+      if (!data || !data.ok || typeof data.notes !== "object") {
+        throw new Error("Invalid cloud notes response");
+      }
+
+      const merged = {};
+      for (const [cid, arr] of Object.entries(data.notes || {})) {
+        if (Array.isArray(arr)) {
+          merged[cid] = arr.map((n) => ({ ...n, synced: true }));
+        }
+      }
+      // Preserve any unsynced local notes
+      for (const [cid, arr] of Object.entries(state.userNotes || {})) {
+        if (!Array.isArray(arr)) continue;
+        const localOnly = arr.filter((n) => !n.synced);
+        if (localOnly.length) {
+          merged[cid] = [...(merged[cid] || []), ...localOnly];
+        }
+      }
+      state.userNotes = merged;
+      state.notesCloudStatus = "online";
+      saveLocalNotes();
+      renderCatalog();
+      if (state.activeView === "compare") renderCompare();
+      if (state.detailId) openDetail(state.detailId);
+    } catch (_) {
+      state.notesCloudStatus = "offline";
+      renderCatalog();
+      if (state.detailId) openDetail(state.detailId);
+    }
   }
 
   function parseBaseNotes(text, author) {
@@ -214,15 +277,23 @@
     const renderList = (items, emptyTxt) => {
       if (!items.length) return `<li style="color:var(--ink-muted);font-size:0.76rem;">${emptyTxt}</li>`;
       return items
-        .map(
-          (it) => `
+        .map((it) => {
+          const canDelete = !it.isBase && (!it.synced || !!state.noteTokens[it.id]);
+          return `
           <li class="note-entry">
             <span><span class="note-author-tag">${esc(it.author)}</span>${esc(it.text)}</span>
-            ${!it.isBase ? `<button type="button" class="note-del-btn" data-del-note="${esc(c.id)}:${esc(it.id)}" title="刪除此筆記">×</button>` : ""}
-          </li>`
-        )
+            ${canDelete ? `<button type="button" class="note-del-btn" data-del-note="${esc(c.id)}:${esc(it.id)}" title="刪除此筆記">×</button>` : ""}
+          </li>`;
+        })
         .join("");
     };
+
+    const syncHint =
+      state.notesCloudStatus === "online"
+        ? "✓ 已連線雲端，送出後所有人同步可見"
+        : state.notesCloudStatus === "loading"
+        ? "連線雲端筆記中..."
+        : "雲端 API 尚未啟用（目前暫存於此瀏覽器，啟用 Cloudflare Worker 後自動同步所有人）";
 
     return `
       <details class="notes-accordion" data-notes-acc="${esc(c.id)}" data-notes-scope="${scope}" ${isOpen ? "open" : ""}>
@@ -275,14 +346,14 @@
               <button type="submit" class="btn btn-sm btn-primary">送出</button>
             </div>
             <div class="note-form-hint">
-              <span>${NOTES_API_BASE ? "已連線雲端，送出後所有人同步可見" : "目前暫存於你的瀏覽器本機紀錄"}</span>
+              <span>${syncHint}</span>
             </div>
           </form>
         </div>
       </details>`;
   }
 
-  function addNoteForCar(carId, type, author, text, scope) {
+  async function addNoteForCar(carId, type, author, text, scope) {
     const cleanAuthor = author.trim();
     const cleanText = text.trim();
     if (!cleanAuthor || !cleanText) return;
@@ -303,12 +374,64 @@
     renderCatalog();
     if (state.activeView === "compare") renderCompare();
     if (scope === "detail" && state.detailId === carId) openDetail(carId);
+
+    if (NOTES_API_BASE) {
+      try {
+        const res = await fetch(`${NOTES_API_BASE}/api/notes/${encodeURIComponent(carId)}`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ type, author: cleanAuthor, text: cleanText }),
+        });
+        if (res.ok) {
+          const data = await res.json();
+          if (data && data.ok && data.note) {
+            const arr = state.userNotes[carId] || [];
+            const idx = arr.findIndex((n) => n.id === item.id);
+            if (idx >= 0) {
+              arr[idx] = { ...data.note, synced: true };
+            }
+            if (data.deleteToken) {
+              state.noteTokens[data.note.id] = data.deleteToken;
+            }
+            state.notesCloudStatus = "online";
+            saveLocalNotes();
+            renderCatalog();
+            if (state.activeView === "compare") renderCompare();
+            if (scope === "detail" && state.detailId === carId) openDetail(carId);
+          }
+        }
+      } catch (_) {}
+    }
   }
 
-  function deleteUserNote(carId, noteId) {
+  async function deleteUserNote(carId, noteId) {
     const arr = state.userNotes[carId];
     if (!arr) return;
+    const target = arr.find((n) => n.id === noteId);
+    if (!target) return;
+
+    const delToken = state.noteTokens[noteId];
+    if (target.synced && NOTES_API_BASE && delToken) {
+      try {
+        const res = await fetch(
+          `${NOTES_API_BASE}/api/notes/${encodeURIComponent(carId)}/${encodeURIComponent(noteId)}`,
+          {
+            method: "DELETE",
+            headers: { "X-Note-Token": delToken },
+          }
+        );
+        if (!res.ok && res.status !== 404) {
+          alert("刪除雲端筆記失敗，請稍後再試。");
+          return;
+        }
+      } catch (_) {
+        alert("目前無法連線雲端，暫時無法刪除此筆記。");
+        return;
+      }
+    }
+
     state.userNotes[carId] = arr.filter((n) => n.id !== noteId);
+    delete state.noteTokens[noteId];
     saveLocalNotes();
     renderCatalog();
     if (state.activeView === "compare") renderCompare();
@@ -395,8 +518,7 @@
   // ---------- Header & Category Pills ----------
   function renderHeader() {
     const m = state.meta;
-    const customPart = state.customCars.length ? `（含 ${state.customCars.length} 台本機自訂）` : "";
-    $("#header-meta").textContent = `共 ${state.cars.length} 台候選頂規車款${customPart}・台灣總代理資料・最後更新：${m.updated_at || "—"}`;
+    $("#header-meta").textContent = `共 ${state.cars.length} 台候選頂規車款・台灣總代理資料・最後更新：${m.updated_at || "—"}`;
 
     const cats = ["全部", ...Array.from(new Set(state.cars.map((c) => c.category)))];
     $("#category-pills").innerHTML = cats
@@ -415,6 +537,7 @@
       "torque-desc": (a, b) => (b.torque_kgm ?? -1) - (a.torque_kgm ?? -1),
       "mpg-desc": (a, b) => (b.fuel_economy_kml ?? -1) - (a.fuel_economy_kml ?? -1),
       "cargo-desc": (a, b) => (b.cargo_std_l ?? -1) - (a.cargo_std_l ?? -1),
+      "cargo-max-desc": (a, b) => (b.cargo_max_l ?? -1) - (a.cargo_max_l ?? -1),
       "length-asc": (a, b) => (a.length_mm ?? 99999) - (b.length_mm ?? 99999),
     };
     return [...list].sort(sortMap[sortKey] || sortMap.order);
@@ -424,16 +547,20 @@
     const q = state.search.trim().toLowerCase();
     const list = state.cars.filter((c) => {
       if (state.category !== "全部" && c.category !== state.category) return false;
+      if (state.filters.adaptiveSusp && !c.has_adaptive_suspension) return false;
       if (state.filters.awd && !c.is_awd) return false;
       if (state.filters.hp280 && (c.horsepower_ps ?? 0) < 280) return false;
       if (state.filters.cam360 && !c.has_360_cam) return false;
       if (state.filters.activeOnly && c.status_code === "discontinued") return false;
       if (q) {
+        const extraTxt = (state.userNotes[c.id] || []).map((n) => `${n.author} ${n.text}`).join(" ");
         const hay = [
           c.brand, c.brand_full, c.display_name, c.model, c.model_code,
           c.category, c.body_style, c.distributor, c.origin, c.engine_spec,
-          c.transmission, c.drivetrain, c.cockpit_tech, c.safety_adas,
-          c.user_pros, c.user_cons, c.notes,
+          c.transmission, c.drivetrain, c.adaptive_suspension_short,
+          c.adaptive_suspension_detail, c.chassis_brakes, c.cargo_detail,
+          c.cockpit_tech, c.safety_adas, c.user_pros, c.user_cons, c.notes,
+          c.recommended_by, extraTxt,
         ]
           .join(" ")
           .toLowerCase();
@@ -471,13 +598,17 @@
           String(imgSrc).startsWith("data:image/svg");
         const imgClass = isContain ? "contain-photo" : "cover-photo";
         const isComp = state.compareIds.includes(c.id);
+        const suspStyle = c.has_adaptive_suspension
+          ? "color:#196336;"
+          : c.adaptive_suspension_code === "optional"
+          ? "color:#8f5610;"
+          : "color:var(--ink-secondary);";
 
         return `
           <article class="tent-card ${isComp ? "is-compared" : ""}">
             <div class="card-media" data-zoom-car="${esc(c.id)}" data-zoom-mode="${mode}">
               <div class="media-status">
                 ${statusBadge(c)}
-                ${c.is_custom ? `<span class="badge badge-custom">本機自訂</span>` : ""}
               </div>
               <div class="media-toggle">
                 <button type="button" class="${mode === "photo" ? "active" : ""}" data-card-mode="${esc(c.id)}:photo">外觀</button>
@@ -499,11 +630,11 @@
               <h2 class="card-title">${esc(c.display_name)}</h2>
 
               <div class="card-tags">
+                ${adaptiveSuspBadge(c)}
                 <span class="badge badge-neutral">${esc(c.category)}</span>
                 <span class="badge ${c.is_awd ? "badge-awd" : "badge-neutral"}">${c.is_awd ? "四輪驅動 AWD" : /rwd|後輪/i.test(c.drivetrain || "") ? "後輪驅動 RWD" : "前輪驅動 FWD"}</span>
                 ${c.is_hybrid ? `<span class="badge badge-hybrid">油電 / 輕油電</span>` : ""}
                 ${(c.horsepower_ps ?? 0) >= 280 ? `<span class="badge badge-power">🔥 ${c.horsepower_ps} ps</span>` : ""}
-                ${c.airbags_count ? `<span class="badge badge-neutral">${c.airbags_count} 氣囊</span>` : ""}
               </div>
 
               <div class="spec-mini-grid">
@@ -516,25 +647,24 @@
                   <span class="spec-mini-val mono">${esc(fmtPower(c))}</span>
                 </div>
                 <div class="spec-mini-item">
+                  <span class="spec-mini-label">電子懸吊（主動阻尼）</span>
+                  <span class="spec-mini-val" style="${suspStyle}" title="${esc(c.adaptive_suspension_detail)}">${esc(fmtAdaptiveSuspShort(c))}</span>
+                </div>
+                <div class="spec-mini-item">
+                  <span class="spec-mini-label">行李廂（標準 ／ 傾倒）</span>
+                  <span class="spec-mini-val mono" title="${esc(c.cargo_detail)}">${esc(fmtCargoPair(c))}</span>
+                </div>
+                <div class="spec-mini-item">
                   <span class="spec-mini-label">車長 × 寬 × 高</span>
                   <span class="spec-mini-val mono">${esc(fmtDimsShort(c))}</span>
                 </div>
                 <div class="spec-mini-item">
-                  <span class="spec-mini-label">平均油耗 ／ 標準行李廂</span>
-                  <span class="spec-mini-val mono">${esc(fmtMpgCargo(c))}</span>
+                  <span class="spec-mini-label">平均油耗</span>
+                  <span class="spec-mini-val mono">${c.fuel_economy_kml != null ? `${c.fuel_economy_kml} km/L` : "—"}</span>
                 </div>
               </div>
 
               ${renderNotesAccordion(c, { twoCol: false, scope: "card" })}
-
-              ${
-                c.is_custom
-                  ? `<div class="card-custom-actions">
-                      <a class="btn btn-sm" style="flex:1;justify-content:center;" href="add.html?edit=${encodeURIComponent(c.id)}">✏️ 編輯自訂規格</a>
-                      <button class="btn btn-sm btn-danger-ghost" type="button" data-delete-custom="${esc(c.id)}">刪除</button>
-                    </div>`
-                  : ""
-              }
 
               <div class="card-footer">
                 <button class="btn btn-sm" type="button" data-open-detail="${esc(c.id)}">完整規格與圖庫</button>
@@ -578,20 +708,20 @@
       return;
     }
 
-    // Visual Scale Comparison Bars
+    // Visual Scale Comparison Bars (includes BOTH standard & folded cargo!)
     const metrics = [
       { key: "price_wan", label: "台灣建議售價 (萬)", unit: "萬", best: "min", bestLabel: "最親民" },
       { key: "horsepower_ps", label: "最大馬力 (ps)", unit: "ps", best: "max", bestLabel: "馬力王" },
       { key: "torque_kgm", label: "最大扭力 (kg-m)", unit: "kg-m", best: "max", bestLabel: "扭力王" },
       { key: "fuel_economy_kml", label: "平均油耗 (km/L)", unit: "km/L", best: "max", bestLabel: "最省油" },
-      { key: "cargo_std_l", label: "行李廂標準容積 (L)", unit: "L", best: "max", bestLabel: "最能裝" },
-      { key: "length_mm", label: "車身總長 (mm)", unit: "mm", best: "min", bestLabel: "最靈巧" },
+      { key: "cargo_std_l", label: "行李廂標準容積 (L)", unit: "L", best: "max", bestLabel: "標準最能裝" },
+      { key: "cargo_max_l", label: "後座傾倒最大容積 (L)", unit: "L", best: "max", bestLabel: "傾倒空間王" },
     ];
 
     $("#compare-scale-wrap").innerHTML = `
       <div class="scale-card">
         <h3>
-          <span>核心性能、空間與售價比例對照</span>
+          <span>核心性能、行李廂（標準與傾倒）及售價比例對照</span>
           <span style="font-size:0.78rem;font-weight:400;color:var(--ink-muted);">皆以台灣總代理官方頂規數據繪製</span>
         </h3>
         <div class="scale-grid">
@@ -629,7 +759,7 @@
     // Comparison Table Rows
     const sections = [
       {
-        title: "一、圖庫與車身尺碼",
+        title: "一、圖庫、車身尺碼與行李廂空間",
         rows: [
           {
             label: "尺碼藍圖 ／ 座艙內裝",
@@ -653,6 +783,21 @@
           },
           { label: "車長 × 寬 × 高（軸距）", key: "dimensions_text", mono: true },
           {
+            label: "行李廂標準容積",
+            value: (c) => (c.cargo_std_l != null ? `${c.cargo_std_l.toLocaleString()} L` : "—"),
+            mono: true,
+            highlightBest: "maxNum",
+            numVal: (c) => c.cargo_std_l,
+          },
+          {
+            label: "後座傾倒最大容積",
+            value: (c) => (c.cargo_max_l != null ? `${c.cargo_max_l.toLocaleString()} L` : "—"),
+            mono: true,
+            highlightBest: "maxNum",
+            numVal: (c) => c.cargo_max_l,
+          },
+          { label: "行李廂機能與細節", key: "cargo_detail" },
+          {
             label: "空車重量",
             value: (c) => (c.weight_kg != null ? `${c.weight_kg.toLocaleString()} kg` : "—"),
             mono: true,
@@ -665,12 +810,6 @@
             mono: true,
             highlightBest: "minNum",
             numVal: (c) => c.turning_radius_m,
-          },
-          {
-            label: "行李廂容積",
-            key: "cargo_detail",
-            highlightBest: "maxNum",
-            numVal: (c) => c.cargo_std_l,
           },
           { label: "油箱容量", value: (c) => (c.fuel_tank_l != null ? `${c.fuel_tank_l} L` : "—"), mono: true },
         ],
@@ -697,8 +836,18 @@
         ],
       },
       {
-        title: "三、動力、傳動與底盤操控",
+        title: "三、動力、電子懸吊與底盤操控",
         rows: [
+          {
+            label: "電子懸吊（主動阻尼）",
+            render: (c) =>
+              `<div style="display:flex;flex-direction:column;gap:5px;">
+                <div>${adaptiveSuspBadge(c)}</div>
+                <div style="font-size:0.8rem;color:var(--ink-secondary);">${esc(c.adaptive_suspension_detail || c.adaptive_suspension_short || "—")}</div>
+              </div>`,
+            rawVal: (c) => `${c.adaptive_suspension_code}:${c.adaptive_suspension_short}`,
+            highlightCond: (c) => !!c.has_adaptive_suspension,
+          },
           { label: "引擎規格", key: "engine_spec" },
           { label: "排氣量", value: (c) => (c.displacement_cc ? `${c.displacement_cc.toLocaleString()} c.c.` : "—"), mono: true },
           {
@@ -731,7 +880,7 @@
             highlightBest: "maxNum",
             numVal: (c) => c.fuel_economy_kml,
           },
-          { label: "懸吊、差速器與煞車", key: "chassis_brakes" },
+          { label: "底盤結構、差速器與煞車", key: "chassis_brakes" },
           { label: "輪胎與鋁圈規格", key: "tires_wheels" },
         ],
       },
@@ -823,7 +972,9 @@
             <td class="row-label">${esc(row.label)}</td>
             ${selected
               .map((c, i) => {
-                const isBest = bestNum !== null && row.numVal(c) === bestNum;
+                const isBest =
+                  (bestNum !== null && row.numVal(c) === bestNum) ||
+                  (typeof row.highlightCond === "function" && row.highlightCond(c));
                 const content = row.render ? row.render(c) : nl2br(rawVals[i] || "—");
                 return `<td class="${row.mono ? "mono" : ""} ${isBest ? "cell-highlight" : ""}">${content}</td>`;
               })
@@ -854,6 +1005,8 @@
         const tankTxt = c.fuel_tank_l != null ? `｜油箱 ${c.fuel_tank_l} L` : "";
         const rows = [
           ["台灣建議售價", c.price_detail],
+          ["電子懸吊", `${fmtAdaptiveSuspShort(c)}\n${c.adaptive_suspension_detail || ""}`.trim()],
+          ["行李廂（標準／傾倒）", `${fmtCargoShort(c)}\n${c.cargo_detail || ""}${tankTxt}`.trim()],
           ["車身型式／產地", `${c.body_style || c.category}｜產地：${c.origin || "—"}｜總代理：${c.distributor || "—"}`],
           ["引擎與動力", `${c.engine_spec || "—"}${ccTxt}\n${c.power_detail || "—"}`],
           ["0–100 km/h", c.zero_to_hundred_text, true],
@@ -861,8 +1014,7 @@
           ["平均油耗", c.fuel_economy_detail],
           ["年度稅金", c.tax_detail],
           ["車身尺碼", `${c.dimensions_text || "—"}${wtTxt}${trTxt}`, true],
-          ["行李廂與油箱", `${c.cargo_detail || "—"}${tankTxt}`],
-          ["底盤懸吊與煞車", c.chassis_brakes],
+          ["底盤結構與煞車", c.chassis_brakes],
           ["輪胎與鋁圈", c.tires_wheels],
           ["座艙與科技配備", c.cockpit_tech],
           ["主被動安全", c.safety_adas],
@@ -879,13 +1031,12 @@
                   <span class="card-brand">${esc(c.brand)}</span>
                   <span class="mono" style="font-size:0.76rem;color:var(--ink-muted);">${esc(c.model_code)}</span>
                   ${statusBadge(c)}
-                  ${c.is_custom ? `<span class="badge badge-custom">本機自訂</span>` : ""}
+                  ${adaptiveSuspBadge(c)}
                   <span class="badge badge-recommender">${esc(c.distributor)}</span>
                 </div>
                 <h3 style="margin:0;font-size:1.06rem;">${esc(c.display_name)} <span class="mono" style="font-size:0.9rem;color:var(--pine);margin-left:6px;">${esc(fmtPrice(c))}</span></h3>
               </div>
               <div class="vspec-head-actions">
-                ${c.is_custom ? `<a class="btn btn-sm" href="add.html?edit=${encodeURIComponent(c.id)}">✏️ 編輯</a><button class="btn btn-sm btn-danger-ghost" type="button" data-delete-custom="${esc(c.id)}">刪除</button>` : ""}
                 ${c.official_url ? `<a class="btn btn-sm" href="${esc(c.official_url)}" target="_blank" rel="noopener">台灣總代理官網 ↗</a>` : ""}
                 ${c.ref_url && c.ref_url !== c.official_url ? `<a class="btn btn-sm" href="${esc(c.ref_url)}" target="_blank" rel="noopener">規配型錄 ↗</a>` : ""}
                 <button class="btn btn-sm ${isComp ? "btn-primary" : ""}" type="button" data-toggle-compare="${esc(c.id)}">${isComp ? "✓ 已加入比較" : "＋ 加入比較"}</button>
@@ -944,7 +1095,7 @@
     state.detailId = id;
     state.detailImgIdx = 0;
 
-    $("#detail-kicker").innerHTML = `<span class="card-brand">${esc(c.brand_full)}</span> <span class="mono">${esc(c.model_code)}</span> ${statusBadge(c)} ${c.is_custom ? `<span class="badge badge-custom">本機自訂</span>` : ""}`;
+    $("#detail-kicker").innerHTML = `<span class="card-brand">${esc(c.brand_full)}</span> <span class="mono">${esc(c.model_code)}</span> ${statusBadge(c)} ${adaptiveSuspBadge(c)}`;
     $("#detail-title").textContent = `${c.display_name}（${fmtPrice(c)}）`;
     updateDetailCompareBtn();
 
@@ -969,15 +1120,6 @@
             .join("")}
         </div>
       </div>
-
-      ${
-        c.is_custom
-          ? `<div style="display:flex;gap:8px;flex-wrap:wrap;">
-              <a class="btn btn-sm" href="add.html?edit=${encodeURIComponent(c.id)}">✏️ 編輯這台自訂車款</a>
-              <button class="btn btn-sm btn-danger-ghost" type="button" data-delete-custom="${esc(c.id)}">🗑️ 刪除自訂車款</button>
-            </div>`
-          : ""
-      }
 
       <div class="detail-spec-grid">
         <div class="spec-group">
@@ -1005,19 +1147,22 @@
         </div>
 
         <div class="spec-group">
-          <h4>車身尺碼與空間</h4>
+          <h4>車身尺碼與行李廂空間</h4>
           <dl class="spec-dl">
             <dt>長×寬×高</dt><dd class="mono">${esc(c.dimensions_text || "—")}</dd>
+            <dt>行李廂標準</dt><dd class="mono">${c.cargo_std_l != null ? `${c.cargo_std_l.toLocaleString()} L` : "—"}</dd>
+            <dt>後座傾倒最大</dt><dd class="mono">${c.cargo_max_l != null ? `${c.cargo_max_l.toLocaleString()} L` : "—"}</dd>
+            <dt>行李廂細節</dt><dd>${esc(c.cargo_detail || "—")}</dd>
             <dt>空車重量</dt><dd class="mono">${c.weight_kg != null ? `${c.weight_kg.toLocaleString()} kg` : "—"}</dd>
             <dt>迴轉半徑</dt><dd class="mono">${c.turning_radius_m != null ? `${c.turning_radius_m} m` : "—"}</dd>
             <dt>油箱容量</dt><dd class="mono">${c.fuel_tank_l != null ? `${c.fuel_tank_l} L` : "—"}</dd>
-            <dt>行李廂容積</dt><dd>${esc(c.cargo_detail || "—")}</dd>
           </dl>
         </div>
 
         <div class="spec-group">
-          <h4>底盤、座艙與安全</h4>
+          <h4>電子懸吊、底盤、座艙與安全</h4>
           <dl class="spec-dl">
+            <dt>電子懸吊</dt><dd>${adaptiveSuspBadge(c)}<div style="margin-top:4px;">${esc(c.adaptive_suspension_detail || "—")}</div></dd>
             <dt>底盤煞車</dt><dd>${esc(c.chassis_brakes || "—")}</dd>
             <dt>輪胎鋁圈</dt><dd>${esc(c.tires_wheels || "—")}</dd>
             <dt>座艙配備</dt><dd>${esc(c.cockpit_tech || "—")}</dd>
@@ -1066,18 +1211,20 @@
       ["---", ...selected.map(() => "---")],
       ["販售狀態", ...selected.map((c) => c.status)],
       ["建議售價（頂規）", ...selected.map((c) => fmtPrice(c))],
-      ["車身型式／產地", ...selected.map((c) => `${c.category}／${c.origin.split("（")[0]}`)],
-      ["排氣量", ...selected.map((c) => `${c.displacement_cc.toLocaleString()} c.c.`)],
+      ["電子懸吊", ...selected.map((c) => fmtAdaptiveSuspShort(c))],
+      ["車身型式／產地", ...selected.map((c) => `${c.category}／${(c.origin || "").split("（")[0]}`)],
+      ["排氣量", ...selected.map((c) => (c.displacement_cc != null ? `${c.displacement_cc.toLocaleString()} c.c.` : "—"))],
       ["最大馬力／扭力", ...selected.map((c) => fmtPower(c))],
-      ["0–100 km/h", ...selected.map((c) => c.zero_to_hundred_text)],
-      ["變速箱", ...selected.map((c) => c.transmission)],
-      ["驅動方式", ...selected.map((c) => c.drivetrain)],
-      ["平均油耗", ...selected.map((c) => `${c.fuel_economy_kml} km/L`)],
+      ["0–100 km/h", ...selected.map((c) => c.zero_to_hundred_text || "—")],
+      ["變速箱", ...selected.map((c) => c.transmission || "—")],
+      ["驅動方式", ...selected.map((c) => c.drivetrain || "—")],
+      ["平均油耗", ...selected.map((c) => (c.fuel_economy_kml != null ? `${c.fuel_economy_kml} km/L` : "—"))],
       ["年度稅金", ...selected.map((c) => fmtTax(c))],
-      ["車長×寬×高（軸距）", ...selected.map((c) => c.dimensions_text)],
-      ["空車重", ...selected.map((c) => `${c.weight_kg.toLocaleString()} kg`)],
-      ["行李廂容積", ...selected.map((c) => fmtCargoShort(c))],
-      ["氣囊數", ...selected.map((c) => `${c.airbags_count} 具`)],
+      ["車長×寬×高（軸距）", ...selected.map((c) => c.dimensions_text || "—")],
+      ["空車重", ...selected.map((c) => (c.weight_kg != null ? `${c.weight_kg.toLocaleString()} kg` : "—"))],
+      ["行李廂標準容積", ...selected.map((c) => (c.cargo_std_l != null ? `${c.cargo_std_l.toLocaleString()} L` : "—"))],
+      ["後座傾倒最大容積", ...selected.map((c) => (c.cargo_max_l != null ? `${c.cargo_max_l.toLocaleString()} L` : "—"))],
+      ["氣囊數", ...selected.map((c) => (c.airbags_count != null ? `${c.airbags_count} 具` : "—"))],
       ["台灣總代理官網", ...selected.map((c) => c.official_url || "—")],
     ];
     const md = rows.map((r) => `| ${r.map((cell) => String(cell).replace(/\|/g, "／").replace(/\n/g, " ")).join(" | ")} |`).join("\n");
@@ -1100,24 +1247,25 @@
 
   function exportCSV() {
     const headers = [
-      "id", "品牌", "車款名稱（頂規）", "年式/代碼", "販售狀態", "車身型式", "台灣總代理", "產地",
-      "建議售價(萬)", "售價明細", "動力型式", "引擎規格", "排氣量(c.c.)", "最大馬力(ps)", "最大扭力(kg-m)",
+      "id", "品牌", "車款名稱（頂規）", "年式/代碼", "推薦人", "販售狀態", "車身型式", "台灣總代理", "產地",
+      "建議售價(萬)", "售價明細", "電子懸吊", "電子懸吊明細", "動力型式", "引擎規格", "排氣量(c.c.)", "最大馬力(ps)", "最大扭力(kg-m)",
       "0-100(秒)", "變速箱", "驅動方式", "平均油耗(km/L)", "年度稅金(元)",
       "車長(mm)", "車寬(mm)", "車高(mm)", "軸距(mm)", "空車重(kg)", "迴轉半徑(m)",
-      "行李廂標準(L)", "行李廂明細", "底盤煞車", "輪胎鋁圈", "座艙配備", "主被動安全", "氣囊數",
-      "台灣總代理連結", "官方型錄連結",
+      "行李廂標準(L)", "行李廂傾倒最大(L)", "行李廂明細", "底盤煞車", "輪胎鋁圈", "座艙配備", "主被動安全", "氣囊數",
+      "優點筆記", "缺點筆記", "台灣總代理連結", "官方型錄連結",
     ];
     const csvCell = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
     const lines = [headers.map(csvCell).join(",")];
     state.cars.forEach((c) => {
+      const notes = getCombinedNotes(c);
       lines.push(
         [
-          c.id, c.brand, c.display_name, c.model_code, c.status, c.category, c.distributor, c.origin,
-          c.price_wan, c.price_detail, c.powertrain_type, c.engine_spec, c.displacement_cc, c.horsepower_ps, c.torque_kgm,
+          c.id, c.brand, c.display_name, c.model_code, c.recommended_by || "Stewen", c.status, c.category, c.distributor, c.origin,
+          c.price_wan, c.price_detail, fmtAdaptiveSuspShort(c), c.adaptive_suspension_detail, c.powertrain_type, c.engine_spec, c.displacement_cc, c.horsepower_ps, c.torque_kgm,
           c.zero_to_hundred_s ?? "", c.transmission, c.drivetrain, c.fuel_economy_kml, c.tax_annual_twd,
           c.length_mm, c.width_mm, c.height_mm, c.wheelbase_mm, c.weight_kg, c.turning_radius_m,
-          c.cargo_std_l, c.cargo_detail, c.chassis_brakes, c.tires_wheels, c.cockpit_tech, c.safety_adas, c.airbags_count,
-          c.official_url, c.ref_url,
+          c.cargo_std_l, c.cargo_max_l, c.cargo_detail, c.chassis_brakes, c.tires_wheels, c.cockpit_tech, c.safety_adas, c.airbags_count,
+          formatNotesPlain(notes.pros), formatNotesPlain(notes.cons), c.official_url, c.ref_url,
         ]
           .map(csvCell)
           .join(",")
@@ -1267,25 +1415,6 @@
         deleteUserNote(cid, nid);
         return;
       }
-
-      const delCustomBtn = e.target.closest("[data-delete-custom]");
-      if (delCustomBtn) {
-        deleteCustomCar(delCustomBtn.dataset.deleteCustom);
-        return;
-      }
-
-      if (e.target.closest("[data-toast-go-compare]")) {
-        switchView("compare");
-        const tw = $("#added-toast-wrap");
-        if (tw) tw.innerHTML = "";
-        return;
-      }
-
-      if (e.target.closest("[data-toast-close]")) {
-        const tw = $("#added-toast-wrap");
-        if (tw) tw.innerHTML = "";
-        return;
-      }
     });
 
     document.addEventListener("toggle", (e) => {
@@ -1400,9 +1529,7 @@
     }
 
     state.meta = data.meta || {};
-    state.builtinCars = data.cars;
-    loadCustomCars();
-    mergeAllCars();
+    state.cars = data.cars;
     loadLocalNotes();
 
     let saved = null;
@@ -1418,28 +1545,8 @@
 
     bindEvents();
     renderAll();
-
-    // Show toast banner when redirected back after adding/editing a custom car
-    try {
-      const qp = new URLSearchParams(location.search);
-      const addedId = qp.get("added");
-      if (addedId) {
-        const addedCar = getCar(addedId);
-        const tw = $("#added-toast-wrap");
-        if (addedCar && tw) {
-          const joined = qp.get("joined") === "1";
-          tw.innerHTML = `
-            <div class="toast-banner">
-              <span><strong>✓ 已儲存自訂車款：</strong>${esc(addedCar.brand)} ${esc(addedCar.display_name)}（已排在清單最上方${joined ? "並加入並列比較" : ""}）</span>
-              <div style="display:flex;gap:8px;align-items:center;">
-                ${joined ? `<button type="button" class="btn btn-sm btn-primary" data-toast-go-compare="1">立即前往並列比較 →</button>` : ""}
-                <button type="button" class="btn btn-sm" data-toast-close="1">關閉</button>
-              </div>
-            </div>`;
-        }
-        history.replaceState(null, "", location.pathname);
-      }
-    } catch (_) {}
+    fetchCloudNotes();
+    fetchPendingCount();
   }
 
   init();
