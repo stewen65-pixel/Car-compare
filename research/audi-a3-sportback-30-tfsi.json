@@ -73,10 +73,10 @@
     }
   ],
   "images": {
-    "photo": "images/audi-a3-sportback-30-tfsi_dim.svg",
+    "photo": "images/audi-a3-sportback-30-tfsi_ext.jpg",
     "interior": "",
     "dim_svg": "images/audi-a3-sportback-30-tfsi_dim.svg",
-    "official_photo_url": "https://www.audi.com.tw/assets/favicon/favicon.ico",
+    "official_photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/AUDI_A3_SPORTBACK_%28Typ_8Y%29_China_%2810%29.jpg/1280px-AUDI_A3_SPORTBACK_%28Typ_8Y%29_China_%2810%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "official_interior_url": ""
   }
 }

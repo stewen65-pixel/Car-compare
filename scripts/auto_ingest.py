@@ -300,13 +300,14 @@ def download_validated_image(url, basename_no_ext):
         return None
     try:
         parsed = urllib.parse.urlparse(url)
+        is_wiki = "wikimedia.org" in (parsed.netloc or "").lower()
         referer = f"{parsed.scheme}://{parsed.netloc}/" if parsed.netloc else ""
         headers = {
-            "User-Agent": UA,
+            "User-Agent": "car-compare-bot/1.0 (https://github.com/stewen65-pixel/Car-compare)" if is_wiki else UA,
             "Accept": "image/avif,image/webp,image/apng,image/*,*/*;q=0.8",
             "Accept-Language": "zh-TW,zh;q=0.9,en;q=0.8",
         }
-        if referer:
+        if referer and not is_wiki:
             headers["Referer"] = referer
         req = urllib.request.Request(url, headers=headers)
         with urllib.request.urlopen(req, timeout=20) as resp:
@@ -340,31 +341,64 @@ def fetch_microlink_image(page_url):
         return ""
 
 
-def fetch_wikimedia_car_image(query):
-    if not query:
-        return ""
-    try:
-        u = (
-            "https://commons.wikimedia.org/w/api.php?action=query&generator=search"
-            "&gsrnamespace=6&gsrsearch=" + urllib.parse.quote(query)
-            + "&gsrlimit=6&prop=imageinfo&iiprop=url|mime|size&iiurlwidth=1200&format=json"
-        )
-        req = urllib.request.Request(u, headers={"User-Agent": "car-compare-bot/1.0 (https://github.com/stewen65-pixel/Car-compare)"})
-        with urllib.request.urlopen(req, timeout=15) as resp:
-            j = json.loads(resp.read().decode("utf-8"))
-        pages = sorted((j.get("query") or {}).get("pages", {}).values(), key=lambda p: p.get("index", 999))
-        for p in pages:
-            title = (p.get("title") or "").lower()
-            if any(bad in title for bad in ("logo", "emblem", "interior", "badge", "wheel", "steering", "dash", "engine")):
-                continue
-            ii = (p.get("imageinfo") or [{}])[0]
-            mime = ii.get("mime") or ""
-            w = ii.get("width") or 0
-            h = ii.get("height") or 0
-            if mime in ("image/jpeg", "image/png", "image/webp") and w >= 800 and w > h:
-                return ii.get("thumburl") or ii.get("url") or ""
-    except Exception as e:
-        print(f"  [warn] Wikimedia lookup failed: {e}")
+def is_junk_image_url(url):
+    u = str(url or "").lower()
+    return (not u) or any(bad in u for bad in ("favicon", ".ico", ".svg", "logo", "apple-touch-icon", "sprite"))
+
+
+def fetch_wikimedia_car_image(brand, display_name, model_code=""):
+    clean = re.sub(r"[^A-Za-z0-9 ]+", " ", str(display_name or "")).strip()
+    tokens = [t for t in clean.split() if t]
+    gen_tokens = re.findall(r"\b[A-Z][0-9]{1,2}\b|\b[0-9][A-Z]\b|\bMk\d\b|\bB\d\b|\bG\d{2}\b", str(model_code or ""))
+    queries = []
+    if gen_tokens and tokens:
+        queries.append(f"{brand} {' '.join(tokens[:2])} {gen_tokens[0]}".strip())
+    for n in (2, 3, len(tokens), 1):
+        if n > 0:
+            q = f"{brand} {' '.join(tokens[:n])}".strip()
+            if q and q not in queries:
+                queries.append(q)
+
+    bad_words = ("logo", "emblem", "interior", "badge", "wheel", "steering", "dash", "engine", "seat", "cockpit", "cabriolet", "wreck", "crash", "police")
+    for query in queries:
+        try:
+            u = (
+                "https://commons.wikimedia.org/w/api.php?action=query&generator=search"
+                "&gsrnamespace=6&gsrsearch=" + urllib.parse.quote(query)
+                + "&gsrlimit=12&prop=imageinfo&iiprop=url|mime|size&iiurlwidth=1200&format=json"
+            )
+            req = urllib.request.Request(u, headers={"User-Agent": "car-compare-bot/1.0 (https://github.com/stewen65-pixel/Car-compare)"})
+            with urllib.request.urlopen(req, timeout=15) as resp:
+                j = json.loads(resp.read().decode("utf-8"))
+            candidates = []
+            for p in (j.get("query") or {}).get("pages", {}).values():
+                title = (p.get("title") or "").lower()
+                if any(bad in title for bad in bad_words):
+                    continue
+                ii = (p.get("imageinfo") or [{}])[0]
+                mime = ii.get("mime") or ""
+                w = ii.get("width") or 0
+                h = ii.get("height") or 0
+                if mime not in ("image/jpeg", "image/png", "image/webp") or w < 800 or w <= h:
+                    continue
+                score = 0
+                for gt in gen_tokens:
+                    if gt.lower() in title:
+                        score += 50
+                for yr in ("2026", "2025", "2024", "2023"):
+                    if yr in title:
+                        score += 20
+                for old_yr in ("199", "200", "2010", "2011", "2012", "2013", "2014", "2015", "2016"):
+                    if old_yr in title:
+                        score -= 40
+                if "front" in title or "3/4" in title or "img" in title:
+                    score += 5
+                candidates.append((score, -(p.get("index") or 99), ii.get("thumburl") or ii.get("url") or ""))
+            if candidates:
+                candidates.sort(reverse=True)
+                return candidates[0][2]
+        except Exception as e:
+            print(f"  [warn] Wikimedia lookup failed ({query}): {e}")
     return ""
 
 
@@ -398,12 +432,16 @@ def normalize_car_record(raw, req_item, model_used):
 
     dim_svg_rel = f"images/{cid}_dim.svg"
     off_photo_url = str(raw.get("official_photo_url") or req_item.get("official_image") or "").strip()
+    if is_junk_image_url(off_photo_url):
+        off_photo_url = ""
     off_int_url = str(raw.get("official_interior_url") or "").strip()
+    if is_junk_image_url(off_int_url):
+        off_int_url = ""
 
     ext_candidates = []
     for u in [off_photo_url, *(raw.get("fallback_photo_urls") or []), req_item.get("official_image") or ""]:
         u = str(u or "").strip()
-        if u and u not in ext_candidates:
+        if u and not is_junk_image_url(u) and u not in ext_candidates:
             ext_candidates.append(u)
 
     local_ext = None
@@ -414,18 +452,17 @@ def normalize_car_record(raw, req_item, model_used):
             break
     if not local_ext:
         ml_img = fetch_microlink_image(raw.get("official_url") or req_item.get("official_url"))
-        if ml_img:
+        if ml_img and not is_junk_image_url(ml_img):
             local_ext = download_validated_image(ml_img, f"{cid}_ext")
             if local_ext:
                 off_photo_url = ml_img
     if not local_ext:
-        wm_q = f"{brand} {re.sub(r'[^A-Za-z0-9 ]+', ' ', display_name).strip()}"
-        wm_img = fetch_wikimedia_car_image(wm_q)
+        wm_img = fetch_wikimedia_car_image(brand, display_name, raw.get("model_code", ""))
         if wm_img:
             local_ext = download_validated_image(wm_img, f"{cid}_ext")
             if local_ext:
                 off_photo_url = wm_img
-    local_int = download_validated_image(off_int_url, f"{cid}_int")
+    local_int = download_validated_image(off_int_url, f"{cid}_int") if off_int_url else None
 
     status = str(raw.get("status") or "販售中").strip()
     status_code = "discontinued" if any(k in status for k in ("停產", "完售", "下架")) else "active"

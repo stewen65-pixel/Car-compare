@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "車輛候選清單｜台灣總代理頂規規格與比較",
-    "updated_at": "2026-12-19 00:15",
+    "updated_at": "2026-12-19 00:19",
     "count": 10,
     "default_compare_ids": [
       "vw-golf-r-variant",
@@ -85,10 +85,10 @@
         }
       ],
       "images": {
-        "photo": "images/audi-a3-sportback-30-tfsi_dim.svg",
+        "photo": "images/audi-a3-sportback-30-tfsi_ext.jpg",
         "interior": "",
         "dim_svg": "images/audi-a3-sportback-30-tfsi_dim.svg",
-        "official_photo_url": "https://www.audi.com.tw/assets/favicon/favicon.ico",
+        "official_photo_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/AUDI_A3_SPORTBACK_%28Typ_8Y%29_China_%2810%29.jpg/1280px-AUDI_A3_SPORTBACK_%28Typ_8Y%29_China_%2810%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
         "official_interior_url": ""
       }
     },
