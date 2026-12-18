@@ -69,7 +69,7 @@ const TRACKING_PARAMS = [
 const KV_REQUESTS_KEY = "requests:list";
 const KV_NOTES_KEY = "notes:all";
 const KV_DIGEST_KEY = "digest:state";
-const CRON_SCHEDULE_LABEL = "每日台灣時間 09:00 / 13:00 / 17:00 / 21:00";
+const CRON_SCHEDULE_LABEL = "每 5 分鐘自動巡檢一次（有異動立即寫入與通知，無異動每小時更新心跳）";
 const DEFAULT_GITHUB_REPO = "stewen65-pixel/Car-compare";
 const MAX_HTML_BYTES = 65536;
 const MAX_REQUESTS = 120;
@@ -689,6 +689,8 @@ async function readDigestState(env) {
       last_trigger: data.last_trigger || null,
       last_pending_count: Number(data.last_pending_count || 0),
       last_notes_count: Number(data.last_notes_count || 0),
+      last_pending_sig: String(data.last_pending_sig || ""),
+      last_notes_sig: String(data.last_notes_sig || ""),
       last_new_requests: Number(data.last_new_requests || 0),
       last_new_notes: Number(data.last_new_notes || 0),
       notified_request_ids: Array.isArray(data.notified_request_ids) ? data.notified_request_ids : [],
@@ -701,6 +703,8 @@ async function readDigestState(env) {
     last_trigger: null,
     last_pending_count: 0,
     last_notes_count: 0,
+    last_pending_sig: "",
+    last_notes_sig: "",
     last_new_requests: 0,
     last_new_notes: 0,
     notified_request_ids: [],
@@ -861,24 +865,43 @@ async function runScheduledCheck(env, { trigger = "cron", force = false } = {}) 
     }
   }
 
+  const pendingSig = pending.map((r) => r.id).join(",");
+  const notesSig = `${allNotes.length}:${allNotes.length ? allNotes[allNotes.length - 1].id : ""}`;
+  const prevMs = prevState.last_checked_at ? Date.parse(prevState.last_checked_at) : 0;
+  const elapsedMs = Number.isFinite(prevMs) && prevMs > 0 ? Date.now() - prevMs : Infinity;
+  const heartbeatDue = elapsedMs >= 55 * 60 * 1000;
+  const stateChanged =
+    !prevState.last_checked_at ||
+    pending.length !== prevState.last_pending_count ||
+    allNotes.length !== prevState.last_notes_count ||
+    pendingSig !== (prevState.last_pending_sig || "") ||
+    notesSig !== (prevState.last_notes_sig || "") ||
+    channelsUsed.length > 0;
+  const shouldPersist = force || trigger === "manual" || stateChanged || heartbeatDue;
+
   const nextState = {
-    last_checked_at: new Date().toISOString(),
-    last_trigger: trigger,
+    last_checked_at: shouldPersist ? new Date().toISOString() : prevState.last_checked_at,
+    last_trigger: shouldPersist ? trigger : prevState.last_trigger,
     last_pending_count: pending.length,
     last_notes_count: allNotes.length,
+    last_pending_sig: pendingSig,
+    last_notes_sig: notesSig,
     last_new_requests: newRequests.length,
     last_new_notes: newNotes.length,
     notified_request_ids: Array.from(notifiedReqSet).slice(-300),
     notified_note_ids: Array.from(notifiedNoteSet).slice(-300),
-    last_notify_channels: channelsUsed,
+    last_notify_channels: channelsUsed.length > 0 ? channelsUsed : prevState.last_notify_channels,
   };
 
-  await env.CAR_KV.put(KV_DIGEST_KEY, JSON.stringify(nextState));
+  if (shouldPersist) {
+    await env.CAR_KV.put(KV_DIGEST_KEY, JSON.stringify(nextState));
+  }
 
   console.log(
     JSON.stringify({
       message: "scheduled_patrol_complete",
       trigger,
+      persisted: shouldPersist,
       pending_count: pending.length,
       total_notes_count: allNotes.length,
       new_requests: newRequests.length,
@@ -889,6 +912,7 @@ async function runScheduledCheck(env, { trigger = "cron", force = false } = {}) 
 
   return {
     ok: true,
+    persisted: shouldPersist,
     pending_count: pending.length,
     total_notes_count: allNotes.length,
     new_requests_count: newRequests.length,
