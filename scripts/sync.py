@@ -33,16 +33,19 @@ CONFIG_PATH = os.path.join(ROOT, ".sheet-config.json")
 WORKER_CONFIG_PATH = os.path.join(ROOT, ".worker-config.json")
 
 
+DEFAULT_WORKER_URL = "https://car-compare-api.stewen65.workers.dev"
+
+
 def load_worker_config():
     url = os.environ.get("CAR_WORKER_URL", "").rstrip("/")
     token = os.environ.get("CAR_WORKER_ADMIN_TOKEN", "")
     if os.path.exists(WORKER_CONFIG_PATH):
         with open(WORKER_CONFIG_PATH, "r", encoding="utf-8") as f:
             cfg = json.load(f)
-            url = cfg.get("worker_url", url).rstrip("/")
-            token = cfg.get("admin_token", token)
+            url = (cfg.get("worker_url") or cfg.get("api_base") or url).rstrip("/")
+            token = cfg.get("admin_token") or token
     if not url:
-        raise RuntimeError("Missing worker_url in .worker-config.json or CAR_WORKER_URL env var")
+        url = DEFAULT_WORKER_URL
     return url, token
 
 
