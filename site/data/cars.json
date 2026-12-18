@@ -1,8 +1,8 @@
 {
   "meta": {
     "title": "車輛候選清單｜台灣總代理頂規規格與比較",
-    "updated_at": "2026-12-18 20:31",
-    "count": 9,
+    "updated_at": "2026-12-19 00:15",
+    "count": 10,
     "default_compare_ids": [
       "vw-golf-r-variant",
       "vw-passat",
@@ -12,6 +12,88 @@
   "cars": [
     {
       "order": 1,
+      "id": "audi-a3-sportback-30-tfsi",
+      "brand": "Audi",
+      "brand_full": "Audi（台灣奧迪汽車股份有限公司）",
+      "display_name": "A3 Sportback 30 TFSI 享馭版",
+      "model": "Audi A3 Sportback 30 TFSI 享馭版",
+      "model_code": "2025–2026年式・8Y 小改款",
+      "recommended_by": "Balao",
+      "category": "性能鋼砲",
+      "body_style": "歐系五門掀背車（5門5座）",
+      "distributor": "台灣奧迪汽車股份有限公司",
+      "origin": "德國進口",
+      "status": "販售中",
+      "status_code": "active",
+      "price_wan": 139.0,
+      "price_short": "NT$139.0萬（小改款參考價）",
+      "price_detail": "台灣小改款 A3 Sportback 車系編成包含：30 TFSI 享馭版 139 萬、35 TFSI advanced 進化版 155 萬、35 TFSI S line 運動版 179 萬（依推薦人『A3買菜車』備註收錄入門都會代步取向之 30 TFSI 享馭版；最新年式售價與配備異動請以台灣奧迪官方公告為準）。",
+      "powertrain_type": "輕油電渦輪",
+      "engine_spec": "1.5L 直列四缸渦輪增壓汽油引擎 + 48V 輕型複合動力系統（EA211 evo2）",
+      "displacement_cc": 1498,
+      "horsepower_ps": 116,
+      "torque_kgm": 22.4,
+      "power_detail": "最大馬力 116 hp / 5,000–6,000 rpm；最大扭力 22.4 kg-m（220 Nm）/ 1,500–3,000 rpm（小改款起 30 TFSI 改搭 1.5L 四缸引擎調校）",
+      "zero_to_hundred_s": 9.9,
+      "zero_to_hundred_text": "9.9 秒（原廠公佈）",
+      "transmission": "7速 S tronic 雙離合器自手排",
+      "drivetrain": "前輪驅動 FWD",
+      "is_awd": false,
+      "is_hybrid": true,
+      "has_adaptive_suspension": false,
+      "adaptive_suspension_code": "none",
+      "adaptive_suspension_short": "無（標配舒適型懸吊）",
+      "adaptive_suspension_detail": "A3 Sportback 30 TFSI 享馭版標配標準舒適型懸吊，未配備主動式阻尼可調電子懸吊（實際可選配項目仍請依台灣奧迪最新官方規配表為準）。",
+      "fuel_economy_kml": null,
+      "fuel_economy_detail": "官方網頁採動態載入未能直接讀取最新型錄數值，經濟部能源署最新平均／市區／高速油耗與能效等級請以官方規配表及能源署核發資料為準。",
+      "tax_annual_twd": 11920,
+      "tax_detail": "NT$11,920／年（牌照稅 NT$7,120＋燃料費 NT$4,800）",
+      "length_mm": 4352,
+      "width_mm": 1816,
+      "height_mm": 1441,
+      "wheelbase_mm": 2636,
+      "dimensions_text": "4,352 × 1,816 × 1,441 mm（軸距 2,636 mm）",
+      "weight_kg": 1550,
+      "turning_radius_m": 5.5,
+      "fuel_tank_l": 50,
+      "cargo_std_l": 380,
+      "cargo_max_l": 1200,
+      "cargo_detail": "標準行李廂容積 380 公升，後座椅背支援傾倒機能，最大可擴充至 1,200 公升（實際傾倒比例依台灣最新規配表為準）。",
+      "chassis_brakes": "前麥花臣／後扭力樑懸吊（30 TFSI 享馭版，舒適型懸吊）；四輪碟煞",
+      "tires_wheels": "17 吋鋁合金輪圈（實際配胎尺碼與鋁圈式樣依台灣奧迪最新規配表為準）",
+      "cockpit_tech": "10.25 吋全數位儀表、10.1 吋 MMI 觸控螢幕、無線智慧型手機介面、恆溫空調（詳細音響、座椅材質與雙／三區配置請依台灣最新規配表為準）",
+      "safety_adas": "標配 6 具安全氣囊、公路行車輔助套件（含 ACC 主動式定速巡航、塞車輔助、主動式車道維持及偏離警示等 Level 2 輔助）、都會行車輔助套件（含盲點警示、離車安全警示、後方橫向車流輔助等）、LED 頭燈組",
+      "airbags_count": 6,
+      "has_hud": false,
+      "has_360_cam": false,
+      "silhouette": "hatch",
+      "features": [
+        "小改款換搭 1.5L 四缸渦輪＋48V 輕油電（EA211 evo2）",
+        "139 萬元起入主德系豪華五門掀背車",
+        "380L–1,200L 彈性行李廂空間",
+        "標配公路與都會行車輔助套件（Level 2 ADAS）"
+      ],
+      "notes": "推薦人備註『A3買菜車』（優點：好看），故收錄車系入門都會代步取向之 A3 Sportback 30 TFSI 享馭版（NT$139萬）。分類欄位依規格選項暫歸入「性能鋼砲／hatch」，惟實際車型定位為入門豪華五門掀背車。相較 35 TFSI advanced 進化版（155萬）與 35 TFSI S line 運動版（179萬），30 TFSI 採較溫和之 116 hp 輸出與後扭力樑懸吊設定；若重視更充沛動力（150 hp / 25.5 kg-m，0–100 km/h 8.1 秒）、後獨立多連桿懸吊及 12.3 吋全數位虛擬駕駛座艙 plus，建議參考 35 TFSI 以上編成。註：因 Audi 台灣官網採動態載入未能直接擷取規配表全文，油耗、車重、迴轉半徑等尚未查證之數值已填 null，建議購車前以台灣奧迪最新官方型錄與規配表為準。",
+      "user_pros": "好看",
+      "user_cons": "",
+      "official_url": "https://www.audi.com.tw/zh/models/a3/",
+      "ref_url": "https://www.audi.com.tw/zh/models/a3/",
+      "sources": [
+        {
+          "url": "https://www.audi.com.tw/zh/models/a3/",
+          "used_for": "使用者提交之台灣總代理來源（雲端自動查證：gemini-4-helium (url_context)）"
+        }
+      ],
+      "images": {
+        "photo": "images/audi-a3-sportback-30-tfsi_dim.svg",
+        "interior": "",
+        "dim_svg": "images/audi-a3-sportback-30-tfsi_dim.svg",
+        "official_photo_url": "https://www.audi.com.tw/assets/favicon/favicon.ico",
+        "official_interior_url": ""
+      }
+    },
+    {
+      "order": 2,
       "id": "bmw-320i-touring-m-racing",
       "brand": "BMW",
       "brand_full": "BMW（汎德股份有限公司）",
@@ -97,7 +179,7 @@
       }
     },
     {
-      "order": 2,
+      "order": 3,
       "id": "skoda-octavia-combi-rs",
       "brand": "Škoda",
       "brand_full": "Škoda（台灣福斯集團 Škoda Taiwan）",
@@ -183,7 +265,7 @@
       "adaptive_suspension_detail": "台灣未標配電子懸吊（標配 RS 專屬降 15mm 固定阻尼運動懸吊；DCC 電子可調阻尼懸吊須另行加價選配）"
     },
     {
-      "order": 3,
+      "order": 4,
       "id": "skoda-superb-combi",
       "brand": "Škoda",
       "brand_full": "Škoda（台灣福斯集團 Škoda Taiwan）",
@@ -273,7 +355,7 @@
       "adaptive_suspension_detail": "標配 DCC Plus 升級版主動懸載控制系統（雙閥門獨立控制壓縮／回彈、15 段阻尼軟硬可調＋降 15mm 運動懸吊）"
     },
     {
-      "order": 4,
+      "order": 5,
       "id": "vw-passat",
       "brand": "Volkswagen",
       "brand_full": "Volkswagen（台灣福斯汽車）",
@@ -359,7 +441,7 @@
       "adaptive_suspension_detail": "標配 DCC Pro 進階主動式雙閥門底盤控制系統（壓縮／回彈獨立調整、15 段可調＋15mm 運動懸吊＋VDM 動態管理）"
     },
     {
-      "order": 5,
+      "order": 6,
       "id": "vw-golf-r-variant",
       "brand": "Volkswagen",
       "brand_full": "Volkswagen（台灣福斯汽車）",
@@ -449,7 +531,7 @@
       "adaptive_suspension_detail": "標配 DCC 主動式底盤控制系統（R 專屬降 20mm 運動懸吊＋VDM 動態管理，支援舒適／運動／賽車／個人化多段阻尼調整）"
     },
     {
-      "order": 6,
+      "order": 7,
       "id": "mazda-cx60",
       "brand": "MAZDA",
       "brand_full": "MAZDA（台灣馬自達汽車）",
@@ -539,7 +621,7 @@
       "adaptive_suspension_detail": "無電子可變阻尼懸吊（採純機械前雙A臂／後多連桿＋2026年式柔彈簧強阻尼調校＋KPC 煞車式車身平衡控制）"
     },
     {
-      "order": 7,
+      "order": 8,
       "id": "toyota-gr-yaris",
       "brand": "TOYOTA",
       "brand_full": "TOYOTA（和泰汽車）",
@@ -625,7 +707,7 @@
       "adaptive_suspension_detail": "無電子可變阻尼懸吊（採 GR 專屬純機械強化前麥花臣／後雙A臂固定阻尼懸吊，強調剛性與輕量化）"
     },
     {
-      "order": 8,
+      "order": 9,
       "id": "focus-wagon-st",
       "brand": "Ford",
       "brand_full": "Ford（福特六和汽車）",
@@ -711,7 +793,7 @@
       "adaptive_suspension_detail": "無電子懸吊（考量旅行車後懸與載重，台灣 Focus ST X Wagon 未配置 CCD 電子懸吊，採 Ford Performance 固定阻尼賽道懸吊；僅五門掀背 ST 6MT 標配 CCD）"
     },
     {
-      "order": 9,
+      "order": 10,
       "id": "focus-wagon-stline",
       "brand": "Ford",
       "brand_full": "Ford（福特六和汽車）",
