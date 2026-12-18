@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=20261218-2" />
 </head>
 <body>
   <header class="site-header">
@@ -69,8 +69,8 @@
           </div>
           <div class="pill-group" id="category-pills"></div>
           <select id="sort-select" class="sort-select" aria-label="排序方式">
-            <option value="newest" selected>排序：最新加入優先（反向）</option>
-            <option value="order">排序：最早加入優先</option>
+            <option value="order" selected>排序：預設清單順序</option>
+            <option value="newest">排序：反向順序</option>
             <option value="price-asc">建議售價：低 → 高</option>
             <option value="price-desc">建議售價：高 → 低</option>
             <option value="hp-desc">最大馬力：高 → 低</option>
@@ -136,8 +136,8 @@
           </div>
           <div class="pill-group">
             <select id="matrix-sort-select" class="sort-select" style="margin-left:0;" aria-label="總表排序">
-              <option value="newest" selected>排序：最新加入優先（反向）</option>
-              <option value="order">排序：最早加入優先</option>
+              <option value="order" selected>排序：預設清單順序</option>
+              <option value="newest">排序：反向順序</option>
               <option value="price-asc">建議售價：低 → 高</option>
               <option value="hp-desc">最大馬力：高 → 低</option>
               <option value="torque-desc">最大扭力：高 → 低</option>
@@ -186,7 +186,7 @@
     </div>
   </div>
 
-  <script src="data/cars.js"></script>
-  <script src="app.js"></script>
+  <script src="data/cars.js?v=20261218-2"></script>
+  <script src="app.js?v=20261218-2"></script>
 </body>
 </html>

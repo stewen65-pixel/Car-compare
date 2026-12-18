@@ -19,7 +19,7 @@
       activeOnly: false,
       globalDim: false,
     },
-    sortBy: "newest",
+    sortBy: "order",
     cardMediaMode: {}, // id -> 'photo' | 'interior' | 'dim'
     openNotesCards: {},
     noteDraftType: {},
@@ -28,7 +28,7 @@
     compareIds: [],
     compareMediaMode: {}, // id -> 'dim' | 'interior'
     diffOnly: false,
-    matrixSortBy: "newest",
+    matrixSortBy: "order",
     lightbox: { items: [], idx: 0 },
     detailId: null,
     detailImgIdx: 0,
@@ -374,7 +374,7 @@
       "cargo-desc": (a, b) => (b.cargo_std_l ?? -1) - (a.cargo_std_l ?? -1),
       "length-asc": (a, b) => (a.length_mm ?? 99999) - (b.length_mm ?? 99999),
     };
-    return [...list].sort(sortMap[sortKey] || sortMap.newest);
+    return [...list].sort(sortMap[sortKey] || sortMap.order);
   }
 
   function getFilteredCars() {

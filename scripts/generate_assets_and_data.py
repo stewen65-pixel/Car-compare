@@ -664,6 +664,12 @@ def make_dim_svg(car):
 
 
 def main():
+    # Reverse default list order: Passat (1) -> Golf R Variant (2) -> CX-60 (3) -> GR Yaris (4) -> Focus ST (5) -> Focus ST-Line (6)
+    ordered_cars = list(reversed(CARS))
+    for idx, car in enumerate(ordered_cars, start=1):
+        car["order"] = idx
+    CARS[:] = ordered_cars
+
     tz_tw = timezone(timedelta(hours=8))
     now_str = datetime.now(tz_tw).strftime("%Y-%m-%d %H:%M")
 
