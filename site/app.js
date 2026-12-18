@@ -19,7 +19,7 @@
       activeOnly: false,
       globalDim: false,
     },
-    sortBy: "order",
+    sortBy: "newest",
     cardMediaMode: {}, // id -> 'photo' | 'interior' | 'dim'
     openNotesCards: {},
     noteDraftType: {},
@@ -28,7 +28,7 @@
     compareIds: [],
     compareMediaMode: {}, // id -> 'dim' | 'interior'
     diffOnly: false,
-    matrixSortBy: "order",
+    matrixSortBy: "newest",
     lightbox: { items: [], idx: 0 },
     detailId: null,
     detailImgIdx: 0,
@@ -364,6 +364,7 @@
   // ---------- Filtered & Sorted List ----------
   function sortCars(list, sortKey) {
     const sortMap = {
+      newest: (a, b) => (b.order ?? 0) - (a.order ?? 0),
       order: (a, b) => (a.order ?? 99) - (b.order ?? 99),
       "price-asc": (a, b) => (a.price_wan ?? 9999) - (b.price_wan ?? 9999),
       "price-desc": (a, b) => (b.price_wan ?? -1) - (a.price_wan ?? -1),
@@ -373,7 +374,7 @@
       "cargo-desc": (a, b) => (b.cargo_std_l ?? -1) - (a.cargo_std_l ?? -1),
       "length-asc": (a, b) => (a.length_mm ?? 99999) - (b.length_mm ?? 99999),
     };
-    return [...list].sort(sortMap[sortKey] || sortMap.order);
+    return [...list].sort(sortMap[sortKey] || sortMap.newest);
   }
 
   function getFilteredCars() {
