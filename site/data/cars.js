@@ -2,8 +2,8 @@
 window.CAR_DATA = {
   "meta": {
     "title": "車輛候選清單｜台灣總代理頂規規格與比較",
-    "updated_at": "2026-12-18 19:26",
-    "count": 8,
+    "updated_at": "2026-12-18 20:31",
+    "count": 9,
     "default_compare_ids": [
       "vw-golf-r-variant",
       "vw-passat",
@@ -13,6 +13,92 @@ window.CAR_DATA = {
   "cars": [
     {
       "order": 1,
+      "id": "bmw-320i-touring-m-racing",
+      "brand": "BMW",
+      "brand_full": "BMW（汎德股份有限公司）",
+      "display_name": "320i Touring M Racing Edition",
+      "model": "BMW 320i Touring M Racing Edition（G21 LCI）",
+      "model_code": "2026年式・G21 LCI（指定編成）",
+      "recommended_by": "Stewen",
+      "category": "旅行車",
+      "body_style": "豪華後驅運動旅行車（5門5座）",
+      "distributor": "汎德股份有限公司（BMW Taiwan）",
+      "origin": "德國進口（慕尼黑廠）",
+      "status": "販售中",
+      "status_code": "active",
+      "price_wan": 264.0,
+      "price_short": "NT$264.0萬（2026年式）",
+      "price_detail": "建議售價 NT$2,640,000（2026年式 G21 LCI；依推薦人指定收錄 320i Touring M Racing Edition；同車系另有 318i Sport 199萬、318i M Sport 225萬、330i M Sport 306萬、M340i xDrive 375萬）",
+      "powertrain_type": "汽油渦輪",
+      "engine_spec": "2.0L BMW TwinPower Turbo 直列四缸 DOHC 16V 汽油渦輪增壓引擎（B48）",
+      "displacement_cc": 1998,
+      "horsepower_ps": 184,
+      "torque_kgm": 30.6,
+      "power_detail": "最大馬力 184 hp / 5,000 rpm；最大扭力 30.6 kg-m（300 Nm）/ 1,350–4,000 rpm",
+      "zero_to_hundred_s": 7.6,
+      "zero_to_hundred_text": "7.6 秒（原廠公佈）",
+      "transmission": "Steptronic 運動化八速手自排（附方向盤換檔撥片、Sprint 運動衝刺功能）",
+      "drivetrain": "後輪驅動 RWD",
+      "is_awd": false,
+      "is_hybrid": false,
+      "has_adaptive_suspension": true,
+      "adaptive_suspension_code": "standard",
+      "adaptive_suspension_short": "標配 M 跑車化電子懸吊（降 10mm）",
+      "adaptive_suspension_detail": "台灣標配 M 跑車化電子懸吊系統（車身降低 10mm，含電子可變式阻尼避震器，可依行車模式切換舒適／運動阻尼），搭配可變式運動轉向系統與 M 煞車套件（紅色卡鉗）",
+      "fuel_economy_kml": 13.8,
+      "fuel_economy_detail": "平均 13.8 km/L（市區 11.41 / 高速 15.65 km/L；經濟部能源署測試值）",
+      "tax_annual_twd": 17410,
+      "tax_detail": "NT$17,410／年（牌照稅 NT$11,230＋燃料費 NT$6,180）",
+      "length_mm": 4713,
+      "width_mm": 1827,
+      "height_mm": 1430,
+      "wheelbase_mm": 2851,
+      "dimensions_text": "4,713 × 1,827 × 1,430 mm（軸距 2,851 mm；M 跑車化電子懸吊車高降 10mm）",
+      "weight_kg": 1585,
+      "turning_radius_m": 5.7,
+      "fuel_tank_l": 59,
+      "cargo_std_l": 500,
+      "cargo_max_l": 1510,
+      "cargo_detail": "標準 500 L ／ 後座 40/20/40 分離傾倒 1,510 L（同級獨有獨立開啟式後擋風玻璃、感應電動尾門、底板收納格與行李廂分隔網）",
+      "chassis_brakes": "前鋁合金雙接頭彈簧柱／後五連桿・標配 M 跑車化電子懸吊（車身降 10mm）＋可變式運動轉向系統＋M 煞車套件（紅色卡鉗）四輪通風碟煞＋M Sport 進階外觀套件",
+      "tires_wheels": "225/45 R18・18吋 M 雙輻式 848M 雙色輕合金鋁圈（7.5J×18）",
+      "cockpit_tech": "BMW Operating System 8.5・12.3吋虛擬數位儀錶＋14.9吋中控觸控曲面螢幕（無線 Apple CarPlay/Android Auto）・BMW 車況抬頭顯示器（HUD）・AR 擴增實境導航・M Nappa 真皮平底方向盤（附換檔撥片＋Sprint 衝刺）・頂級水晶中控套件・M 碳纖維飾板・M 縫線安全帶・Sensatec 透氣皮質雙前座電動跑車座椅（附駕駛座記憶與雙前座電動腰靠）・harman/kardon 高傳真音響系統（16支揚聲器）・豪華型三區恆溫空調・BMW 手機數位鑰匙・手機無線充電（註：全景天窗為 330i 以上標配）",
+      "safety_adas": "6具 SRS 氣囊；BMW Personal CoPilot 智慧駕駛輔助科技 Level 2（全速域主動車距定速 ACC、主動車道維持輔助、壅塞交通輔助、車側防撞、路口車流防撞、閃避轉向輔助、盲點偵測、後方車流與防追撞警示）；360度環景輔助攝影、遠端 3D 監控、自動停車輔助、50m 自動倒車輔助；光型變化智慧 LED 頭燈（M Sport 進階燻黑造型頭燈）",
+      "airbags_count": 6,
+      "has_hud": true,
+      "has_360_cam": true,
+      "silhouette": "wagon",
+      "features": [
+        "264萬入主正統德國慕尼黑廠後驅旅行車，直接標配 M 跑車化電子懸吊（降 10mm）、可變式運動轉向與紅色 M 煞車套件",
+        "M Racing Edition 升級 M Sport 進階套件（燻黑智慧 LED 頭燈、黑色高光澤水箱護罩與車頂架）、M 碳纖維飾板、M 縫線安全帶與 Sprint 衝刺功能",
+        "座艙滿配 BMW OS 8.5 曲面雙螢幕、HUD、AR 導航、頂級水晶中控、harman/kardon 16支揚聲器與 360° 環景／50m 自動倒車輔助",
+        "行李廂標準 500 L／40:20:40 傾倒最大 1,510 L，並具備同級獨有的「獨立開啟式後擋風玻璃」，狹窄車位拿取物品超方便"
+      ],
+      "notes": "依 Stewen 透過線上申請指定收錄 2026年式 BMW 320i Touring M Racing Edition（264萬）。此編成是 3 系列 Touring 最親民即可同時擁有「標配 M 跑車化電子懸吊＋紅色 M 煞車＋可變轉向＋M 碳纖維飾板＋HUD＋harman/kardon 16喇叭＋360環景」的車型；若重視更大馬力或全景天窗，可向上比較 330i M Sport（306萬／245hp）或 M340i xDrive（375萬／381hp）。",
+      "user_pros": "",
+      "user_cons": "",
+      "official_url": "https://www.bmw.com.tw/zh/all-models/3-series/bmw-3-series-touring/bmw-3-series-touring.html",
+      "ref_url": "https://www.bmw.com.tw/content/dam/bmw/marketTW/bmw_com_tw/zh_TW/download/ebrochure/3-series/261110-bmw-3-series-touring-g21-technical-data.pdf.asset.1794366129224.pdf",
+      "sources": [
+        {
+          "url": "https://www.bmw.com.tw/content/dam/bmw/marketTW/bmw_com_tw/zh_TW/download/ebrochure/3-series/261110-bmw-3-series-touring-g21-technical-data.pdf.asset.1794366129224.pdf",
+          "used_for": "BMW 總代理汎德 2026年式 G21 LCI 3 系列 Touring 官方規格配備表 PDF（售價 264萬、184hp/30.6kg-m、0-100 7.6s、4,713×1,827×1,430mm、1,585kg、500–1,510L、M 跑車化電子懸吊、M 紅色煞車、M 碳纖維飾板）"
+        },
+        {
+          "url": "https://www.bmw.com.tw/zh/all-models/3-series/bmw-3-series-touring/bmw-3-series-touring.html",
+          "used_for": "BMW 台灣總代理官方 3 系列 Touring 車款頁（德國慕尼黑廠產地、獨立開啟後擋玻璃、OS 8.5、Personal CoPilot、500–1,510L）"
+        }
+      ],
+      "images": {
+        "photo": "images/bmw-320i-touring-m-racing_ext.jpg",
+        "interior": "images/bmw-320i-touring-m-racing_int.jpg",
+        "dim_svg": "images/bmw-320i-touring-m-racing_dim.svg",
+        "official_photo_url": "https://autos.yahoo.com.tw/p/r/w880/car-trim/July2026/ecbbb54e84d2e33405c3229f278a07eb.jpeg",
+        "official_interior_url": "https://autos.yahoo.com.tw/p/r/w880/car-trim/December2024/04c27ba3f2260c7b1434d6baeb55ccfa.jpeg"
+      }
+    },
+    {
+      "order": 2,
       "id": "skoda-octavia-combi-rs",
       "brand": "Škoda",
       "brand_full": "Škoda（台灣福斯集團 Škoda Taiwan）",
@@ -98,7 +184,7 @@ window.CAR_DATA = {
       "adaptive_suspension_detail": "台灣未標配電子懸吊（標配 RS 專屬降 15mm 固定阻尼運動懸吊；DCC 電子可調阻尼懸吊須另行加價選配）"
     },
     {
-      "order": 2,
+      "order": 3,
       "id": "skoda-superb-combi",
       "brand": "Škoda",
       "brand_full": "Škoda（台灣福斯集團 Škoda Taiwan）",
@@ -188,7 +274,7 @@ window.CAR_DATA = {
       "adaptive_suspension_detail": "標配 DCC Plus 升級版主動懸載控制系統（雙閥門獨立控制壓縮／回彈、15 段阻尼軟硬可調＋降 15mm 運動懸吊）"
     },
     {
-      "order": 3,
+      "order": 4,
       "id": "vw-passat",
       "brand": "Volkswagen",
       "brand_full": "Volkswagen（台灣福斯汽車）",
@@ -274,7 +360,7 @@ window.CAR_DATA = {
       "adaptive_suspension_detail": "標配 DCC Pro 進階主動式雙閥門底盤控制系統（壓縮／回彈獨立調整、15 段可調＋15mm 運動懸吊＋VDM 動態管理）"
     },
     {
-      "order": 4,
+      "order": 5,
       "id": "vw-golf-r-variant",
       "brand": "Volkswagen",
       "brand_full": "Volkswagen（台灣福斯汽車）",
@@ -364,7 +450,7 @@ window.CAR_DATA = {
       "adaptive_suspension_detail": "標配 DCC 主動式底盤控制系統（R 專屬降 20mm 運動懸吊＋VDM 動態管理，支援舒適／運動／賽車／個人化多段阻尼調整）"
     },
     {
-      "order": 5,
+      "order": 6,
       "id": "mazda-cx60",
       "brand": "MAZDA",
       "brand_full": "MAZDA（台灣馬自達汽車）",
@@ -454,7 +540,7 @@ window.CAR_DATA = {
       "adaptive_suspension_detail": "無電子可變阻尼懸吊（採純機械前雙A臂／後多連桿＋2026年式柔彈簧強阻尼調校＋KPC 煞車式車身平衡控制）"
     },
     {
-      "order": 6,
+      "order": 7,
       "id": "toyota-gr-yaris",
       "brand": "TOYOTA",
       "brand_full": "TOYOTA（和泰汽車）",
@@ -540,7 +626,7 @@ window.CAR_DATA = {
       "adaptive_suspension_detail": "無電子可變阻尼懸吊（採 GR 專屬純機械強化前麥花臣／後雙A臂固定阻尼懸吊，強調剛性與輕量化）"
     },
     {
-      "order": 7,
+      "order": 8,
       "id": "focus-wagon-st",
       "brand": "Ford",
       "brand_full": "Ford（福特六和汽車）",
@@ -626,7 +712,7 @@ window.CAR_DATA = {
       "adaptive_suspension_detail": "無電子懸吊（考量旅行車後懸與載重，台灣 Focus ST X Wagon 未配置 CCD 電子懸吊，採 Ford Performance 固定阻尼賽道懸吊；僅五門掀背 ST 6MT 標配 CCD）"
     },
     {
-      "order": 8,
+      "order": 9,
       "id": "focus-wagon-stline",
       "brand": "Ford",
       "brand_full": "Ford（福特六和汽車）",
