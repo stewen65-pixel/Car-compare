@@ -741,7 +741,9 @@
                       return `
                         <div class="scale-bar-row">
                           <div class="scale-bar-label">
-                            <span class="scale-bar-name">${esc(c.display_name.split("（")[0])}${isBest ? `<span class="best-pill">${m.bestLabel}</span>` : ""}</span>
+                            <span class="scale-bar-name-wrap">
+                              <span class="scale-bar-name">${esc(c.display_name.split("（")[0])}</span>${isBest ? `<span class="best-pill">${m.bestLabel}</span>` : ""}
+                            </span>
                             <span class="mono">${v != null ? `${v.toLocaleString()} ${m.unit}` : "—"}</span>
                           </div>
                           <div class="scale-bar-track">

@@ -830,12 +830,20 @@ a:hover {
   gap: 8px;
 }
 
+.scale-bar-name-wrap {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+  gap: 5px;
+}
+
 .scale-bar-name {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
   color: var(--ink);
   font-weight: 500;
+  min-width: 0;
 }
 
 .scale-bar-track {
@@ -864,7 +872,8 @@ a:hover {
   color: var(--ok);
   padding: 1px 6px;
   border-radius: 999px;
-  margin-left: 5px;
+  flex-shrink: 0;
+  white-space: nowrap;
 }
 
 /* Comparison Table */
