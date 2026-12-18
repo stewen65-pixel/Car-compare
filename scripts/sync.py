@@ -745,16 +745,46 @@ def add_car_from_json(json_path):
     print(f"Added car '{new_car['id']}' at position #1, total={len(cars)}")
 
 
+def print_digest():
+    data = worker_api("GET", "/api/digest")
+    dig = data.get("digest") or {}
+    channels = data.get("channels_configured") or {}
+    print("=== 24/7 雲端巡檢狀態（car-compare-api）===")
+    print(f"排程頻率：{data.get('cron_schedule', '—')}")
+    print(f"最後巡檢時間：{dig.get('last_checked_at') or '尚未執行過'}")
+    print(f"目前待收錄車款：{data.get('pending_count', 0)} 筆（歷史總申請 {data.get('total_requests_count', 0)} 筆）")
+    print(f"雲端訪客筆記總數：{data.get('total_notes_count', 0)} 則")
+    print(f"通知通道：GitHub Issue={'已啟用' if channels.get('github_issue_alert') else '未設定'}｜Webhook={'已啟用' if channels.get('webhook_alert') else '未設定'}")
+    pending = data.get("recent_pending") or []
+    if pending:
+        print("\n待收錄車款清單：")
+        for r in pending:
+            print(f"  - [{r.get('id')}] {r.get('title')}（推薦人：{r.get('submitter') or '匿名'}）")
+            print(f"    {r.get('official_url')}")
+            if r.get("tw_trim_note"):
+                print(f"    指定編成／售價：{r.get('tw_trim_note')}")
+
+
+def trigger_cron_run(force=False):
+    res = worker_api("POST", "/api/cron/run", body={"force": force}, admin=True)
+    print(
+        f"手動巡檢完成：待收錄 {res.get('pending_count', 0)} 筆"
+        f"（新申請 {res.get('new_requests_count', 0)}、新筆記 {res.get('new_notes_count', 0)}），"
+        f"已觸發通道：{', '.join(res.get('notified_channels') or []) or '無'}"
+    )
+
+
 def main():
     parser = argparse.ArgumentParser(description="Sync Car Comparison Web App with Google Sheet & Cloudflare Worker")
     parser.add_argument(
         "action",
-        choices=["pull", "push", "inbox", "mark-done", "notes", "delete-note", "fetch-page", "download-image", "add-car"],
-        help="pull: Sheet->Web; push: Web->Sheet; inbox: list Worker requests; mark-done: mark request done; notes: list cloud notes; delete-note: admin delete note; fetch-page: fetch official page; download-image: save image; add-car: prepend car JSON",
+        choices=["pull", "push", "inbox", "digest", "cron-run", "mark-done", "notes", "delete-note", "fetch-page", "download-image", "add-car"],
+        help="pull: Sheet->Web; push: Web->Sheet; inbox: list Worker requests; digest: show 24/7 patrol summary; cron-run: trigger Worker patrol; mark-done: mark request done; notes: list cloud notes; delete-note: admin delete note; fetch-page: fetch official page; download-image: save image; add-car: prepend car JSON",
     )
     parser.add_argument("args", nargs="*", help="Optional positional args")
     parser.add_argument("--no-download", action="store_true", help="Skip downloading new remote images during pull")
     parser.add_argument("--all", action="store_true", help="Show all requests (not only pending) in inbox")
+    parser.add_argument("--force", action="store_true", help="Force re-sending patrol alert in cron-run")
     parser.add_argument("--car-id", default="", help="Associated car ID when marking a request done")
     parser.add_argument("--out", default="", help="Output file path or image basename")
     parsed = parser.parse_args()
@@ -762,6 +792,10 @@ def main():
         push_to_sheet()
     elif parsed.action == "inbox":
         list_inbox_requests(status="all" if parsed.all else "pending")
+    elif parsed.action == "digest":
+        print_digest()
+    elif parsed.action == "cron-run":
+        trigger_cron_run(force=parsed.force)
     elif parsed.action == "mark-done":
         if not parsed.args:
             parser.error("mark-done requires <req_id>")

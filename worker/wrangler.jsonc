@@ -12,6 +12,11 @@
       "id": "REPLACE_WITH_YOUR_CAR_KV_ID"
     }
   ],
+  "triggers": {
+    "crons": [
+      "0 1,5,9,13 * * *"
+    ]
+  },
   "observability": {
     "enabled": true,
     "logs": {

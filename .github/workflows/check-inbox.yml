@@ -1,0 +1,130 @@
+name: Check Pending Car Submissions & Notes
+
+on:
+  workflow_dispatch:
+  schedule:
+    # 每日台灣時間 09:17 備援巡檢（主力 24/7 排程由 Cloudflare Worker Cron Trigger 每日四次執行，不受 60 天停用限制）
+    - cron: "17 1 * * *"
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check-inbox:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check Worker Digest & Pending Requests
+        env:
+          WORKER_API_BASE: https://car-compare-api.stewen65.workers.dev
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          import urllib.error
+          import urllib.request
+
+          api_base = os.environ["WORKER_API_BASE"].rstrip("/")
+          summary_path = os.environ.get("GITHUB_STEP_SUMMARY", "")
+          gh_token = os.environ.get("GH_TOKEN", "")
+          repo = os.environ.get("REPO", "")
+
+          def write_summary(md: str):
+              print(md)
+              if summary_path:
+                  with open(summary_path, "a", encoding="utf-8") as f:
+                      f.write(md + "\n")
+
+          try:
+              req = urllib.request.Request(
+                  f"{api_base}/api/digest",
+                  headers={"User-Agent": "car-compare-actions-patrol"},
+              )
+              with urllib.request.urlopen(req, timeout=15) as resp:
+                  data = json.loads(resp.read().decode("utf-8"))
+          except Exception as exc:
+              write_summary(
+                  f"## 🚗 車輛候選清單定時巡檢\n\n"
+                  f"- 狀態：尚未連上 Cloudflare Worker (`{api_base}/api/digest`)：`{exc}`\n"
+                  f"- 請先完成一次 `worker/` 部署，即可啟用 24 小時免登入收件與巡檢。\n"
+              )
+              raise SystemExit(0)
+
+          pending = data.get("recent_pending") or []
+          pending_count = int(data.get("pending_count") or 0)
+          notes_count = int(data.get("total_notes_count") or 0)
+          dig = data.get("digest") or {}
+
+          lines = [
+              "## 🚗 車輛候選清單定時巡檢報告",
+              "",
+              f"- **待收錄車款**：**{pending_count}** 筆",
+              f"- **雲端優缺點筆記**：**{notes_count}** 則",
+              f"- **Worker 最後排程巡檢**：`{dig.get('last_checked_at') or '尚未執行'}`",
+              f"- **排程設定**：{data.get('cron_schedule') or '—'}",
+              "",
+          ]
+
+          if pending:
+              lines.append("| 申請編號 | 車款 / 標題 | 推薦人 | 指定編成 / 售價 | 台灣總代理連結 |")
+              lines.append("| --- | --- | --- | --- | --- |")
+              for r in pending:
+                  lines.append(
+                      f"| `{r.get('id', '')}` | {r.get('title', '—')} | {r.get('submitter', '匿名')} | {r.get('tw_trim_note') or '最高階頂規'} | {r.get('official_url', '')} |"
+                  )
+          else:
+              lines.append("✅ 目前沒有待收錄的新車款申請。")
+
+          write_summary("\n".join(lines))
+
+          # Auto-sync any new pending request to a GitHub Issue (deduped by req_id) so GitHub emails the repo owner for free!
+          if pending and gh_token and repo:
+              try:
+                  list_req = urllib.request.Request(
+                      f"https://api.github.com/repos/{repo}/issues?labels=car-request&state=all&per_page=100",
+                      headers={
+                          "Authorization": f"Bearer {gh_token}",
+                          "Accept": "application/vnd.github+json",
+                          "User-Agent": "car-compare-actions-patrol",
+                      },
+                  )
+                  with urllib.request.urlopen(list_req, timeout=15) as r:
+                      existing_issues = json.loads(r.read().decode("utf-8"))
+                  existing_bodies = "\n".join((it.get("body") or "") for it in existing_issues)
+
+                  for item in pending:
+                      rid = item.get("id", "")
+                      if not rid or rid in existing_bodies:
+                          continue
+                      issue_payload = {
+                          "title": f"[新增車款] {(item.get('title') or item.get('official_url') or rid)[:72]}",
+                          "labels": ["car-request"],
+                          "body": (
+                              f"### 雲端巡檢偵測到新車款申請\n"
+                              f"- **申請編號**：`{rid}`\n"
+                              f"- **推薦人**：{item.get('submitter') or '匿名'}\n"
+                              f"- **台灣總代理網址**：{item.get('official_url') or '—'}\n"
+                              f"- **指定編成／售價**：{item.get('tw_trim_note') or '預設台灣最高階頂規'}\n"
+                              f"- **提交時間**：{item.get('submitted_at') or '—'}\n\n"
+                              f"👉 開啟 Antigravity 雲端專案「車輛候選清單」說「幫我收錄待加入車款」即可完成查證與同步。"
+                          ),
+                      }
+                      post_req = urllib.request.Request(
+                          f"https://api.github.com/repos/{repo}/issues",
+                          data=json.dumps(issue_payload).encode("utf-8"),
+                          method="POST",
+                          headers={
+                              "Authorization": f"Bearer {gh_token}",
+                              "Accept": "application/vnd.github+json",
+                              "Content-Type": "application/json",
+                              "User-Agent": "car-compare-actions-patrol",
+                          },
+                      )
+                      with urllib.request.urlopen(post_req, timeout=15) as pr:
+                          created = json.loads(pr.read().decode("utf-8"))
+                          print(f"Created GitHub Issue #{created.get('number')} for {rid}")
+              except Exception as exc:
+                  print(f"Issue sync skipped: {exc}")
+          PY
