@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>車輛候選清單｜台灣總代理頂規規格與並列比較</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23244236'/%3E%3Cpath d='M7 20h18M9 20l2-7h10l2 7' stroke='%23f6f3ec' stroke-width='2.2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='11' cy='21' r='2.2' fill='%23f6f3ec'/%3E%3Ccircle cx='21' cy='21' r='2.2' fill='%23f6f3ec'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="header-top">
+        <div class="brand-block">
+          <div class="brand-mark" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9L18 10l-2.7-4.5A2 2 0 0 0 13.6 4.5H8.4a2 2 0 0 0-1.7 1L4 10l-1.5 1.1C1.7 11.4 1 12.1 1 13v3c0 .6.4 1 1 1h2"/>
+              <circle cx="7" cy="17" r="2"/>
+              <path d="M9 17h6"/>
+              <circle cx="17" cy="17" r="2"/>
+            </svg>
+          </div>
+          <div>
+            <h1 class="brand-title">
+              車輛候選清單
+              <span class="verified-chip">台灣總代理頂規</span>
+            </h1>
+            <p class="brand-sub" id="header-meta">載入中...</p>
+          </div>
+        </div>
+        <div class="header-actions">
+          <span class="btn btn-sm btn-wip" title="新增車款功能開發中，可透過 Google Sheet「規格總表」同步" aria-disabled="true">
+            新增車款 <span class="wip-tag">WIP</span>
+          </span>
+          <button class="btn btn-sm btn-primary" id="header-go-compare" type="button">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 3h5v5M8 3H3v5M16 21h5v-5M8 21H3v-5M12 3v18"/></svg>
+            並列比較車款
+          </button>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" role="tablist" aria-label="主要檢視模式">
+        <button class="nav-tab active" data-view="catalog" role="tab" aria-selected="true">
+          卡片總覽
+          <span class="tab-count" id="count-catalog">6</span>
+        </button>
+        <button class="nav-tab" data-view="compare" role="tab" aria-selected="false">
+          並列比較（2–4 台）
+          <span class="tab-count" id="count-compare" style="display:none;">0</span>
+        </button>
+        <button class="nav-tab" data-view="matrix" role="tab" aria-selected="false">
+          完整規格總表
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-wrap">
+    <!-- VIEW 1: CATALOG -->
+    <section id="view-catalog" class="view-panel active">
+      <div class="toolbar">
+        <div class="toolbar-row">
+          <div class="search-box">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input id="search-input" class="search-input" type="search" placeholder="搜尋品牌、車款、引擎、配備、安全科技、心得..." />
+          </div>
+          <div class="pill-group" id="category-pills"></div>
+          <select id="sort-select" class="sort-select" aria-label="排序方式">
+            <option value="order" selected>排序：預設清單順序</option>
+            <option value="price-asc">建議售價：低 → 高</option>
+            <option value="price-desc">建議售價：高 → 低</option>
+            <option value="hp-desc">最大馬力：高 → 低</option>
+            <option value="torque-desc">最大扭力：高 → 低</option>
+            <option value="mpg-desc">平均油耗：省 → 耗</option>
+            <option value="cargo-desc">行李廂空間：大 → 小</option>
+            <option value="length-asc">車長：短 → 長</option>
+          </select>
+        </div>
+        <div class="toolbar-row">
+          <div class="pill-group" id="feature-toggles">
+            <button class="pill" data-filter="awd" type="button">四輪驅動 AWD</button>
+            <button class="pill" data-filter="hp280" type="button">280 ps 以上</button>
+            <button class="pill" data-filter="cam360" type="button">360° 環景</button>
+            <button class="pill" data-filter="activeOnly" type="button">隱藏停產款</button>
+            <button class="pill" data-filter="globalDim" type="button">全部切換顯示尺碼圖</button>
+          </div>
+        </div>
+        <div class="toolbar-meta">
+          <span id="filter-summary">顯示全部 6 台候選車款</span>
+          <span>提示：每張卡片右上角可即時切換「外觀 / 內裝 / 尺碼圖」，點圖可放大檢視</span>
+        </div>
+      </div>
+
+      <div id="catalog-grid" class="card-grid"></div>
+    </section>
+
+    <!-- VIEW 2: SIDE-BY-SIDE COMPARE -->
+    <section id="view-compare" class="view-panel">
+      <div class="compare-header-card">
+        <div class="compare-controls-top">
+          <div class="preset-row">
+            <span class="preset-label">快速比較組合：</span>
+            <button class="pill preset-btn" data-preset="vw-golf-r-variant,vw-passat,focus-wagon-st" type="button">性能旅行車 3 選</button>
+            <button class="pill preset-btn" data-preset="vw-golf-r-variant,vw-passat" type="button">VW 雙旅行車對決</button>
+            <button class="pill preset-btn" data-preset="focus-wagon-stline,focus-wagon-st" type="button">Focus ST-Line vs ST</button>
+            <button class="pill preset-btn" data-preset="vw-golf-r-variant,toyota-gr-yaris,mazda-cx60,focus-wagon-st" type="button">🔥 280匹+ 性能 4 強</button>
+            <button class="pill preset-btn" data-preset="vw-passat,mazda-cx60,toyota-gr-yaris" type="button">現售 170–200萬 3 選</button>
+          </div>
+          <div class="pill-group">
+            <label class="pill" style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;">
+              <input type="checkbox" id="diff-only-toggle" />
+              僅看差異項目
+            </label>
+            <button class="btn btn-sm" id="add-slot-btn" type="button">＋ 新增比較欄位</button>
+            <button class="btn btn-sm" id="copy-md-btn" type="button">複製 Markdown 比較表</button>
+          </div>
+        </div>
+        <div class="compare-slots" id="compare-slots"></div>
+      </div>
+
+      <div id="compare-scale-wrap"></div>
+      <div id="compare-table-wrap" class="compare-table-wrap"></div>
+    </section>
+
+    <!-- VIEW 3: FULL VERTICAL SPEC LIST -->
+    <section id="view-matrix" class="view-panel">
+      <div class="toolbar">
+        <div class="toolbar-row" style="justify-content:space-between;">
+          <div>
+            <strong>所有候選車款完整規格總表（直式檢視）</strong>
+            <span style="font-size:0.82rem;color:var(--ink-muted);margin-left:8px;">資料來源皆為台灣總代理官網與原廠型錄，同款一律採最高階頂規</span>
+          </div>
+          <div class="pill-group">
+            <select id="matrix-sort-select" class="sort-select" style="margin-left:0;" aria-label="總表排序">
+              <option value="order" selected>排序：預設清單順序</option>
+              <option value="price-asc">建議售價：低 → 高</option>
+              <option value="hp-desc">最大馬力：高 → 低</option>
+              <option value="torque-desc">最大扭力：高 → 低</option>
+              <option value="mpg-desc">平均油耗：省 → 耗</option>
+              <option value="cargo-desc">行李廂空間：大 → 小</option>
+              <option value="length-asc">車長：短 → 長</option>
+            </select>
+            <button class="btn btn-sm" id="export-csv-btn" type="button">匯出 CSV</button>
+            <button class="btn btn-sm" id="export-json-btn" type="button">匯出 JSON</button>
+          </div>
+        </div>
+      </div>
+      <div class="vspec-list" id="matrix-list"></div>
+    </section>
+  </main>
+
+  <!-- Detail Modal -->
+  <div class="modal-backdrop" id="detail-modal" aria-hidden="true">
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="detail-title">
+      <div class="modal-header">
+        <div>
+          <div class="card-kicker" id="detail-kicker"></div>
+          <h2 id="detail-title" style="margin:4px 0 0;font-size:1.2rem;"></h2>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <button class="btn btn-sm btn-primary" id="detail-compare-btn" type="button">＋ 加入比較</button>
+          <button class="modal-close" id="detail-close" type="button" aria-label="關閉">×</button>
+        </div>
+      </div>
+      <div class="modal-content" id="detail-body"></div>
+    </div>
+  </div>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button class="lightbox-close" id="lightbox-close" type="button" aria-label="關閉預覽">×</button>
+    <div class="lightbox-stage">
+      <img id="lightbox-img" src="" alt="" />
+    </div>
+    <div class="lightbox-bar">
+      <div class="lightbox-caption" id="lightbox-caption"></div>
+      <div class="lightbox-controls" id="lightbox-controls">
+        <button class="btn btn-sm" id="lightbox-prev" type="button">← 上一張</button>
+        <button class="btn btn-sm" id="lightbox-next" type="button">下一張 →</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="data/cars.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
