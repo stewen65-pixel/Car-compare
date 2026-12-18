@@ -1,0 +1,39 @@
+name: 新增車款申請（台灣總代理官網驗證）
+description: 提供台灣總代理官方車款介紹頁網址，申請將最高階頂規編成加入候選清單、Google Sheet 與比較網頁
+title: "[新增車款] "
+labels: ["car-request"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        為確保台灣販售年式、頂規配備與規格完全正確，請務必提供**台灣總代理（或台灣主力經銷商）官網的單一車款頁網址**（建議直接使用網站上的 [新增車款驗證頁](https://stewen65-pixel.github.io/Car-compare/add.html?mode=official) 進行自動驗證後送出）。
+  - type: input
+    id: submitter
+    attributes:
+      label: 推薦人暱稱（必填）
+      description: 會記錄在申請單與收錄紀錄中
+      placeholder: 例如：Stewen
+    validations:
+      required: true
+  - type: input
+    id: official_url
+    attributes:
+      label: 台灣總代理車款頁網址（必填）
+      description: 必須為台灣總代理官網的單一車型介紹頁（不接受首頁、YouTube、8891、論壇或中古車賣場連結）
+      placeholder: https://www.subaru.asia/tw/zh/vehicles/wrx-wagon/
+    validations:
+      required: true
+  - type: input
+    id: official_title
+    attributes:
+      label: 車款與頂規編成名稱
+      placeholder: 例如：Subaru WRX Wagon tS 2.4 頂規（預設採官網最高階）
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: 推薦原因／想比較的項目／備註（選填）
+      placeholder: 吸引你的亮點、擔心的缺點或想確認的台灣配備
+    validations:
+      required: false

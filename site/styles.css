@@ -1890,3 +1890,207 @@ a:hover {
   white-space: nowrap;
   flex-shrink: 0;
 }
+
+/* ---------- Dual-Mode Add Car Page & Custom Car Controls ---------- */
+.badge-custom {
+  background: #ede7f6;
+  color: #5b3a8c;
+  border: 1px solid #d7c9eb;
+}
+
+.mode-switcher {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.mode-tab-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 14px 16px;
+  border-radius: var(--radius);
+  border: 1.5px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 0.15s, background 0.15s, box-shadow 0.15s;
+}
+
+.mode-tab-btn:hover {
+  border-color: var(--pine);
+  background: var(--surface-tint);
+}
+
+.mode-tab-btn.active {
+  border-color: var(--pine);
+  background: var(--pine);
+  color: #f6f3ec;
+  box-shadow: var(--shadow-sm);
+}
+
+.mode-tab-title {
+  font-size: 0.96rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.mode-tab-desc {
+  font-size: 0.78rem;
+  opacity: 0.82;
+  line-height: 1.45;
+}
+
+.mode-panel {
+  display: none;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.mode-panel.active {
+  display: flex;
+}
+
+.form-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: 12px;
+}
+
+.form-section-title {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--pine);
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--border);
+  margin: 4px 0 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.field-select {
+  width: 100%;
+  padding: 10px 13px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface-tint);
+  font-size: 0.9rem;
+  color: var(--ink);
+  font-family: inherit;
+}
+
+.field-select:focus {
+  outline: none;
+  border-color: var(--pine);
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(36, 66, 54, 0.1);
+}
+
+.check-inline-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  padding: 8px 0 2px;
+}
+
+.check-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.85rem;
+  color: var(--ink);
+  cursor: pointer;
+  user-select: none;
+}
+
+.check-inline input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--pine);
+}
+
+.dim-preview-box {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #fbf9f4;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.dim-preview-box img {
+  width: 100%;
+  max-height: 260px;
+  object-fit: contain;
+  border-radius: 6px;
+  display: block;
+}
+
+.custom-car-item {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 14px;
+  background: var(--surface-tint);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.custom-car-thumb {
+  width: 72px;
+  height: 48px;
+  border-radius: 7px;
+  object-fit: cover;
+  border: 1px solid var(--border);
+  background: #fff;
+  flex-shrink: 0;
+}
+
+.btn-danger-ghost {
+  color: var(--danger);
+  border-color: #e6b8b8;
+  background: #fff;
+}
+
+.btn-danger-ghost:hover {
+  background: var(--danger-bg);
+  border-color: var(--danger);
+}
+
+.toast-banner {
+  background: var(--ok-bg);
+  border: 1px solid #b6dec2;
+  color: var(--ok);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  margin-bottom: 14px;
+  font-size: 0.86rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.card-custom-actions {
+  display: flex;
+  gap: 6px;
+  padding-top: 6px;
+  border-top: 1px dashed var(--border);
+}
+
+@media (max-width: 640px) {
+  .mode-switcher {
+    grid-template-columns: 1fr;
+  }
+}
+

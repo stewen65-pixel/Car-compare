@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261218-3" />
+  <link rel="stylesheet" href="styles.css?v=20261218-4" />
 </head>
 <body>
   <header class="site-header">
@@ -32,9 +32,10 @@
           </div>
         </div>
         <div class="header-actions">
-          <span class="btn btn-sm btn-wip" title="新增車款功能開發中，可透過 Google Sheet「規格總表」同步" aria-disabled="true">
-            新增車款 <span class="wip-tag">WIP</span>
-          </span>
+          <a class="btn btn-sm" href="add.html" id="header-add-car">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+            新增車款
+          </a>
           <button class="btn btn-sm btn-primary" id="header-go-compare" type="button">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 3h5v5M8 3H3v5M16 21h5v-5M8 21H3v-5M12 3v18"/></svg>
             並列比較車款
@@ -59,6 +60,7 @@
   </header>
 
   <main class="main-wrap">
+    <div id="added-toast-wrap"></div>
     <!-- VIEW 1: CATALOG -->
     <section id="view-catalog" class="view-panel active">
       <div class="toolbar">
@@ -187,7 +189,7 @@
     </div>
   </div>
 
-  <script src="data/cars.js?v=20261218-3"></script>
-  <script src="app.js?v=20261218-3"></script>
+  <script src="data/cars.js?v=20261218-4"></script>
+  <script src="app.js?v=20261218-4"></script>
 </body>
 </html>

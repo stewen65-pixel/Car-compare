@@ -2,12 +2,15 @@
   "use strict";
 
   const STORAGE_COMPARE = "car_compare_selected_v1";
+  const STORAGE_CUSTOM_CARS = "car_compare_custom_cars_v1";
   const STORAGE_USER_NOTES = "car_user_notes_v1";
   const STORAGE_NICKNAME = "car_user_nickname_v1";
   const NOTES_API_BASE = "";
 
   const state = {
     meta: {},
+    builtinCars: [],
+    customCars: [],
     cars: [],
     activeView: "catalog",
     search: "",
@@ -117,6 +120,45 @@
     try {
       localStorage.setItem(STORAGE_COMPARE, JSON.stringify(state.compareIds));
     } catch (_) {}
+  }
+
+  function loadCustomCars() {
+    try {
+      const raw = JSON.parse(localStorage.getItem(STORAGE_CUSTOM_CARS) || "[]");
+      state.customCars = Array.isArray(raw) ? raw.filter((c) => c && c.id && c.display_name) : [];
+    } catch (_) {
+      state.customCars = [];
+    }
+  }
+
+  function saveCustomCars() {
+    try {
+      localStorage.setItem(STORAGE_CUSTOM_CARS, JSON.stringify(state.customCars));
+    } catch (_) {}
+  }
+
+  function mergeAllCars() {
+    const merged = [
+      ...state.customCars.map((c) => ({ ...c, is_custom: true })),
+      ...state.builtinCars,
+    ];
+    merged.forEach((c, idx) => {
+      c.order = idx + 1;
+    });
+    state.cars = merged;
+  }
+
+  function deleteCustomCar(id) {
+    const c = state.customCars.find((x) => x.id === id);
+    if (!c) return;
+    if (!confirm(`確定要刪除本機自訂車款「${c.brand} ${c.display_name}」嗎？`)) return;
+    state.customCars = state.customCars.filter((x) => x.id !== id);
+    saveCustomCars();
+    mergeAllCars();
+    state.compareIds = state.compareIds.filter((cid) => cid !== id);
+    saveCompareIds();
+    if (state.detailId === id) closeDetail();
+    renderAll();
   }
 
   // ---------- Collapsible Online Pros/Cons Notes Service ----------
@@ -353,7 +395,8 @@
   // ---------- Header & Category Pills ----------
   function renderHeader() {
     const m = state.meta;
-    $("#header-meta").textContent = `共 ${state.cars.length} 台候選頂規車款・台灣總代理資料・最後更新：${m.updated_at || "—"}`;
+    const customPart = state.customCars.length ? `（含 ${state.customCars.length} 台本機自訂）` : "";
+    $("#header-meta").textContent = `共 ${state.cars.length} 台候選頂規車款${customPart}・台灣總代理資料・最後更新：${m.updated_at || "—"}`;
 
     const cats = ["全部", ...Array.from(new Set(state.cars.map((c) => c.category)))];
     $("#category-pills").innerHTML = cats
@@ -413,15 +456,20 @@
 
     $("#catalog-grid").innerHTML = list
       .map((c) => {
-        const mode = state.cardMediaMode[c.id] || (state.filters.globalDim ? "dim" : "photo");
+        const hasInterior = !!c.images?.interior;
+        let mode = state.cardMediaMode[c.id] || (state.filters.globalDim ? "dim" : "photo");
+        if (mode === "interior" && !hasInterior) mode = "photo";
         const imgSrc =
           mode === "dim"
             ? c.images.dim_svg || c.images.photo
             : mode === "interior"
             ? c.images.interior || c.images.photo
-            : c.images.photo;
-        const isStudioPng = mode === "photo" && String(imgSrc).endsWith(".png");
-        const imgClass = mode === "dim" || isStudioPng ? "contain-photo" : "cover-photo";
+            : c.images.photo || c.images.dim_svg;
+        const isContain =
+          mode === "dim" ||
+          String(imgSrc).endsWith(".png") ||
+          String(imgSrc).startsWith("data:image/svg");
+        const imgClass = isContain ? "contain-photo" : "cover-photo";
         const isComp = state.compareIds.includes(c.id);
 
         return `
@@ -429,10 +477,11 @@
             <div class="card-media" data-zoom-car="${esc(c.id)}" data-zoom-mode="${mode}">
               <div class="media-status">
                 ${statusBadge(c)}
+                ${c.is_custom ? `<span class="badge badge-custom">本機自訂</span>` : ""}
               </div>
               <div class="media-toggle">
                 <button type="button" class="${mode === "photo" ? "active" : ""}" data-card-mode="${esc(c.id)}:photo">外觀</button>
-                <button type="button" class="${mode === "interior" ? "active" : ""}" data-card-mode="${esc(c.id)}:interior">內裝</button>
+                ${hasInterior ? `<button type="button" class="${mode === "interior" ? "active" : ""}" data-card-mode="${esc(c.id)}:interior">內裝</button>` : ""}
                 <button type="button" class="${mode === "dim" ? "active" : ""}" data-card-mode="${esc(c.id)}:dim">尺碼圖</button>
               </div>
               <img class="${imgClass}" src="${esc(imgSrc)}" alt="${esc(c.brand + " " + c.display_name)}" loading="lazy" />
@@ -443,16 +492,16 @@
               <div class="card-kicker">
                 <span class="card-brand">${esc(c.brand)}</span>
                 <span style="display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end;">
-                  <span class="badge badge-recommender">${esc(c.origin.split("（")[0])}</span>
-                  <span class="mono">${esc(c.model_code.split("・")[0])}</span>
+                  <span class="badge badge-recommender">${esc((c.origin || "進口").split("（")[0])}</span>
+                  <span class="mono">${esc((c.model_code || "").split("・")[0])}</span>
                 </span>
               </div>
               <h2 class="card-title">${esc(c.display_name)}</h2>
 
               <div class="card-tags">
                 <span class="badge badge-neutral">${esc(c.category)}</span>
-                <span class="badge ${c.is_awd ? "badge-awd" : "badge-neutral"}">${c.is_awd ? "四輪驅動 AWD" : "前輪驅動 FWD"}</span>
-                ${c.is_hybrid ? `<span class="badge badge-hybrid">48V 輕油電</span>` : ""}
+                <span class="badge ${c.is_awd ? "badge-awd" : "badge-neutral"}">${c.is_awd ? "四輪驅動 AWD" : /rwd|後輪/i.test(c.drivetrain || "") ? "後輪驅動 RWD" : "前輪驅動 FWD"}</span>
+                ${c.is_hybrid ? `<span class="badge badge-hybrid">油電 / 輕油電</span>` : ""}
                 ${(c.horsepower_ps ?? 0) >= 280 ? `<span class="badge badge-power">🔥 ${c.horsepower_ps} ps</span>` : ""}
                 ${c.airbags_count ? `<span class="badge badge-neutral">${c.airbags_count} 氣囊</span>` : ""}
               </div>
@@ -477,6 +526,15 @@
               </div>
 
               ${renderNotesAccordion(c, { twoCol: false, scope: "card" })}
+
+              ${
+                c.is_custom
+                  ? `<div class="card-custom-actions">
+                      <a class="btn btn-sm" style="flex:1;justify-content:center;" href="add.html?edit=${encodeURIComponent(c.id)}">✏️ 編輯自訂規格</a>
+                      <button class="btn btn-sm btn-danger-ghost" type="button" data-delete-custom="${esc(c.id)}">刪除</button>
+                    </div>`
+                  : ""
+              }
 
               <div class="card-footer">
                 <button class="btn btn-sm" type="button" data-open-detail="${esc(c.id)}">完整規格與圖庫</button>
@@ -577,16 +635,18 @@
             label: "尺碼藍圖 ／ 座艙內裝",
             alwaysShow: true,
             render: (c) => {
-              const mode = state.compareMediaMode[c.id] || "dim";
+              const hasInt = !!c.images?.interior;
+              let mode = state.compareMediaMode[c.id] || "dim";
+              if (mode === "interior" && !hasInt) mode = "dim";
               const src = mode === "interior" ? c.images.interior : c.images.dim_svg;
-              const cap = mode === "interior" ? "官方座艙內裝" : `車身尺碼藍圖（軸距 ${c.wheelbase_mm} mm）`;
+              const cap = mode === "interior" ? "官方座艙內裝" : `車身尺碼藍圖${c.wheelbase_mm ? `（軸距 ${c.wheelbase_mm} mm）` : ""}`;
               return `
                 <div class="compare-dim-box">
                   <img class="compare-dim-img" src="${esc(src)}" alt="${esc(cap)}" data-zoom-car="${esc(c.id)}" data-zoom-mode="${mode}" />
                   <div style="font-size:0.75rem;color:var(--ink-muted);">${esc(cap)}</div>
                   <div class="compare-dim-tabs">
                     <button type="button" class="${mode === "dim" ? "active" : ""}" data-comp-media="${esc(c.id)}:dim">尺碼圖</button>
-                    <button type="button" class="${mode === "interior" ? "active" : ""}" data-comp-media="${esc(c.id)}:interior">座艙內裝</button>
+                    ${hasInt ? `<button type="button" class="${mode === "interior" ? "active" : ""}" data-comp-media="${esc(c.id)}:interior">座艙內裝</button>` : ""}
                   </div>
                 </div>`;
             },
@@ -715,11 +775,12 @@
           <th class="row-label">規格項目</th>
           ${selected
             .map((c, idx) => {
-              const isPng = String(c.images.photo).endsWith(".png");
+              const photoSrc = c.images?.photo || c.images?.dim_svg || "";
+              const isContain = String(photoSrc).endsWith(".png") || String(photoSrc).startsWith("data:image/svg");
               return `
             <th>
               <div class="compare-head-card">
-                <img class="compare-head-photo ${isPng ? "" : "cover-photo"}" src="${esc(c.images.photo)}" alt="${esc(c.display_name)}" data-zoom-car="${esc(c.id)}" data-zoom-mode="photo" />
+                <img class="compare-head-photo ${isContain ? "" : "cover-photo"}" src="${esc(photoSrc)}" alt="${esc(c.display_name)}" data-zoom-car="${esc(c.id)}" data-zoom-mode="photo" />
                 <div>
                   <div class="card-kicker">
                     <span class="card-brand">${esc(c.brand)}</span>
@@ -787,23 +848,28 @@
     $("#matrix-list").innerHTML = list
       .map((c) => {
         const isComp = state.compareIds.includes(c.id);
+        const ccTxt = c.displacement_cc != null ? `（${c.displacement_cc.toLocaleString()} c.c.）` : "";
+        const wtTxt = c.weight_kg != null ? `｜空車重 ${c.weight_kg.toLocaleString()} kg` : "";
+        const trTxt = c.turning_radius_m != null ? `｜最小迴轉半徑 ${c.turning_radius_m} m` : "";
+        const tankTxt = c.fuel_tank_l != null ? `｜油箱 ${c.fuel_tank_l} L` : "";
         const rows = [
           ["台灣建議售價", c.price_detail],
-          ["車身型式／產地", `${c.body_style}｜產地：${c.origin}｜總代理：${c.distributor}`],
-          ["引擎與動力", `${c.engine_spec}（${c.displacement_cc.toLocaleString()} c.c.）\n${c.power_detail}`],
+          ["車身型式／產地", `${c.body_style || c.category}｜產地：${c.origin || "—"}｜總代理：${c.distributor || "—"}`],
+          ["引擎與動力", `${c.engine_spec || "—"}${ccTxt}\n${c.power_detail || "—"}`],
           ["0–100 km/h", c.zero_to_hundred_text, true],
-          ["變速箱／驅動", `${c.transmission}｜${c.drivetrain}`],
+          ["變速箱／驅動", `${c.transmission || "—"}｜${c.drivetrain || "—"}`],
           ["平均油耗", c.fuel_economy_detail],
           ["年度稅金", c.tax_detail],
-          ["車身尺碼", `${c.dimensions_text}｜空車重 ${c.weight_kg.toLocaleString()} kg｜最小迴轉半徑 ${c.turning_radius_m} m`, true],
-          ["行李廂與油箱", `${c.cargo_detail}｜油箱 ${c.fuel_tank_l} L`],
+          ["車身尺碼", `${c.dimensions_text || "—"}${wtTxt}${trTxt}`, true],
+          ["行李廂與油箱", `${c.cargo_detail || "—"}${tankTxt}`],
           ["底盤懸吊與煞車", c.chassis_brakes],
           ["輪胎與鋁圈", c.tires_wheels],
           ["座艙與科技配備", c.cockpit_tech],
           ["主被動安全", c.safety_adas],
           ["補充說明", c.notes],
         ];
-        const isPng = String(c.images.photo).endsWith(".png");
+        const photoSrc = c.images?.photo || c.images?.dim_svg || "";
+        const isContain = String(photoSrc).endsWith(".png") || String(photoSrc).startsWith("data:image/svg");
 
         return `
           <article class="vspec-card">
@@ -813,11 +879,13 @@
                   <span class="card-brand">${esc(c.brand)}</span>
                   <span class="mono" style="font-size:0.76rem;color:var(--ink-muted);">${esc(c.model_code)}</span>
                   ${statusBadge(c)}
+                  ${c.is_custom ? `<span class="badge badge-custom">本機自訂</span>` : ""}
                   <span class="badge badge-recommender">${esc(c.distributor)}</span>
                 </div>
                 <h3 style="margin:0;font-size:1.06rem;">${esc(c.display_name)} <span class="mono" style="font-size:0.9rem;color:var(--pine);margin-left:6px;">${esc(fmtPrice(c))}</span></h3>
               </div>
               <div class="vspec-head-actions">
+                ${c.is_custom ? `<a class="btn btn-sm" href="add.html?edit=${encodeURIComponent(c.id)}">✏️ 編輯</a><button class="btn btn-sm btn-danger-ghost" type="button" data-delete-custom="${esc(c.id)}">刪除</button>` : ""}
                 ${c.official_url ? `<a class="btn btn-sm" href="${esc(c.official_url)}" target="_blank" rel="noopener">台灣總代理官網 ↗</a>` : ""}
                 ${c.ref_url && c.ref_url !== c.official_url ? `<a class="btn btn-sm" href="${esc(c.ref_url)}" target="_blank" rel="noopener">規配型錄 ↗</a>` : ""}
                 <button class="btn btn-sm ${isComp ? "btn-primary" : ""}" type="button" data-toggle-compare="${esc(c.id)}">${isComp ? "✓ 已加入比較" : "＋ 加入比較"}</button>
@@ -826,13 +894,17 @@
 
             <div class="vspec-media-strip">
               <div class="vspec-thumb-box" data-zoom-car="${esc(c.id)}" data-zoom-mode="photo">
-                <img class="vspec-thumb ${isPng ? "" : "cover-photo"}" src="${esc(c.images.photo)}" alt="${esc(c.display_name)}" loading="lazy" />
+                <img class="vspec-thumb ${isContain ? "" : "cover-photo"}" src="${esc(photoSrc)}" alt="${esc(c.display_name)}" loading="lazy" />
                 <span class="vspec-thumb-cap">🚘 官方外觀</span>
               </div>
-              <div class="vspec-thumb-box" data-zoom-car="${esc(c.id)}" data-zoom-mode="interior">
-                <img class="vspec-thumb cover-photo" src="${esc(c.images.interior)}" alt="${esc(c.display_name)} 內裝" loading="lazy" />
-                <span class="vspec-thumb-cap">🎛️ 座艙內裝</span>
-              </div>
+              ${
+                c.images?.interior
+                  ? `<div class="vspec-thumb-box" data-zoom-car="${esc(c.id)}" data-zoom-mode="interior">
+                      <img class="vspec-thumb cover-photo" src="${esc(c.images.interior)}" alt="${esc(c.display_name)} 內裝" loading="lazy" />
+                      <span class="vspec-thumb-cap">🎛️ 座艙內裝</span>
+                    </div>`
+                  : ""
+              }
               <div class="vspec-thumb-box" data-zoom-car="${esc(c.id)}" data-zoom-mode="dim">
                 <img class="vspec-thumb" src="${esc(c.images.dim_svg)}" alt="${esc(c.display_name)} 尺碼藍圖" loading="lazy" />
                 <span class="vspec-thumb-cap">📐 車身尺碼圖</span>
@@ -872,7 +944,7 @@
     state.detailId = id;
     state.detailImgIdx = 0;
 
-    $("#detail-kicker").innerHTML = `<span class="card-brand">${esc(c.brand_full)}</span> <span class="mono">${esc(c.model_code)}</span> ${statusBadge(c)}`;
+    $("#detail-kicker").innerHTML = `<span class="card-brand">${esc(c.brand_full)}</span> <span class="mono">${esc(c.model_code)}</span> ${statusBadge(c)} ${c.is_custom ? `<span class="badge badge-custom">本機自訂</span>` : ""}`;
     $("#detail-title").textContent = `${c.display_name}（${fmtPrice(c)}）`;
     updateDetailCompareBtn();
 
@@ -898,49 +970,58 @@
         </div>
       </div>
 
+      ${
+        c.is_custom
+          ? `<div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <a class="btn btn-sm" href="add.html?edit=${encodeURIComponent(c.id)}">✏️ 編輯這台自訂車款</a>
+              <button class="btn btn-sm btn-danger-ghost" type="button" data-delete-custom="${esc(c.id)}">🗑️ 刪除自訂車款</button>
+            </div>`
+          : ""
+      }
+
       <div class="detail-spec-grid">
         <div class="spec-group">
           <h4>定位、售價與稅金</h4>
           <dl class="spec-dl">
-            <dt>總代理</dt><dd>${esc(c.distributor)}</dd>
-            <dt>產地</dt><dd>${esc(c.origin)}</dd>
-            <dt>車身型式</dt><dd>${esc(c.body_style)}</dd>
-            <dt>建議售價</dt><dd>${esc(c.price_detail)}</dd>
-            <dt>年度稅金</dt><dd>${esc(c.tax_detail)}</dd>
+            <dt>總代理</dt><dd>${esc(c.distributor || "—")}</dd>
+            <dt>產地</dt><dd>${esc(c.origin || "—")}</dd>
+            <dt>車身型式</dt><dd>${esc(c.body_style || c.category || "—")}</dd>
+            <dt>建議售價</dt><dd>${esc(c.price_detail || "—")}</dd>
+            <dt>年度稅金</dt><dd>${esc(c.tax_detail || "—")}</dd>
           </dl>
         </div>
 
         <div class="spec-group">
           <h4>動力與傳動性能</h4>
           <dl class="spec-dl">
-            <dt>引擎規格</dt><dd>${esc(c.engine_spec)}</dd>
-            <dt>排氣量</dt><dd class="mono">${c.displacement_cc.toLocaleString()} c.c.</dd>
-            <dt>馬力／扭力</dt><dd>${esc(c.power_detail)}</dd>
-            <dt>0–100 km/h</dt><dd class="mono">${esc(c.zero_to_hundred_text)}</dd>
-            <dt>變速箱</dt><dd>${esc(c.transmission)}</dd>
-            <dt>驅動方式</dt><dd>${esc(c.drivetrain)}</dd>
-            <dt>平均油耗</dt><dd>${esc(c.fuel_economy_detail)}</dd>
+            <dt>引擎規格</dt><dd>${esc(c.engine_spec || "—")}</dd>
+            <dt>排氣量</dt><dd class="mono">${c.displacement_cc != null ? `${c.displacement_cc.toLocaleString()} c.c.` : "—"}</dd>
+            <dt>馬力／扭力</dt><dd>${esc(c.power_detail || "—")}</dd>
+            <dt>0–100 km/h</dt><dd class="mono">${esc(c.zero_to_hundred_text || "—")}</dd>
+            <dt>變速箱</dt><dd>${esc(c.transmission || "—")}</dd>
+            <dt>驅動方式</dt><dd>${esc(c.drivetrain || "—")}</dd>
+            <dt>平均油耗</dt><dd>${esc(c.fuel_economy_detail || "—")}</dd>
           </dl>
         </div>
 
         <div class="spec-group">
           <h4>車身尺碼與空間</h4>
           <dl class="spec-dl">
-            <dt>長×寬×高</dt><dd class="mono">${esc(c.dimensions_text)}</dd>
-            <dt>空車重量</dt><dd class="mono">${c.weight_kg.toLocaleString()} kg</dd>
-            <dt>迴轉半徑</dt><dd class="mono">${c.turning_radius_m} m</dd>
-            <dt>油箱容量</dt><dd class="mono">${c.fuel_tank_l} L</dd>
-            <dt>行李廂容積</dt><dd>${esc(c.cargo_detail)}</dd>
+            <dt>長×寬×高</dt><dd class="mono">${esc(c.dimensions_text || "—")}</dd>
+            <dt>空車重量</dt><dd class="mono">${c.weight_kg != null ? `${c.weight_kg.toLocaleString()} kg` : "—"}</dd>
+            <dt>迴轉半徑</dt><dd class="mono">${c.turning_radius_m != null ? `${c.turning_radius_m} m` : "—"}</dd>
+            <dt>油箱容量</dt><dd class="mono">${c.fuel_tank_l != null ? `${c.fuel_tank_l} L` : "—"}</dd>
+            <dt>行李廂容積</dt><dd>${esc(c.cargo_detail || "—")}</dd>
           </dl>
         </div>
 
         <div class="spec-group">
           <h4>底盤、座艙與安全</h4>
           <dl class="spec-dl">
-            <dt>底盤煞車</dt><dd>${esc(c.chassis_brakes)}</dd>
-            <dt>輪胎鋁圈</dt><dd>${esc(c.tires_wheels)}</dd>
-            <dt>座艙配備</dt><dd>${esc(c.cockpit_tech)}</dd>
-            <dt>主被動安全</dt><dd>${esc(c.safety_adas)}</dd>
+            <dt>底盤煞車</dt><dd>${esc(c.chassis_brakes || "—")}</dd>
+            <dt>輪胎鋁圈</dt><dd>${esc(c.tires_wheels || "—")}</dd>
+            <dt>座艙配備</dt><dd>${esc(c.cockpit_tech || "—")}</dd>
+            <dt>主被動安全</dt><dd>${esc(c.safety_adas || "—")}</dd>
           </dl>
         </div>
       </div>
@@ -1186,6 +1267,25 @@
         deleteUserNote(cid, nid);
         return;
       }
+
+      const delCustomBtn = e.target.closest("[data-delete-custom]");
+      if (delCustomBtn) {
+        deleteCustomCar(delCustomBtn.dataset.deleteCustom);
+        return;
+      }
+
+      if (e.target.closest("[data-toast-go-compare]")) {
+        switchView("compare");
+        const tw = $("#added-toast-wrap");
+        if (tw) tw.innerHTML = "";
+        return;
+      }
+
+      if (e.target.closest("[data-toast-close]")) {
+        const tw = $("#added-toast-wrap");
+        if (tw) tw.innerHTML = "";
+        return;
+      }
     });
 
     document.addEventListener("toggle", (e) => {
@@ -1300,7 +1400,9 @@
     }
 
     state.meta = data.meta || {};
-    state.cars = data.cars;
+    state.builtinCars = data.cars;
+    loadCustomCars();
+    mergeAllCars();
     loadLocalNotes();
 
     let saved = null;
@@ -1316,6 +1418,28 @@
 
     bindEvents();
     renderAll();
+
+    // Show toast banner when redirected back after adding/editing a custom car
+    try {
+      const qp = new URLSearchParams(location.search);
+      const addedId = qp.get("added");
+      if (addedId) {
+        const addedCar = getCar(addedId);
+        const tw = $("#added-toast-wrap");
+        if (addedCar && tw) {
+          const joined = qp.get("joined") === "1";
+          tw.innerHTML = `
+            <div class="toast-banner">
+              <span><strong>✓ 已儲存自訂車款：</strong>${esc(addedCar.brand)} ${esc(addedCar.display_name)}（已排在清單最上方${joined ? "並加入並列比較" : ""}）</span>
+              <div style="display:flex;gap:8px;align-items:center;">
+                ${joined ? `<button type="button" class="btn btn-sm btn-primary" data-toast-go-compare="1">立即前往並列比較 →</button>` : ""}
+                <button type="button" class="btn btn-sm" data-toast-close="1">關閉</button>
+              </div>
+            </div>`;
+        }
+        history.replaceState(null, "", location.pathname);
+      }
+    } catch (_) {}
   }
 
   init();
