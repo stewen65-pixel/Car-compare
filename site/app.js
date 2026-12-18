@@ -848,7 +848,7 @@
     $("#matrix-list").innerHTML = list
       .map((c) => {
         const isComp = state.compareIds.includes(c.id);
-        const ccTxt = c.displacement_cc != null ? `（${c.displacement_cc.toLocaleString()} c.c.）` : "";
+        const ccTxt = c.displacement_cc != null && !/c\.c\./i.test(c.engine_spec || "") ? `（${c.displacement_cc.toLocaleString()} c.c.）` : "";
         const wtTxt = c.weight_kg != null ? `｜空車重 ${c.weight_kg.toLocaleString()} kg` : "";
         const trTxt = c.turning_radius_m != null ? `｜最小迴轉半徑 ${c.turning_radius_m} m` : "";
         const tankTxt = c.fuel_tank_l != null ? `｜油箱 ${c.fuel_tank_l} L` : "";

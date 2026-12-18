@@ -20,7 +20,7 @@ body:
     attributes:
       label: 台灣總代理車款頁網址（必填）
       description: 必須為台灣總代理官網的單一車型介紹頁（不接受首頁、YouTube、8891、論壇或中古車賣場連結）
-      placeholder: https://www.subaru.asia/tw/zh/vehicles/wrx-wagon/
+      placeholder: https://www.volvocars.com/tw/cars/v60/
     validations:
       required: true
   - type: input

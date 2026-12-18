@@ -306,7 +306,7 @@
     const origin = $("#q-origin").value.trim() || "進口";
     const powertrain = $("#q-powertrain").value;
     const cc = numOrNull($("#q-cc").value);
-    const engineSpec = $("#q-engine").value.trim() || `${powertrain}${cc ? `（${cc.toLocaleString()} c.c.）` : ""}`;
+    const engineSpec = $("#q-engine").value.trim() || powertrain;
     const hp = numOrNull($("#q-hp").value);
     const torque = numOrNull($("#q-torque").value);
     const zero100 = numOrNull($("#q-zero100").value);
@@ -808,13 +808,17 @@
         const json = await res.json();
         if (json.status === "success" && json.data?.title) {
           const title = String(json.data.title).trim();
-          const isBotWall = /just a moment|attention required|access denied|403 forbidden|404 not found|page not found/i.test(title);
-          if (!isBotWall) {
+          const isBadPage = /\b404\b|just a moment|attention required|access denied|403 forbidden|page not found/i.test(title);
+          if (!isBadPage) {
+            const rawImg = json.data.image?.url || json.data.logo?.url || "";
+            const safeImg = rawImg.startsWith("http://") ? rawImg.replace(/^http:\/\//i, "https://") : rawImg;
+            const rawCanon = json.data.url || check.cleanUrl;
+            const safeCanon = rawCanon.startsWith("http://") ? check.cleanUrl : rawCanon;
             meta = {
               title,
               description: json.data.description || "",
-              image: json.data.image?.url || json.data.logo?.url || "",
-              canonicalUrl: json.data.url || check.cleanUrl,
+              image: safeImg,
+              canonicalUrl: safeCanon,
               previewOk: true,
             };
           }
@@ -853,7 +857,7 @@
       : `<span class="badge badge-warn">⚠️ 未在常用總代理清單中，請確認「${esc(v.host)}」為台灣總代理或官方經銷商網站</span>`;
 
     const thumbHtml = v.image
-      ? `<img class="official-preview-thumb" src="${esc(v.image)}" alt="官網頁面縮圖" onerror="this.style.display='none'" />`
+      ? `<img class="official-preview-thumb" src="${esc(v.image)}" alt="官網頁面縮圖" onerror="this.outerHTML='<div class=&quot;official-preview-placeholder&quot;>無法自動載入縮圖<br/>請點右側連結確認官網頁面</div>'" />`
       : `<div class="official-preview-placeholder">無法自動載入縮圖<br/>請點右側連結確認官網頁面</div>`;
 
     const titleHtml = v.previewOk
