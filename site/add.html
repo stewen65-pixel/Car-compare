@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261218-5" />
+  <link rel="stylesheet" href="styles.css?v=20261218-6" />
 </head>
 <body>
   <header class="site-header">
@@ -64,21 +64,58 @@
           <span id="edit-mode-badge" class="badge badge-custom" style="display:none;">編輯模式</span>
         </div>
 
-        <!-- Optional URL quick-fetch helper -->
-        <div style="background:var(--surface-tint);border:1px dashed var(--border-strong);border-radius:10px;padding:12px 14px;">
-          <label class="field-label" for="q-autofill-url">快速帶入（選填）：貼上台灣總代理官網車款頁網址，自動抓取頁面標題與外觀縮圖</label>
-          <div class="url-row">
-            <input
-              id="q-autofill-url"
-              class="field-input"
-              style="flex:1 1 280px;"
-              type="url"
-              placeholder="例如：https://www.volkswagen.com.tw/zh/models/..."
-              autocomplete="off"
-            />
-            <button id="q-autofill-btn" class="btn btn-sm" type="button">抓取標題與縮圖</button>
+        <!-- Enhanced Autofill: Official URL + Official Spec PDF Parser (with Multi-Trim Picker) -->
+        <div class="autofill-box">
+          <div>
+            <label class="field-label" for="q-autofill-url">快速帶入 A：貼上台灣總代理官網車款頁或官方規配表 PDF 網址</label>
+            <div class="url-row">
+              <input
+                id="q-autofill-url"
+                class="field-input"
+                style="flex:1 1 280px;"
+                type="url"
+                placeholder="例如：https://www.bmw.com.tw/.../bmw-3-series-touring-g21-technical-data.pdf"
+                autocomplete="off"
+              />
+              <button id="q-autofill-btn" class="btn btn-sm btn-primary" type="button">抓取並解析</button>
+            </div>
           </div>
-          <div id="q-autofill-alert" class="alert-box" style="margin-top:8px;"></div>
+
+          <div class="autofill-divider">或直接上傳下載好的台灣總代理「規格配備表 PDF」（最精準・支援多車型挑選）</div>
+
+          <label class="pdf-dropzone" id="pdf-dropzone" for="q-pdf-file-input">
+            <div style="min-width:0;flex:1;">
+              <div style="font-weight:700;font-size:0.88rem;color:var(--pine);">📄 拖曳或點選「台灣總代理規配表 PDF」自動解析規格</div>
+              <div style="font-size:0.76rem;color:var(--ink-muted);margin-top:2px;">
+                純瀏覽器本機解析（不上傳伺服器）：自動辨識該 PDF 內所有車型編成、售價、馬力／扭力（含 Nm 自動轉 kg-m）、尺碼、車重、行李廂與油耗
+              </div>
+            </div>
+            <span class="btn btn-sm">選擇 PDF 檔案</span>
+            <input type="file" id="q-pdf-file-input" accept="application/pdf,.pdf" style="display:none;" />
+          </label>
+
+          <div id="q-autofill-alert" class="alert-box"></div>
+
+          <!-- Detected Trims Picker (shown after PDF / official URL parsing) -->
+          <div id="trim-picker-box" class="trim-picker-box">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+              <strong style="font-size:0.86rem;color:var(--pine);" id="trim-picker-title">偵測到多個車型編成，請選擇要新增的車型：</strong>
+              <span style="font-size:0.75rem;color:var(--ink-muted);" id="trim-picker-meta"></span>
+            </div>
+            <div id="trim-pill-row" class="trim-pill-row"></div>
+          </div>
+
+          <!-- Interactive PDF Page Viewer (shown for image-only / rasterized PDFs) -->
+          <div id="pdf-page-viewer" class="pdf-page-viewer">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+              <strong style="font-size:0.84rem;color:var(--pine);" id="pdf-viewer-title">📄 PDF 頁面檢視（點選頁碼切換查看規配表）</strong>
+              <button type="button" class="btn btn-sm" id="pdf-viewer-close">收合預覽</button>
+            </div>
+            <div id="pdf-page-strip" class="pdf-page-strip"></div>
+            <div class="pdf-page-zoom-wrap">
+              <img id="pdf-page-zoom-img" alt="PDF 頁面放大檢視" />
+            </div>
+          </div>
         </div>
 
         <form id="quick-car-form" style="display:flex;flex-direction:column;gap:16px;" novalidate>
@@ -295,7 +332,14 @@
           <div class="form-grid-2">
             <div>
               <label class="field-label" for="q-photo-url">外觀照片網址（選填）</label>
-              <input id="q-photo-url" class="field-input" type="url" placeholder="https://...（留空會自動使用車身尺碼圖）" />
+              <input id="q-photo-url" class="field-input" type="url" placeholder="https://...（留空會自動使用封面縮圖或尺碼圖）" />
+              <div id="attached-thumb-bar" class="attached-thumb-bar">
+                <div style="display:flex;align-items:center;gap:8px;min-width:0;">
+                  <img id="attached-thumb-img" src="" alt="已附加封面預覽" />
+                  <span style="font-size:0.76rem;color:var(--ink-secondary);">已自動附加官方 PDF 封面圖（壓縮版）</span>
+                </div>
+                <button type="button" class="btn btn-sm" id="clear-attached-thumb-btn">移除</button>
+              </div>
             </div>
             <div>
               <label class="field-label" for="q-int-url">座艙內裝照片網址（選填）</label>
@@ -449,6 +493,7 @@
           <div>
             <label class="field-label" for="tw-trim-input">指定頂規編成 / 參考售價（選填）</label>
             <input id="tw-trim-input" class="field-input" type="text" placeholder="例如：tS 頂規 / NT$188.8萬（預設採官網最高階）" maxlength="80" />
+            <div id="mode2-trim-chips" class="trim-pill-row" style="margin-top:6px;"></div>
           </div>
         </div>
 
@@ -494,7 +539,7 @@
     </div>
   </main>
 
-  <script src="data/cars.js?v=20261218-5"></script>
-  <script src="add.js?v=20261218-5"></script>
+  <script src="data/cars.js?v=20261218-6"></script>
+  <script src="add.js?v=20261218-6"></script>
 </body>
 </html>
