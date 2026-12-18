@@ -9,6 +9,7 @@
   const STORAGE_NICKNAME = "car_user_nickname_v1";
   const PDFJS_CDN = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js";
   const PDFJS_WORKER_CDN = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+  const PDFJS_CMAP_CDN = "https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/cmaps/";
 
   // Recognized Taiwan official automotive distributors & major official brand portals
   const OFFICIAL_BRANDS = [
@@ -353,27 +354,27 @@
     }
     const low = String(text || "").toLowerCase();
     const aliases = [
-      { kw: /\bbmw\b|汎德/, brand: "BMW" },
-      { kw: /\bmercedes\b|\bamg\b|台灣賓士|賓士/, brand: "Mercedes-Benz" },
-      { kw: /\bškoda\b|\bskoda\b|斯柯達/, brand: "Škoda" },
-      { kw: /\bvolkswagen\b|\bvw\b|台灣福斯/, brand: "Volkswagen" },
-      { kw: /\btoyota\b|和泰/, brand: "TOYOTA" },
-      { kw: /\blexus\b/, brand: "LEXUS" },
-      { kw: /\bmazda\b|馬自達/, brand: "MAZDA" },
-      { kw: /\bford\b|福特/, brand: "Ford" },
-      { kw: /\bsubaru\b|意美/, brand: "Subaru" },
-      { kw: /\bhonda\b|本田/, brand: "Honda" },
-      { kw: /\baudi\b|奧迪/, brand: "Audi" },
-      { kw: /\bvolvo\b|富豪/, brand: "Volvo" },
-      { kw: /\bporsche\b|保時捷/, brand: "Porsche" },
+      { kw: /\bbmw\b|汎德|\bm340i\b|\b330i\b|\b320i\b|\b318i\b|\bg21\b|\bg20\b/, brand: "BMW" },
+      { kw: /\bmercedes\b|\bamg\b|台灣賓士|賓士|\bc-class\b|\be-class\b/, brand: "Mercedes-Benz" },
+      { kw: /\bškoda\b|\bskoda\b|斯柯達|\boctavia\b|\bsuperb\b|\bkodiaq\b|\bkaroq\b|\bfabia\b|\bkamiq\b|\bscala\b/, brand: "Škoda" },
+      { kw: /\bvolkswagen\b|\bvw\b|台灣福斯|\bpassat\b|\bgolf\b|\btiguan\b|\bt-roc\b|\barteon\b|\btouran\b/, brand: "Volkswagen" },
+      { kw: /\btoyota\b|和泰|\byaris\b|\bcorolla\b|\brav4\b|\bcamry\b|\bprius\b|\bcrown\b|\bsienta\b/, brand: "TOYOTA" },
+      { kw: /\blexus\b|\blbx\b/, brand: "LEXUS" },
+      { kw: /\bmazda\b|馬自達|\bcx-\d0?\b|\bmx-5\b/, brand: "MAZDA" },
+      { kw: /\bford\b|福特|\bfocus\b|\bkuga\b|\bmustang\b|\bterritory\b/, brand: "Ford" },
+      { kw: /\bsubaru\b|意美|\bwrx\b|\blevorg\b|\bforester\b|\boutback\b|\bcrosstrek\b/, brand: "Subaru" },
+      { kw: /\bhonda\b|本田|\bcivic\b|\bcr-v\b|\bhr-v\b|\bfit\b/, brand: "Honda" },
+      { kw: /\baudi\b|奧迪|\bavant\b|\bsportback\b|\bquattro\b/, brand: "Audi" },
+      { kw: /\bvolvo\b|富豪|\bv60\b|\bv90\b|\bxc40\b|\bxc60\b|\bxc90\b/, brand: "Volvo" },
+      { kw: /\bporsche\b|保時捷|\btaycan\b|\bmacan\b|\bcayenne\b|\bpanamera\b/, brand: "Porsche" },
       { kw: /\bpeugeot\b|寶嘉/, brand: "Peugeot" },
-      { kw: /\bmini\b/, brand: "MINI" },
-      { kw: /\bhyundai\b|南陽/, brand: "Hyundai" },
-      { kw: /\bkia\b|森那美/, brand: "Kia" },
-      { kw: /\bsuzuki\b|金鈴/, brand: "Suzuki" },
-      { kw: /\bnissan\b|裕隆/, brand: "Nissan" },
-      { kw: /\btesla\b|特斯拉/, brand: "Tesla" },
-      { kw: /\bmg\b/, brand: "MG" },
+      { kw: /\bmini\b|\bcountryman\b|\bclubman\b/, brand: "MINI" },
+      { kw: /\bhyundai\b|南陽|\btucson\b|\bioniq\b|\bcustin\b/, brand: "Hyundai" },
+      { kw: /\bkia\b|森那美|\bsportage\b|\bsorento\b|\bcarnival\b|\bev6\b|\bev9\b/, brand: "Kia" },
+      { kw: /\bsuzuki\b|金鈴|\bswift\b|\bjimny\b|\bvitara\b/, brand: "Suzuki" },
+      { kw: /\bnissan\b|裕隆|\bx-trail\b|\bkicks\b|\bsentra\b/, brand: "Nissan" },
+      { kw: /\btesla\b|特斯拉|\bmodel\s*[3syx]\b/, brand: "Tesla" },
+      { kw: /\bmg\b|\bhs\b.*phev/, brand: "MG" },
     ];
     for (const a of aliases) {
       if (a.kw.test(low)) {
@@ -1068,7 +1069,11 @@
 
   async function parsePdfArrayBuffer(arrayBuffer, filename, sourceUrl) {
     const pdfjsLib = await loadPdfJs();
-    const doc = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
+    const doc = await pdfjsLib.getDocument({
+      data: arrayBuffer,
+      cMapUrl: PDFJS_CMAP_CDN,
+      cMapPacked: true,
+    }).promise;
     const maxPages = Math.min(doc.numPages, 30);
 
     // Render page 1 as optional compressed cover thumbnail
