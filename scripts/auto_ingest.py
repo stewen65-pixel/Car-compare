@@ -102,14 +102,35 @@ def extract_json_object(text):
     return json.loads(text)
 
 
+def fetch_bing_tw_context(query, limit=5):
+    try:
+        u = "https://www.bing.com/search?format=rss&mkt=zh-TW&setlang=zh-Hant&q=" + urllib.parse.quote(query)
+        req = urllib.request.Request(u, headers={"User-Agent": "car-compare-bot/1.0"})
+        with urllib.request.urlopen(req, timeout=12) as resp:
+            raw = resp.read(80000)
+        import xml.etree.ElementTree as ET
+        root = ET.fromstring(raw)
+        out = []
+        for item in root.findall(".//item")[:limit]:
+            title = (item.findtext("title") or "").strip()
+            link = (item.findtext("link") or "").strip()
+            desc = (item.findtext("description") or "").strip()
+            if title or desc:
+                out.append(f"- {title}\n  URL: {link}\n  摘要: {desc[:260]}")
+        return "\n".join(out)
+    except Exception as e:
+        print(f"  [warn] Bing RSS lookup skipped: {e}")
+        return ""
+
+
 def call_gemini_research(req_item):
     api_key = os.environ.get("GEMINI_API_KEY", "").strip()
     if not api_key:
         raise RuntimeError("Missing GEMINI_API_KEY environment variable")
 
-    preferred = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash").strip()
+    preferred = os.environ.get("GEMINI_MODEL", "gemini-4-helium").strip()
     models = [preferred]
-    for fb in ("gemini-2.5-flash", "gemini-2.5-flash-lite"):
+    for fb in ("gemini-4-helium", "gemini-3.5-flash-lite", "gemini-flash-lite-latest"):
         if fb not in models:
             models.append(fb)
 
@@ -119,7 +140,19 @@ def call_gemini_research(req_item):
         else "推薦人未指定編成，請一律收錄該車系台灣總代理目前最新年式的「最高階頂規編成」。"
     )
 
-    prompt = f"""你是台灣汽車規格查證專家。請使用 Google Search 查證以下候選車款的「台灣總代理最新官方規格配備表」，並只輸出單一合法 JSON 物件（不要任何額外解釋文字）：
+    search_hint = " ".join(
+        p for p in [
+            req_item.get("brand_hint") or "",
+            req_item.get("official_title") or "",
+            req_item.get("tw_trim_note") or "",
+        ] if p
+    ).strip()
+    search_hint = re.sub(r"[|>].*$", "", search_hint).strip()[:80] or (req_item.get("official_url") or "")
+    tw_ctx_1 = fetch_bing_tw_context(f"{search_hint} 台灣 總代理 規格 售價 配備", limit=5)
+    tw_ctx_2 = fetch_bing_tw_context(f"{search_hint} 台灣 電子懸吊 行李廂 傾倒 油耗", limit=4)
+    web_context = "\n".join(x for x in [tw_ctx_1, tw_ctx_2] if x) or "（無額外檢索摘要，請直接讀取官方網址與已知台灣總代理最新規格）"
+
+    prompt = f"""你是台灣汽車規格查證專家。請讀取以下台灣總代理官方網址與台灣即時檢索參考資料，整理該候選車款的「台灣總代理最新官方規格配備」，並只輸出單一合法 JSON 物件（不要任何額外解釋文字）：
 
 【待查證申請】
 - 台灣總代理官方網址：{req_item.get('official_url', '')}
@@ -129,70 +162,73 @@ def call_gemini_research(req_item):
 - 推薦人優點筆記：{req_item.get('pros') or '無'}
 - 推薦人疑問／缺點：{req_item.get('cons') or '無'}
 
+【台灣網路檢索參考摘要（可透過 url_context 讀取相關連結）】
+{web_context}
+
 【嚴格規定】
-1. 數據必須以台灣總代理官方規格配備表／型錄與經濟部能源署油耗測試值為主，嚴禁編造數字；查不到數值時填 null。
-2. 必查「電子懸吊（主動阻尼可調避震，如 DCC / CCD / M 跑車化電子懸吊 / 氣壓主動懸吊）」並精確區分：
+1. 數據必須以台灣總代理最新官方規格配備表／型錄與經濟部能源署油耗測試值為主，嚴禁編造數字；查不到數值時填 null。
+2. 必查「電子懸吊（主動阻尼可調避震，如 DCC / CCD / M 跑車化電子懸吊 / 主動式阻尼懸吊）」並精確區分：
    - adaptive_suspension_code 只能是 "standard"（台灣標配）、"optional"（台灣選配非標配）或 "none"（無配備）。
    - has_adaptive_suspension 僅在 "standard" 時為 true，其餘為 false。
 3. 必查「行李廂標準容積 (cargo_std_l)」與「後座傾倒最大容積 (cargo_max_l)」（單位公升 L，純數字）。
 4. 扭力 torque_kgm 單位一律換算為 kg-m（若原廠寫 Nm，除以 9.80665 四捨五入到小數一位）。
 5. 類別 category 只能是：旅行車、運動休旅、性能鋼砲、房車、雙門跑車、電動車 之一；silhouette 只能是：wagon、suv、hatch、sedan、coupe 之一。
-6. official_photo_url 與 official_interior_url 請提供可公開抓取、該車款該世代清晰的官方或台灣新車媒體（如 autos.yahoo.com.tw、官方 CDN）實車外觀與座艙圖 HTTPS 網址；若不確定填 ""。
+6. official_photo_url 與 official_interior_url 請提供該車款該世代清晰的官方或開放媒體實車外觀與座艙圖 HTTPS 網址；若不確定填 ""。
 
 【必須輸出的 JSON 欄位結構】
 {{
   "id": "english-kebab-slug",
-  "brand": "品牌簡稱（例如 BMW、Volvo、Audi）",
+  "brand": "品牌簡稱（例如 BMW、Audi、Volvo）",
   "brand_full": "品牌（台灣總代理公司全稱）",
   "display_name": "車款與編成名稱（不含重複品牌）",
   "model": "完整官方車型名稱",
   "model_code": "例如：2026年式・世代代碼",
   "category": "旅行車",
-  "body_style": "例如：歐系運動旅行車（5門5座）",
+  "body_style": "例如：歐系五門掀背車（5門5座）",
   "distributor": "台灣總代理名稱",
   "origin": "產地（例如：德國進口 / 日本進口）",
   "status": "販售中",
   "status_code": "active",
-  "price_wan": 264.0,
-  "price_short": "NT$264.0萬（2026年式）",
+  "price_wan": 139.0,
+  "price_short": "NT$139.0萬（2026年式）",
   "price_detail": "建議售價與車系編成說明",
   "powertrain_type": "汽油渦輪 | 輕油電渦輪 | 油電混合 | 自然進氣 | 純電動",
   "engine_spec": "引擎規格",
-  "displacement_cc": 1998,
-  "horsepower_ps": 184,
-  "torque_kgm": 30.6,
+  "displacement_cc": 1498,
+  "horsepower_ps": 150,
+  "torque_kgm": 25.5,
   "power_detail": "馬力與扭力轉速明細",
-  "zero_to_hundred_s": 7.6,
-  "zero_to_hundred_text": "7.6 秒（原廠公佈）",
+  "zero_to_hundred_s": 8.1,
+  "zero_to_hundred_text": "8.1 秒（原廠公佈）",
   "transmission": "變速箱規格",
-  "drivetrain": "後輪驅動 RWD | 前輪驅動 FWD | 四輪驅動 AWD",
+  "drivetrain": "前輪驅動 FWD | 後輪驅動 RWD | 四輪驅動 AWD",
   "is_awd": false,
   "is_hybrid": false,
-  "has_adaptive_suspension": true,
-  "adaptive_suspension_code": "standard",
+  "has_adaptive_suspension": false,
+  "adaptive_suspension_code": "none",
   "adaptive_suspension_short": "標配／選配／無（簡短說明）",
   "adaptive_suspension_detail": "台灣規格電子懸吊詳細說明",
-  "fuel_economy_kml": 13.8,
+  "fuel_economy_kml": 18.0,
   "fuel_economy_detail": "平均油耗與市區／高速／能效等級明細",
-  "length_mm": 4713,
-  "width_mm": 1827,
-  "height_mm": 1430,
-  "wheelbase_mm": 2851,
-  "dimensions_text": "4,713 × 1,827 × 1,430 mm（軸距 2,851 mm）",
-  "weight_kg": 1585,
-  "turning_radius_m": 5.7,
-  "fuel_tank_l": 59,
-  "cargo_std_l": 500,
-  "cargo_max_l": 1510,
+  "length_mm": 4352,
+  "width_mm": 1816,
+  "height_mm": 1441,
+  "wheelbase_mm": 2636,
+  "dimensions_text": "4,352 × 1,816 × 1,441 mm（軸距 2,636 mm）",
+  "weight_kg": 1325,
+  "turning_radius_m": 5.5,
+  "fuel_tank_l": 50,
+  "cargo_std_l": 380,
+  "cargo_max_l": 1200,
   "cargo_detail": "標準與後座傾倒機能明細",
   "chassis_brakes": "底盤懸吊與煞車系統",
   "tires_wheels": "輪胎尺碼・鋁圈規格",
   "cockpit_tech": "座艙螢幕、音響、座椅與科技配備重點",
   "safety_adas": "氣囊數、Level 2 輔助、頭燈與安全配備重點",
   "airbags_count": 6,
-  "has_hud": true,
-  "has_360_cam": true,
-  "silhouette": "wagon",
+  "has_hud": false,
+  "has_360_cam": false,
+  "silhouette": "hatch",
   "features": ["特色1", "特色2", "特色3", "特色4"],
   "notes": "綜合評析與同車系其他編成對照說明",
   "official_url": "台灣總代理官方車款介紹頁網址",
@@ -202,43 +238,50 @@ def call_gemini_research(req_item):
   "official_interior_url": ""
 }}"""
 
-    body = {
+    body_with_url = {
         "contents": [{"role": "user", "parts": [{"text": prompt}]}],
-        "tools": [{"google_search": {}}],
+        "tools": [{"url_context": {}}],
         "generationConfig": {"temperature": 0.1},
+    }
+    body_plain = {
+        "contents": [{"role": "user", "parts": [{"text": prompt}]}],
+        "generationConfig": {"temperature": 0.1, "responseMimeType": "application/json"},
     }
 
     last_err = None
     for model in models:
         endpoint = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
-        req = urllib.request.Request(
-            endpoint,
-            data=json.dumps(body).encode("utf-8"),
-            headers={
-                "Content-Type": "application/json",
-                "x-goog-api-key": api_key,
-            },
-            method="POST",
-        )
-        try:
-            with urllib.request.urlopen(req, timeout=90) as resp:
-                data = json.loads(resp.read().decode("utf-8"))
-            parts = (((data.get("candidates") or [{}])[0]).get("content") or {}).get("parts") or []
-            raw_text = "\n".join(p.get("text", "") for p in parts if isinstance(p, dict))
-            if not raw_text.strip():
-                raise RuntimeError(f"Empty Gemini response from {model}")
-            return extract_json_object(raw_text), model
-        except urllib.error.HTTPError as e:
-            err_body = e.read().decode("utf-8", errors="replace")[:400]
-            last_err = f"{model} HTTP {e.code}: {err_body}"
-            print(f"[warn] {last_err}")
-            if e.code in (404, 429, 503):
+        for mode, payload in (("url_context", body_with_url), ("plain_json", body_plain)):
+            req = urllib.request.Request(
+                endpoint,
+                data=json.dumps(payload).encode("utf-8"),
+                headers={
+                    "Content-Type": "application/json",
+                    "x-goog-api-key": api_key,
+                },
+                method="POST",
+            )
+            try:
+                with urllib.request.urlopen(req, timeout=90) as resp:
+                    data = json.loads(resp.read().decode("utf-8"))
+                parts = (((data.get("candidates") or [{}])[0]).get("content") or {}).get("parts") or []
+                raw_text = "\n".join(p.get("text", "") for p in parts if isinstance(p, dict))
+                if not raw_text.strip():
+                    raise RuntimeError(f"Empty Gemini response from {model}/{mode}")
+                return extract_json_object(raw_text), f"{model} ({mode})"
+            except urllib.error.HTTPError as e:
+                err_body = e.read().decode("utf-8", errors="replace")[:400]
+                last_err = f"{model}/{mode} HTTP {e.code}: {err_body}"
+                print(f"[warn] {last_err}")
+                if e.code in (400, 404, 429, 503):
+                    if e.code in (404, 503):
+                        break  # try next model
+                    continue  # try plain_json fallback on same model
+                raise RuntimeError(last_err)
+            except Exception as e:
+                last_err = f"{model}/{mode} error: {e}"
+                print(f"[warn] {last_err}")
                 continue
-            raise RuntimeError(last_err)
-        except Exception as e:
-            last_err = f"{model} error: {e}"
-            print(f"[warn] {last_err}")
-            continue
     raise RuntimeError(f"All Gemini models failed: {last_err}")
 
 
@@ -297,6 +340,34 @@ def fetch_microlink_image(page_url):
         return ""
 
 
+def fetch_wikimedia_car_image(query):
+    if not query:
+        return ""
+    try:
+        u = (
+            "https://commons.wikimedia.org/w/api.php?action=query&generator=search"
+            "&gsrnamespace=6&gsrsearch=" + urllib.parse.quote(query)
+            + "&gsrlimit=6&prop=imageinfo&iiprop=url|mime|size&iiurlwidth=1200&format=json"
+        )
+        req = urllib.request.Request(u, headers={"User-Agent": "car-compare-bot/1.0 (https://github.com/stewen65-pixel/Car-compare)"})
+        with urllib.request.urlopen(req, timeout=15) as resp:
+            j = json.loads(resp.read().decode("utf-8"))
+        pages = sorted((j.get("query") or {}).get("pages", {}).values(), key=lambda p: p.get("index", 999))
+        for p in pages:
+            title = (p.get("title") or "").lower()
+            if any(bad in title for bad in ("logo", "emblem", "interior", "badge", "wheel", "steering", "dash", "engine")):
+                continue
+            ii = (p.get("imageinfo") or [{}])[0]
+            mime = ii.get("mime") or ""
+            w = ii.get("width") or 0
+            h = ii.get("height") or 0
+            if mime in ("image/jpeg", "image/png", "image/webp") and w >= 800 and w > h:
+                return ii.get("thumburl") or ii.get("url") or ""
+    except Exception as e:
+        print(f"  [warn] Wikimedia lookup failed: {e}")
+    return ""
+
+
 def normalize_car_record(raw, req_item, model_used):
     brand = str(raw.get("brand") or req_item.get("brand_hint") or "Unknown").strip()
     display_name = str(raw.get("display_name") or req_item.get("official_title") or "未命名車款").strip()
@@ -347,6 +418,13 @@ def normalize_car_record(raw, req_item, model_used):
             local_ext = download_validated_image(ml_img, f"{cid}_ext")
             if local_ext:
                 off_photo_url = ml_img
+    if not local_ext:
+        wm_q = f"{brand} {re.sub(r'[^A-Za-z0-9 ]+', ' ', display_name).strip()}"
+        wm_img = fetch_wikimedia_car_image(wm_q)
+        if wm_img:
+            local_ext = download_validated_image(wm_img, f"{cid}_ext")
+            if local_ext:
+                off_photo_url = wm_img
     local_int = download_validated_image(off_int_url, f"{cid}_int")
 
     status = str(raw.get("status") or "販售中").strip()
