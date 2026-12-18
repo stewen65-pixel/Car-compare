@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261218-2" />
+  <link rel="stylesheet" href="styles.css?v=20261218-3" />
 </head>
 <body>
   <header class="site-header">
@@ -45,7 +45,7 @@
       <nav class="nav-tabs" role="tablist" aria-label="主要檢視模式">
         <button class="nav-tab active" data-view="catalog" role="tab" aria-selected="true">
           卡片總覽
-          <span class="tab-count" id="count-catalog">6</span>
+          <span class="tab-count" id="count-catalog">8</span>
         </button>
         <button class="nav-tab" data-view="compare" role="tab" aria-selected="false">
           並列比較（2–4 台）
@@ -90,7 +90,7 @@
           </div>
         </div>
         <div class="toolbar-meta">
-          <span id="filter-summary">顯示全部 6 台候選車款</span>
+          <span id="filter-summary">顯示全部 8 台候選車款</span>
           <span>提示：每張卡片右上角可即時切換「外觀 / 內裝 / 尺碼圖」，點圖可放大檢視</span>
         </div>
       </div>
@@ -104,11 +104,12 @@
         <div class="compare-controls-top">
           <div class="preset-row">
             <span class="preset-label">快速比較組合：</span>
-            <button class="pill preset-btn" data-preset="vw-golf-r-variant,vw-passat,focus-wagon-st" type="button">性能旅行車 3 選</button>
-            <button class="pill preset-btn" data-preset="vw-golf-r-variant,vw-passat" type="button">VW 雙旅行車對決</button>
-            <button class="pill preset-btn" data-preset="focus-wagon-stline,focus-wagon-st" type="button">Focus ST-Line vs ST</button>
+            <button class="pill preset-btn" data-preset="skoda-octavia-combi-rs,skoda-superb-combi" type="button">Škoda 雙旅行車對決</button>
+            <button class="pill preset-btn" data-preset="vw-passat,skoda-superb-combi" type="button">Passat vs Superb 旗艦雙雄</button>
+            <button class="pill preset-btn" data-preset="skoda-octavia-combi-rs,skoda-superb-combi,vw-passat,vw-golf-r-variant" type="button">福斯集團 4 大旅行車</button>
+            <button class="pill preset-btn" data-preset="vw-golf-r-variant,skoda-octavia-combi-rs,focus-wagon-st" type="button">性能旅行車 3 選</button>
             <button class="pill preset-btn" data-preset="vw-golf-r-variant,toyota-gr-yaris,mazda-cx60,focus-wagon-st" type="button">🔥 280匹+ 性能 4 強</button>
-            <button class="pill preset-btn" data-preset="vw-passat,mazda-cx60,toyota-gr-yaris" type="button">現售 170–200萬 3 選</button>
+            <button class="pill preset-btn" data-preset="skoda-superb-combi,vw-passat,mazda-cx60" type="button">現售 170–200萬 旗艦 3 選</button>
           </div>
           <div class="pill-group">
             <label class="pill" style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;">
@@ -186,7 +187,7 @@
     </div>
   </div>
 
-  <script src="data/cars.js?v=20261218-2"></script>
-  <script src="app.js?v=20261218-2"></script>
+  <script src="data/cars.js?v=20261218-3"></script>
+  <script src="app.js?v=20261218-3"></script>
 </body>
 </html>
