@@ -74,8 +74,6 @@ def load_sheet_config():
             cfg = json.load(f)
             sid = cfg.get("spreadsheet_id", sid)
             tab = cfg.get("sheet_tab", tab)
-    if not sid:
-        raise RuntimeError("Missing spreadsheet_id in .sheet-config.json or CAR_SPREADSHEET_ID env var")
     return sid, tab
 
 
@@ -244,6 +242,8 @@ def car_to_row(c, row_num):
 
 
 def push_to_sheet():
+    if not SPREADSHEET_ID:
+        raise RuntimeError("Missing spreadsheet_id in .sheet-config.json or CAR_SPREADSHEET_ID")
     with open(DATA_JSON, "r", encoding="utf-8") as f:
         payload = json.load(f)
     cars = payload["cars"]
@@ -464,6 +464,8 @@ def slugify(text, idx):
 
 
 def pull_from_sheet(download_images=True):
+    if not SPREADSHEET_ID:
+        raise RuntimeError("Missing spreadsheet_id in .sheet-config.json or CAR_SPREADSHEET_ID")
     existing_map = {}
     existing_meta = {}
     if os.path.exists(DATA_JSON):
@@ -757,7 +759,11 @@ def print_digest():
     print(f"最後巡檢時間：{dig.get('last_checked_at') or '尚未執行過'}")
     print(f"目前待收錄車款：{data.get('pending_count', 0)} 筆（歷史總申請 {data.get('total_requests_count', 0)} 筆）")
     print(f"雲端訪客筆記總數：{data.get('total_notes_count', 0)} 則")
-    print(f"通知通道：GitHub Issue={'已啟用' if channels.get('github_issue_alert') else '未設定'}｜Webhook={'已啟用' if channels.get('webhook_alert') else '未設定'}")
+    print(
+        f"自動喚醒與通知通道：GitHub Actions 自動收錄={'已啟用' if channels.get('auto_ingest_dispatch') else '未設定'}"
+        f"｜GitHub Issue={'已啟用' if channels.get('github_issue_alert') else '未設定'}"
+        f"｜Webhook={'已啟用' if channels.get('webhook_alert') else '未設定'}"
+    )
     pending = data.get("recent_pending") or []
     if pending:
         print("\n待收錄車款清單：")

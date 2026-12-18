@@ -695,6 +695,8 @@ async function readDigestState(env) {
       last_new_notes: Number(data.last_new_notes || 0),
       notified_request_ids: Array.isArray(data.notified_request_ids) ? data.notified_request_ids : [],
       notified_note_ids: Array.isArray(data.notified_note_ids) ? data.notified_note_ids : [],
+      dispatched_request_ids: Array.isArray(data.dispatched_request_ids) ? data.dispatched_request_ids : [],
+      last_dispatch_at: data.last_dispatch_at || null,
       last_notify_channels: Array.isArray(data.last_notify_channels) ? data.last_notify_channels : [],
     };
   }
@@ -709,6 +711,8 @@ async function readDigestState(env) {
     last_new_notes: 0,
     notified_request_ids: [],
     notified_note_ids: [],
+    dispatched_request_ids: [],
+    last_dispatch_at: null,
     last_notify_channels: [],
   };
 }
@@ -731,6 +735,33 @@ function flattenNotes(notesMap) {
   return flat;
 }
 
+async function triggerGithubAutoIngest(env, triggerReason = "worker-5min-cron") {
+  const token = String(env.GH_WORKFLOW_TOKEN || "").trim();
+  if (!token) return { sent: false, reason: "no_token" };
+
+  const repo = String(env.GITHUB_REPO || DEFAULT_GITHUB_REPO).trim();
+  const workflowFile = String(env.GH_WORKFLOW_FILE || "auto-ingest.yml").trim();
+  const resp = await fetch(
+    `https://api.github.com/repos/${repo}/actions/workflows/${encodeURIComponent(workflowFile)}/dispatches`,
+    {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${token}`,
+        Accept: "application/vnd.github+json",
+        "Content-Type": "application/json",
+        "User-Agent": "car-compare-api-worker",
+        "X-GitHub-Api-Version": "2022-11-28",
+      },
+      body: JSON.stringify({
+        ref: "main",
+        inputs: { reason: String(triggerReason).slice(0, 60) },
+      }),
+      signal: AbortSignal.timeout(8000),
+    }
+  );
+  return { sent: resp.ok, status: resp.status };
+}
+
 async function createGithubIssueForRequest(env, reqItem) {
   const token = String(env.GITHUB_TOKEN || "").trim();
   if (!token) return { sent: false, reason: "no_token" };
@@ -747,8 +778,6 @@ async function createGithubIssueForRequest(env, reqItem) {
     reqItem.pros ? `- **優點／想比較原因**：${reqItem.pros}` : null,
     reqItem.cons ? `- **疑問／擔心缺點**：${reqItem.cons}` : null,
     `- **提交時間**：${reqItem.submitted_at || "—"}`,
-    "",
-    "打開 Antigravity 雲端專案「車輛候選清單」說一聲「幫我收錄待加入車款」，即可自動查證頂規、電子懸吊與後座傾倒空間並同步更新 Google Sheet 與網頁。",
   ]
     .filter(Boolean)
     .join("\n");
@@ -815,10 +844,28 @@ async function runScheduledCheck(env, { trigger = "cron", force = false } = {}) 
   const allNotes = flattenNotes(notesMap);
   const notifiedReqSet = new Set(prevState.notified_request_ids);
   const notifiedNoteSet = new Set(prevState.notified_note_ids);
+  const dispatchedSet = new Set(prevState.dispatched_request_ids);
 
   const newRequests = pending.filter((r) => !notifiedReqSet.has(r.id));
+  const undispatchedRequests = pending.filter((r) => !dispatchedSet.has(r.id));
   const newNotes = allNotes.filter((n) => !notifiedNoteSet.has(n.id));
   const channelsUsed = [];
+
+  // Event-driven auto-ingest: ONLY wake GitHub Actions when there is a new pending submission (or manual force / 30-min retry)
+  let lastDispatchAt = prevState.last_dispatch_at || null;
+  const lastDispatchMs = lastDispatchAt ? Date.parse(lastDispatchAt) : 0;
+  const retryDue = pending.length > 0 && (!lastDispatchMs || Date.now() - lastDispatchMs >= 30 * 60 * 1000);
+  if (env.GH_WORKFLOW_TOKEN && (undispatchedRequests.length > 0 || (force && pending.length > 0) || retryDue)) {
+    try {
+      const reason = undispatchedRequests.length > 0 ? "new-pending-car" : force ? "manual-force" : "pending-retry";
+      const dRes = await triggerGithubAutoIngest(env, reason);
+      if (dRes.sent) {
+        channelsUsed.push(`auto_ingest_dispatch(${pending.length})`);
+        pending.forEach((r) => dispatchedSet.add(r.id));
+        lastDispatchAt = new Date().toISOString();
+      }
+    } catch (_) {}
+  }
 
   const shouldNotify = newRequests.length > 0 || newNotes.length > 0 || (force && pending.length > 0);
   if (shouldNotify) {
@@ -890,6 +937,8 @@ async function runScheduledCheck(env, { trigger = "cron", force = false } = {}) 
     last_new_notes: newNotes.length,
     notified_request_ids: Array.from(notifiedReqSet).slice(-300),
     notified_note_ids: Array.from(notifiedNoteSet).slice(-300),
+    dispatched_request_ids: Array.from(dispatchedSet).slice(-300),
+    last_dispatch_at: lastDispatchAt,
     last_notify_channels: channelsUsed.length > 0 ? channelsUsed : prevState.last_notify_channels,
   };
 
@@ -948,6 +997,7 @@ async function handleGetDigest(request, env) {
         submitted_at: r.submitted_at,
       })),
       channels_configured: {
+        auto_ingest_dispatch: Boolean(env.GH_WORKFLOW_TOKEN),
         github_issue_alert: Boolean(env.GITHUB_TOKEN),
         webhook_alert: Boolean(env.NOTIFY_WEBHOOK_URL),
       },
@@ -958,6 +1008,7 @@ async function handleGetDigest(request, env) {
         last_notes_count: digestState.last_notes_count,
         last_new_requests: digestState.last_new_requests,
         last_new_notes: digestState.last_new_notes,
+        last_dispatch_at: digestState.last_dispatch_at,
         last_notify_channels: digestState.last_notify_channels,
       },
     },
