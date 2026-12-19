@@ -112,22 +112,23 @@ Cloudflare Runtime 內建 `crypto.subtle.timingSafeEqual`，但純 Node.js 本�
    - 若偵測到尚未派發過的新 `req_id`（或已有 pending 超過 30 分鐘冷卻時間仍未結案），則呼叫 `triggerGithubAutoIngest()`，透過 Worker Secret `GH_WORKFLOW_TOKEN` 呼叫 `POST https://api.github.com/repos/<owner>/<repo>/actions/workflows/auto-ingest.yml/dispatches`。
    - 記錄 `dispatched_request_ids` 與 `last_dispatch_at` 防止重複洗版；`GET /api/digest` 會公開回報 `channels_configured.auto_ingest_dispatch`。
 2. **純標準庫 Gemini Free Tier 自動收錄引擎（`scripts/auto_ingest.py`）**：
-   - 零第三方套件依賴（GitHub Actions 單次執行僅約 9～30 秒）。
-   - 使用 `x-goog-api-key` 標頭呼叫 **Google AI Studio Free Tier**（`gemini-2.5-flash`，429/503 自動降級 `gemini-2.5-flash-lite`）＋ `google_search` Grounding，強制查證台灣總代理最新規格、電子懸吊（`standard/optional/none`）與行李廂標準／後座傾倒雙容積；依排氣量程式精算台灣牌照稅＋燃料費。
-   - 多候選圖網址下載（附 `Referer` + Magic Bytes 驗證 JPEG/PNG/WebP + Microlink 備援 + 尺碼 SVG 保底），生成 `site/images/<id>_dim.svg`、呼叫 `sync.add_car_from_json()` 置頂、更新 `index.html`/`add.html` 版本號與台數。
+   - 零第三方套件依賴（GitHub Actions 單次執行約 10～45 秒）。
+   - **實測可用免費模型鏈（2026-12 驗證）**：使用 `x-goog-api-key` 標頭呼叫 **`gemini-4-helium`**（自動降級 **`gemini-3.5-flash-lite`** → **`gemini-flash-lite-latest`**；切勿使用已對新金鑰回傳 404 的 `gemini-2.5-flash`）。
+   - **免費聯網查證策略**：免費金鑰呼叫 `google_search` tool 會回傳 `HTTP 429`，改用 **免費 `tools: [{"url_context": {}}]`**（實測 HTTP 200 免費）搭配 **Bing 繁中 RSS 檢索摘要**（失敗時自動降級 `plain_json` 強制 JSON 模式），即可免綁卡讀懂原廠官網並輸出嚴格 JSON。
+   - **圖資防呆與備援**：過濾 `favicon`/`.ico`/`.svg`/`logo`，多候選網址下載（附 `Referer` + Magic Bytes 驗證 JPEG/PNG/WebP + Microlink 備援 + Wikimedia Commons 合規 Bot UA 備援），生成尺碼 SVG、呼叫 `sync.add_car_from_json()` 置頂、更新 `index.html`/`add.html` 版本號與台數。
    - 支援 `--dry-run` 安全煙霧測試，以及 `mark-done-batch`（確保只在 `git push` 成功後才標記 `done`）。
 3. **GitHub Actions 自動上架與直接部署 Pages（`.github/workflows/auto-ingest.yml`）**：
    - 公開 Repo 免費無上限；`ingest` Job 完成 commit & push 後，`deploy_pages` Job 直接部署 `./site` 到 GitHub Pages（避開 `GITHUB_TOKEN` push 不會觸發 `pages.yml` 的 GitHub 安全限制）。
 4. **0 元免綁卡 Google Sheet 同步接收端（`scripts/apps_script_sheet_sync.gs`，選配）**：
-   - 貼進 Google Sheet →「擴充功能」→「Apps Script」，將 `SYNC_SECRET` 改為自訂密碼，點「部署 → 新增部署作業 → 網頁應用程式（執行身分：我、誰可以存取：所有人）」，將 Web App URL 與密碼存入 GitHub Secrets（`SHEET_WEBHOOK_URL`、`SHEET_WEBHOOK_SECRET`）即可在每次自動上架時同步更新 51 欄試算表與圖片預覽公式。
+   - 貼進 Google Sheet →「擴充功能」→「Apps Script」，將 `SYNC_SECRET` 改為自訂密碼，點「部署 → 新增部署作業 → 網頁應用程式（執行身分：我、誰可以存取：所有人）」，將 Web App URL 與密碼存入 GitHub Secrets（`SHEET_WEBHOOK_URL`、`SHEET_WEBHOOK_SECRET`）即可在每次自動上架時同步更新試算表與圖片預覽公式。
 
-#### 一次性 0 元密鑰配置清單
+#### 一次性 0 元密鑰配置清單（完全不需存進 Antigravity Environment！）
 
 | 存放位置 | Secret 名稱 | 取得方式（全部免綁信用卡） |
 | --- | --- | --- |
-| **GitHub Repo Secrets** | `CAR_WORKER_ADMIN_TOKEN` | 與 Worker `ADMIN_TOKEN` 相同 |
-| **GitHub Repo Secrets** | `GEMINI_API_KEY` | `https://aistudio.google.com/apikey` → Create API key（免綁卡，超額只會回 429 絕不扣費） |
-| **Cloudflare Worker Secret** | `GH_WORKFLOW_TOKEN` | `https://github.com/settings/personal-access-tokens/new` → Only select repositories 選該 Repo → 只勾 **`Actions: Read and write`** |
+| **GitHub Repo Secrets** | `CAR_WORKER_ADMIN_TOKEN`（帳篷為 `TENT_WORKER_ADMIN_TOKEN`） | 與 Worker `ADMIN_TOKEN` 相同 |
+| **GitHub Repo Secrets** | `GEMINI_API_KEY` | `https://aistudio.google.com/apikey` → Create API key（免綁卡；多個專案可共用同一把免費 Key） |
+| **Cloudflare Worker Secret** | `GH_WORKFLOW_TOKEN` | `https://github.com/settings/personal-access-tokens/new` → **Repository access** 選 **Only select repositories** 勾該 Repo → **Repository permissions**（注意不是 Account permissions）只把 **`Actions`** 改為 **`Read and write`** |
 | **GitHub Repo Secrets（選配）** | `SHEET_WEBHOOK_URL`、`SHEET_WEBHOOK_SECRET` | 部署 `scripts/apps_script_sheet_sync.gs` 後取得 |
 
 ---
@@ -256,23 +257,29 @@ Cloudflare Runtime 內建 `crypto.subtle.timingSafeEqual`，但純 Node.js 本�
 你可直接將以下整段指令貼給 **帳篷候選清單（`Tent-compare`）** 的 AI Model，它就能對照 `stewen65-pixel/Car-compare` 把帳篷清單也升級成同一套「**完全免 `/automation`、每 5 分鐘事件驅動、0 元放著不管全自動收錄**」架構：
 
 ```text
-請參考我的公開 Repo `stewen65-pixel/Car-compare` 的最新「完全免 /automation・每 5 分鐘事件驅動 0 元全自動收錄」架構（重點參考：`worker/index.js`、`scripts/auto_ingest.py`、`scripts/apps_script_sheet_sync.gs`、`.github/workflows/auto-ingest.yml`、`scripts/sync.py`、`docs/CLOUD_AUTOMATION_GUIDE.md`），幫我把 `Tent-compare`（帳篷候選清單）升級到相同標準：
+請直接參考我已實測上線的公開 Repo `stewen65-pixel/Car-compare`（請直接讀取它的 `worker/index.js`、`scripts/auto_ingest.py`、`scripts/apps_script_sheet_sync.gs`、`.github/workflows/auto-ingest.yml`、`scripts/sync.py`、`docs/CLOUD_AUTOMATION_GUIDE.md`），幫我把目前這個 `Tent-compare`（帳篷候選清單）的整套自動更新流程也搬到雲端，做到「完全不依賴 Antigravity `/automation`、完全不需要保留任何 Antigravity Environment 變數、每 5 分鐘免費自動檢查並全自動上架」：
 
-1. 升級 Cloudflare Worker（`worker/index.js` & `worker/wrangler.jsonc`）：
-   - 啟用 Cloudflare Cron Trigger `*/5 * * * *` 與 `scheduled()` 巡檢，搭配智慧省寫入節流（無異動只讀不寫、每 55 分鐘更新心跳，每日 KV 寫入壓在 ~24 次以內，與 `Car-compare` 共用 Cloudflare Free 1,000 次／天寫入額度也綽綽有餘）。
-   - 在 `runScheduledCheck()` 加入 `triggerGithubAutoIngest()`：無 pending 時完全靜默不喚醒；一旦偵測到新 pending 申請（或超過 30 分鐘重試冷卻），透過 Worker Secret `GH_WORKFLOW_TOKEN` 呼叫 GitHub `workflow_dispatch` 喚醒 `auto-ingest.yml`。
-   - 保留 `GET /api/digest` 與 `POST /api/cron/run`，全程靜默（不寄信、不推播、不自動開 Issue）。
-   - 使用 `CLOUDFLARE_API_TOKEN` 透過 Cloudflare REST API 直接部署更新 `tent-compare-api` 與註冊 `*/5 * * * *` 排程（不依賴本機 `wrangler login`）。
-2. 建立純 Python 標準庫自動收錄引擎 `scripts/auto_ingest.py`：
-   - 從 Worker 抓取 `status=pending` 的新帳篷申請，呼叫 Google AI Studio Free Tier（`gemini-2.5-flash` / 備援 `gemini-2.5-flash-lite` + `google_search` grounding，使用 `x-goog-api-key` header）依原廠官網查證完整帳篷規格。
-   - 驗證下載官方實拍圖與官方尺寸圖（Magic Bytes + `Referer` + fallback），更新 `site/data/tents.json` / `tents.js`（置頂於第 1 位）與 HTML cache-buster。
-   - 若有設定 `SHEET_WEBHOOK_URL` / `SHEET_WEBHOOK_SECRET`，自動透過免費 Google Apps Script Web App 同步 Google Sheet。
-   - 支援 `--dry-run` 安全測試與 `mark-done-batch`（僅在 `git push` 成功後才標記 `done`）。
+1. 升級並部署 Cloudflare Worker（`worker/index.js` & `worker/wrangler.jsonc`）：
+   - 啟用 Cloudflare Cron Trigger `*/5 * * * *` 與 `scheduled()` 每 5 分鐘巡檢，搭配智慧省寫入節流（無異動只讀不寫、每 55 分鐘更新一次心跳，每日 KV 寫入 ~24 次，與 `Car-compare` 共用 Cloudflare Free 1,000 次／天寫入額度毫無壓力）。
+   - 在 `runScheduledCheck()` 加入 `triggerGithubAutoIngest()`：無 pending 時靜默休眠不呼叫 GitHub；偵測到新 pending 申請（或超過 30 分鐘冷卻仍未結案），才用 Worker Secret `GH_WORKFLOW_TOKEN` 呼叫 `POST /repos/<owner>/<repo>/actions/workflows/auto-ingest.yml/dispatches`。
+   - 保留 `GET /api/digest` 與 `POST /api/cron/run`，**全程靜默（不寄信、不推播、不自動開 Issue）**。
+   - 請直接使用目前環境已有的 `$CF_DEPLOY_TOKEN` 透過 Cloudflare REST API 直接部署更新 `tent-compare-api` 與註冊 `*/5 * * * *` 排程（不需要本機 `wrangler login`）。
+
+2. 建立純 Python 標準庫自動收錄引擎 `scripts/auto_ingest.py`（務必避開我們在 `Car-compare` 已踩過並修好的坑）：
+   - 呼叫免費 Google AI Studio API 時，**不要用已對新金鑰回傳 404 的 `gemini-2.5-flash`，也不要附加免費版會回傳 429 的 `google_search` tool**。
+   - 請照抄 `Car-compare/scripts/auto_ingest.py` 的實測成功做法：以 `x-goog-api-key` 標頭呼叫 **`gemini-4-helium`**（自動降級 **`gemini-3.5-flash-lite`** → **`gemini-flash-lite-latest`**），搭配 **免費 `tools: [{"url_context": {}}]`**（失敗自動降級 `responseMimeType: "application/json"`）＋ **Bing 繁中 RSS 檢索摘要**，直接讀取原廠官網整理帳篷完整規格與尺寸。
+   - 圖資下載務必過濾 `favicon`/`.ico`/`.svg`/`logo`，並附 `Referer` + Magic Bytes 驗證（下載 Wikimedia 圖時需使用合規 Bot User-Agent 避免 429）；下載原廠外觀圖與尺寸圖後更新 `site/data/tents.json` / `tents.js`（置頂第 1 位）與 HTML cache-buster。
+   - 支援 `--dry-run` 煙霧測試、選配 `SHEET_WEBHOOK_URL` / `SHEET_WEBHOOK_SECRET` 透過免費 Google Apps Script 同步 Google Sheet，以及 `mark-done-batch`（僅在 `git push` 成功後才標記 `done`）。
+
 3. 建立 `.github/workflows/auto-ingest.yml`（`workflow_dispatch` 觸發，含 `dry_run` 測試開關）：
-   - Job 1 `ingest`：執行 `auto_ingest.py` → JS/JSON 語法驗證 → `git commit & push` → `mark-done-batch`。
-   - Job 2 `deploy_pages`：當 `pushed == 'true'` 時直接部署 `./site` 到 GitHub Pages（避開 `GITHUB_TOKEN` push 不觸發 `pages.yml` 的限制）。
-4. 新增免費 Google Sheet 同步腳本 `scripts/apps_script_sheet_sync.gs`，設定 `TENT_WORKER_ADMIN_TOKEN` 到 GitHub Actions Secrets，並完成 `dry_run=true` 煙霧測試。
-5. 最後透過安全憑證卡向我收集 `GEMINI_API_KEY`（寫入 GitHub Secrets）與單一 Repo Actions 權限的 `GH_WORKFLOW_TOKEN`（寫入 Cloudflare Worker Secret），即可 100% 放著不管、永遠 0 元自動運行。
+   - Job 1 `ingest`：執行 `auto_ingest.py` → JS/JSON 語法檢查 → `git commit & push` → `mark-done-batch`。
+   - Job 2 `deploy_pages`：`if: needs.ingest.outputs.pushed == 'true'` 直接部署 `./site` 到 GitHub Pages（避開 `GITHUB_TOKEN` push 不會觸發 `pages.yml` 的限制）。
+
+4. 新增免費 Google Sheet 同步腳本 `scripts/apps_script_sheet_sync.gs`，把目前的 `TENT_WORKER_ADMIN_TOKEN` 自動寫入 `Tent-compare` 的 GitHub Actions Secrets，並先跑一次 `dry_run=true` 確認綠燈。
+
+5. 最後只須引導我填入 2 個免費免綁卡金鑰即可全部啟用（完成後我就能清空 Antigravity Environment 裡的舊變數，也不用再開 `/automation`）：
+   - `GEMINI_API_KEY`（可直接共用我已經建好的免費 Google AI Studio Key）→ 寫入 `Tent-compare` GitHub Actions Secret。
+   - `GH_WORKFLOW_TOKEN`（GitHub Fine-grained PAT：Repository access 選 `Tent-compare`，Repository permissions 只開 `Actions: Read and write`）→ 用 `$CF_DEPLOY_TOKEN` 幫我寫入 `tent-compare-api` Cloudflare Worker Secret，並順便教我若要連 Google Sheet 也全自動同步該怎麼貼上 Apps Script。
 ```
 
 ---
