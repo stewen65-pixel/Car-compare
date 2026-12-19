@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "車輛候選清單｜台灣總代理頂規規格與比較",
-    "updated_at": "2026-12-19 17:31",
+    "updated_at": "2026-12-19 22:45",
     "count": 12,
     "default_compare_ids": [
       "vw-golf-r-variant",
@@ -85,11 +85,11 @@
         }
       ],
       "images": {
-        "photo": "images/volkswagen-golf-gti-edition-50_dim.svg",
-        "interior": "",
+        "photo": "images/volkswagen-golf-gti-edition-50_ext.png",
+        "interior": "images/volkswagen-golf-gti-edition-50_int.webp",
         "dim_svg": "images/volkswagen-golf-gti-edition-50_dim.svg",
-        "official_photo_url": "",
-        "official_interior_url": ""
+        "official_photo_url": "https://assets.volkswagen.com/is/image/volkswagenag/GTI%2050%20G2A1_images_12345_AVP2D_A_2_000_1?Zm10PXBuZy1hbHBoYSZ3aWQ9MTI4MCZiZmM9b2ZmJjJiMjM=",
+        "official_interior_url": "https://assets.volkswagen.com/is/image/volkswagenag/GL6770%20(4k)-1?Zml0PWNyb3AsMSZmbXQ9d2VicC1hbHBoYSZxbHQ9Nzkmd2lkPTk2MCZoZWk9NzIwJmFsaWduPTAuMDAsMC4wMCZiZmM9b2ZmJjRhMTM="
       }
     },
     {

@@ -314,6 +314,7 @@ def download_validated_image(url, basename_no_ext):
             raw = resp.read(6 * 1024 * 1024)
         ext = detect_image_ext(raw)
         if not ext or len(raw) < 4000:
+            print(f"  [warn] Rejected image ({url[:100]}): ext={ext}, bytes={len(raw)}")
             return None
         fname = f"{basename_no_ext}{ext}"
         dest = os.path.join(IMG_DIR, fname)
@@ -343,12 +344,77 @@ def fetch_microlink_image(page_url):
 
 def is_junk_image_url(url):
     u = str(url or "").lower()
-    return (not u) or any(bad in u for bad in ("favicon", ".ico", ".svg", "logo", "apple-touch-icon", "sprite"))
+    return (not u) or any(bad in u for bad in ("favicon", ".ico", ".svg", "logo", "apple-touch-icon", "sprite", "icon-", "placeholder"))
 
 
-def fetch_wikimedia_car_image(brand, display_name, model_code=""):
+def clean_model_tokens(display_name):
+    filler = {"the", "new", "all", "allnew", "edition", "limited", "special", "my24", "my25", "my26", "my27", "version"}
     clean = re.sub(r"[^A-Za-z0-9 ]+", " ", str(display_name or "")).strip()
-    tokens = [t for t in clean.split() if t]
+    tokens = [t for t in clean.split() if t and t.lower() not in filler]
+    return tokens
+
+
+def fetch_official_page_images(page_url, brand, display_name, limit=6):
+    if not page_url or re.search(r"\.pdf(?:$|[?#]|\.asset\.)", page_url, re.I):
+        return []
+    try:
+        req = urllib.request.Request(
+            page_url,
+            headers={"User-Agent": UA, "Accept-Language": "zh-TW,zh;q=0.9,en;q=0.8"},
+        )
+        with urllib.request.urlopen(req, timeout=15) as resp:
+            ctype = (resp.headers.get("Content-Type") or "").lower()
+            if "html" not in ctype and "text" not in ctype:
+                return []
+            html = resp.read(3 * 1024 * 1024).decode("utf-8", errors="replace")
+    except Exception as e:
+        print(f"  [warn] Official page HTML scrape skipped ({page_url}): {e}")
+        return []
+
+    html_clean = html.replace("\\/", "/").replace("\\u002F", "/").replace("&amp;", "&")
+    urls = set()
+    # 1. Signed Adobe Scene7 CDN URLs (e.g., Volkswagen Taiwan assets.volkswagen.com/is/image/...)
+    for m in re.findall(r'https://assets\.volkswagen\.com/is/image/volkswagenag/[^"\'\\<>\s]+', html_clean):
+        if "?" in m:
+            urls.add(m)
+    # 2. Standard high-res image URLs embedded in HTML/JSON
+    for m in re.findall(r'https?://[^\s"\'<>\\]+?\.(?:jpg|jpeg|png|webp)(?:\?[^\s"\'<>\\]*)?', html_clean, re.I):
+        urls.add(m)
+
+    model_toks = [t.lower() for t in clean_model_tokens(display_name)[:3] if len(t) >= 2]
+    bad_page_words = ("logo", "favicon", "icon", "sprite", "avatar", "banner-ad", "qr", "facebook", "youtube", "instagram", "brochure", "tvc", "news", "wheel", "rim", "polo", "roof", "box")
+    scored = []
+    for u in urls:
+        if is_junk_image_url(u):
+            continue
+        ul = u.lower()
+        path_l = urllib.parse.urlparse(u).path.lower()
+        if any(b in path_l for b in bad_page_words):
+            continue
+        score = 0
+        # Prefer VW studio cutouts & landscape 1280/960px Scene7 params
+        if "_avp2d_" in ul or "mofa" in ul:
+            score += 60
+        if "d2lkpteyoda" in ul or "wid=1280" in ul or "1280" in ul or "1200" in ul:
+            score += 25
+        elif "d2lkptk2mc" in ul or "wid=960" in ul or "960" in ul:
+            score += 18
+        elif "d2lkptmyma" in ul or "wid=320" in ul or "thumb" in ul or "small" in ul:
+            score -= 30
+        if "Zm10PXBuZy1hbHBoYSZ3aWQ9MTI4MA" in u:
+            score += 25
+        for tok in model_toks:
+            if tok in ul:
+                score += 20
+        if brand and brand.lower() in ul:
+            score += 5
+        scored.append((score, u))
+    scored.sort(key=lambda x: x[0], reverse=True)
+    return [u for _, u in scored[:limit]]
+
+
+def fetch_wikimedia_car_images(brand, display_name, model_code="", limit=5):
+    tokens = clean_model_tokens(display_name)
     gen_tokens = re.findall(r"\b[A-Z][0-9]{1,2}\b|\b[0-9][A-Z]\b|\bMk\d\b|\bB\d\b|\bG\d{2}\b", str(model_code or ""))
     queries = []
     if gen_tokens and tokens:
@@ -385,6 +451,9 @@ def fetch_wikimedia_car_image(brand, display_name, model_code=""):
                 for gt in gen_tokens:
                     if gt.lower() in title:
                         score += 50
+                for tok in tokens[:3]:
+                    if len(tok) >= 2 and tok.lower() in title:
+                        score += 15
                 for yr in ("2026", "2025", "2024", "2023"):
                     if yr in title:
                         score += 20
@@ -393,13 +462,24 @@ def fetch_wikimedia_car_image(brand, display_name, model_code=""):
                         score -= 40
                 if "front" in title or "3/4" in title or "img" in title:
                     score += 5
-                candidates.append((score, -(p.get("index") or 99), ii.get("thumburl") or ii.get("url") or ""))
+                urls_pair = []
+                if ii.get("thumburl"):
+                    urls_pair.append(ii["thumburl"])
+                if ii.get("url") and ii.get("size", 0) <= 5 * 1024 * 1024:
+                    urls_pair.append(ii["url"])
+                if urls_pair:
+                    candidates.append((score, -(p.get("index") or 99), urls_pair))
             if candidates:
                 candidates.sort(reverse=True)
-                return candidates[0][2]
+                out = []
+                for _, _, pair in candidates[:limit]:
+                    for cand in pair:
+                        if cand not in out:
+                            out.append(cand)
+                return out[: limit * 2]
         except Exception as e:
             print(f"  [warn] Wikimedia lookup failed ({query}): {e}")
-    return ""
+    return []
 
 
 def normalize_car_record(raw, req_item, model_used):
@@ -451,17 +531,23 @@ def normalize_car_record(raw, req_item, model_used):
             off_photo_url = cand_url
             break
     if not local_ext:
+        for page_img in fetch_official_page_images(raw.get("official_url") or req_item.get("official_url"), brand, display_name):
+            local_ext = download_validated_image(page_img, f"{cid}_ext")
+            if local_ext:
+                off_photo_url = page_img
+                break
+    if not local_ext:
         ml_img = fetch_microlink_image(raw.get("official_url") or req_item.get("official_url"))
         if ml_img and not is_junk_image_url(ml_img):
             local_ext = download_validated_image(ml_img, f"{cid}_ext")
             if local_ext:
                 off_photo_url = ml_img
     if not local_ext:
-        wm_img = fetch_wikimedia_car_image(brand, display_name, raw.get("model_code", ""))
-        if wm_img:
+        for wm_img in fetch_wikimedia_car_images(brand, display_name, raw.get("model_code", "")):
             local_ext = download_validated_image(wm_img, f"{cid}_ext")
             if local_ext:
                 off_photo_url = wm_img
+                break
     local_int = download_validated_image(off_int_url, f"{cid}_int") if off_int_url else None
 
     status = str(raw.get("status") or "販售中").strip()
