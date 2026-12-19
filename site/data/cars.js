@@ -2,8 +2,8 @@
 window.CAR_DATA = {
   "meta": {
     "title": "車輛候選清單｜台灣總代理頂規規格與比較",
-    "updated_at": "2026-12-19 13:06",
-    "count": 11,
+    "updated_at": "2026-12-19 17:31",
+    "count": 12,
     "default_compare_ids": [
       "vw-golf-r-variant",
       "vw-passat",
@@ -13,6 +13,88 @@ window.CAR_DATA = {
   "cars": [
     {
       "order": 1,
+      "id": "volkswagen-golf-gti-edition-50",
+      "brand": "Volkswagen",
+      "brand_full": "Volkswagen（台灣福斯汽車股份有限公司）",
+      "display_name": "The Golf GTI EDITION 50",
+      "model": "The Golf GTI EDITION 50",
+      "model_code": "2026年式・GTI EDITION 50",
+      "recommended_by": "Stewen",
+      "category": "性能鋼砲",
+      "body_style": "歐系五門掀背車（5門5座）",
+      "distributor": "台灣福斯汽車",
+      "origin": "德國進口",
+      "status": "販售中",
+      "status_code": "active",
+      "price_wan": 194.8,
+      "price_short": "NT$194.8萬（2026年式）",
+      "price_detail": "GTI EDITION 50 建議售價 NT$1,948,000 元（最高階頂規編成）；同車系另有 GTI（建議售價 NT$1,598,000 元，2026/12/01-12/31 享限時優惠價 NT$1,498,000 元起，含汰舊換新貨物稅減徵最高 NT$100,000 元）。",
+      "powertrain_type": "汽油渦輪",
+      "engine_spec": "直列四汽缸 TSI 渦輪增壓汽油直噴系統",
+      "displacement_cc": 1984,
+      "horsepower_ps": 325,
+      "torque_kgm": 42.8,
+      "power_detail": "最大馬力 325 ps / 5,500 - 6,500 rpm；最大扭力 42.8 kg-m / 2,000 - 5,500 rpm",
+      "zero_to_hundred_s": null,
+      "zero_to_hundred_text": "官方網頁未載明",
+      "transmission": "七速 DSG 雙離合器自手排",
+      "drivetrain": "前輪驅動 FWD",
+      "is_awd": false,
+      "is_hybrid": false,
+      "has_adaptive_suspension": true,
+      "adaptive_suspension_code": "standard",
+      "adaptive_suspension_short": "標配（DCC 主動式底盤控制系統）",
+      "adaptive_suspension_detail": "官方車款頁載明配備 DCC 主動式底盤控制系統（懸吊降低 15 mm），並整合 Vehicle Dynamic Manager 車輛動態管理系統控制 XDS、VAQ 與 DCC，可依駕駛模式與路況自動調整阻尼，每秒最多偵測及調整阻尼硬度達 200 次，支援 Special 紐柏林賽道模式。",
+      "fuel_economy_kml": null,
+      "fuel_economy_detail": "官方車款頁未載明（請以經濟部能源署最新油耗測試值及原廠規格配備表為準）",
+      "tax_annual_twd": 17410,
+      "tax_detail": "NT$17,410／年（牌照稅 NT$11,230＋燃料費 NT$6,180）",
+      "length_mm": 4650,
+      "width_mm": 1825,
+      "height_mm": 1480,
+      "wheelbase_mm": 2750,
+      "dimensions_text": "官方車款頁未載明（請以台灣總代理最新規格配備表為準）",
+      "weight_kg": 1550,
+      "turning_radius_m": 5.5,
+      "fuel_tank_l": null,
+      "cargo_std_l": 374,
+      "cargo_max_l": 1230,
+      "cargo_detail": "標準容積 374 L／後座傾倒最大容積 1,230 L（依台灣官方車款頁數據，實際 EDITION 50 細節仍以型錄為準）",
+      "chassis_brakes": "DCC 主動式底盤控制系統（降低 15 mm）、Vehicle Dynamic Manager 車輛動態管理系統、專屬前軸電子液壓式限滑差速器 VAQ、XDS 主動式電子防滑系統、Progressive Steering 動態齒比轉向輔助系統；紅色高性能煞車卡鉗鐫刻 GTI 字樣、大型打孔煞車碟盤",
+      "tires_wheels": "GTI 50 專屬 19 吋 Queenstown 五環雙色切削鋁圈（紅色點綴）（胎寬尺碼官方網頁未載明）",
+      "cockpit_tech": "Digital Cockpit Pro 10.25 吋全邏輯數位化儀表、Discover Pro 12.9 吋多媒體鏡面觸控主機（MIB 4）、台灣專屬中文智慧語音助理、HUD 投影式抬頭顯示器、Harman Kardon 環繞音響系統（480 瓦／10 支揚聲器／12 聲道）、App-Connect（無線 Apple CarPlay／Android Auto）、手機無線充電含保護蓋、電子線傳式排檔、背光 Touch Slider 觸控列、車室多色氛圍燈、GTI 專屬迎賓照地燈與數位座艙模式（G-Force／增壓值／單圈計時）；GTI 50 專屬複合格紋跑車座椅（綠色線條點綴）、運動化方向盤、運動化紅色金屬踏板、車門護碇飾條",
+      "safety_adas": "7 具 SRS 氣囊（全尺寸雙前座、雙前座側、雙側面氣簾、中央氣囊）、IQ.DRIVE 智能駕駛輔助系統、IQ.LIGHT LED Matrix 矩陣式頭燈（含 DLA 動態頭燈自動切換與特殊照明模式）、ESC、XDS、EDL、EBD、ABS、ASR、MCB 二次碰撞預煞系統、疲勞駕駛警示系統",
+      "airbags_count": 7,
+      "has_hud": true,
+      "has_360_cam": false,
+      "silhouette": "hatch",
+      "features": [
+        "325 ps / 42.8 kg-m 強化動力輸出（GTI 50 週年紀念頂規編成）",
+        "配備 DCC 主動式底盤（降低 15 mm、每秒調整阻尼 200 次）與 VAQ 前軸限滑差速器",
+        "專屬大型擾流尾翼、湛黑車頂與後視鏡、19 吋雙色鋁圈及打孔碟盤",
+        "MIB 4 12.9 吋主機、HUD 投影式抬頭顯示器與 Harman Kardon 音響"
+      ],
+      "notes": "推薦人未指定編成，依規則收錄台灣福斯汽車官網最新最高階頂規編成「The Golf GTI EDITION 50」（建議售價 NT$1,948,000 元，325 ps / 42.8 kg-m），具備 GTI 50 專屬大型擾流尾翼、湛黑車頂與後視鏡、賽車風格側邊飾紋、黑化 Volkswagen 廠徽光標定位燈、19 吋 Queenstown 五環雙色切削鋁圈（紅色點綴）、紅色卡鉗與大型打孔碟盤，內裝搭專屬複合格紋跑車座椅、運動化紅色金屬踏板、專屬車門護碇飾條與方向盤。 同車系另有標準版「GTI」（建議售價 NT$1,598,000 元，265 ps / 37.8 kg-m，2026/12/01–12/31 享限時優惠價 NT$1,498,000 元起）。 車身尺碼、車重、0-100 km/h 加速、迴轉半徑、油箱容量、輪胎尺碼及經濟部能源署油耗等數據未於官方車款介紹頁載明，已依規定填寫 null，建議後續對照台灣總代理最新規格配備表／型錄補齊。",
+      "user_pros": "",
+      "user_cons": "",
+      "official_url": "https://www.volkswagen.com.tw/zh/models/golf-gti.html",
+      "ref_url": "https://www.volkswagen.com.tw/zh/models/golf-gti.html",
+      "sources": [
+        {
+          "url": "https://www.volkswagen.com.tw/zh/models/golf-gti.html",
+          "used_for": "使用者提交之台灣總代理來源（雲端自動查證：gemini-4-helium (url_context)）"
+        }
+      ],
+      "images": {
+        "photo": "images/volkswagen-golf-gti-edition-50_dim.svg",
+        "interior": "",
+        "dim_svg": "images/volkswagen-golf-gti-edition-50_dim.svg",
+        "official_photo_url": "",
+        "official_interior_url": ""
+      }
+    },
+    {
+      "order": 2,
       "id": "subaru-wrx-ts-wagon-2-4-es",
       "brand": "Subaru",
       "brand_full": "Subaru（台灣意美汽車股份有限公司）",
@@ -94,7 +176,7 @@ window.CAR_DATA = {
       }
     },
     {
-      "order": 2,
+      "order": 3,
       "id": "audi-a3-sportback-30-tfsi",
       "brand": "Audi",
       "brand_full": "Audi（台灣奧迪汽車股份有限公司）",
@@ -176,7 +258,7 @@ window.CAR_DATA = {
       }
     },
     {
-      "order": 3,
+      "order": 4,
       "id": "bmw-320i-touring-m-racing",
       "brand": "BMW",
       "brand_full": "BMW（汎德股份有限公司）",
@@ -262,7 +344,7 @@ window.CAR_DATA = {
       }
     },
     {
-      "order": 4,
+      "order": 5,
       "id": "skoda-octavia-combi-rs",
       "brand": "Škoda",
       "brand_full": "Škoda（台灣福斯集團 Škoda Taiwan）",
@@ -348,7 +430,7 @@ window.CAR_DATA = {
       "adaptive_suspension_detail": "台灣未標配電子懸吊（標配 RS 專屬降 15mm 固定阻尼運動懸吊；DCC 電子可調阻尼懸吊須另行加價選配）"
     },
     {
-      "order": 5,
+      "order": 6,
       "id": "skoda-superb-combi",
       "brand": "Škoda",
       "brand_full": "Škoda（台灣福斯集團 Škoda Taiwan）",
@@ -438,7 +520,7 @@ window.CAR_DATA = {
       "adaptive_suspension_detail": "標配 DCC Plus 升級版主動懸載控制系統（雙閥門獨立控制壓縮／回彈、15 段阻尼軟硬可調＋降 15mm 運動懸吊）"
     },
     {
-      "order": 6,
+      "order": 7,
       "id": "vw-passat",
       "brand": "Volkswagen",
       "brand_full": "Volkswagen（台灣福斯汽車）",
@@ -524,7 +606,7 @@ window.CAR_DATA = {
       "adaptive_suspension_detail": "標配 DCC Pro 進階主動式雙閥門底盤控制系統（壓縮／回彈獨立調整、15 段可調＋15mm 運動懸吊＋VDM 動態管理）"
     },
     {
-      "order": 7,
+      "order": 8,
       "id": "vw-golf-r-variant",
       "brand": "Volkswagen",
       "brand_full": "Volkswagen（台灣福斯汽車）",
@@ -614,7 +696,7 @@ window.CAR_DATA = {
       "adaptive_suspension_detail": "標配 DCC 主動式底盤控制系統（R 專屬降 20mm 運動懸吊＋VDM 動態管理，支援舒適／運動／賽車／個人化多段阻尼調整）"
     },
     {
-      "order": 8,
+      "order": 9,
       "id": "mazda-cx60",
       "brand": "MAZDA",
       "brand_full": "MAZDA（台灣馬自達汽車）",
@@ -704,7 +786,7 @@ window.CAR_DATA = {
       "adaptive_suspension_detail": "無電子可變阻尼懸吊（採純機械前雙A臂／後多連桿＋2026年式柔彈簧強阻尼調校＋KPC 煞車式車身平衡控制）"
     },
     {
-      "order": 9,
+      "order": 10,
       "id": "toyota-gr-yaris",
       "brand": "TOYOTA",
       "brand_full": "TOYOTA（和泰汽車）",
@@ -790,7 +872,7 @@ window.CAR_DATA = {
       "adaptive_suspension_detail": "無電子可變阻尼懸吊（採 GR 專屬純機械強化前麥花臣／後雙A臂固定阻尼懸吊，強調剛性與輕量化）"
     },
     {
-      "order": 10,
+      "order": 11,
       "id": "focus-wagon-st",
       "brand": "Ford",
       "brand_full": "Ford（福特六和汽車）",
@@ -876,7 +958,7 @@ window.CAR_DATA = {
       "adaptive_suspension_detail": "無電子懸吊（考量旅行車後懸與載重，台灣 Focus ST X Wagon 未配置 CCD 電子懸吊，採 Ford Performance 固定阻尼賽道懸吊；僅五門掀背 ST 6MT 標配 CCD）"
     },
     {
-      "order": 11,
+      "order": 12,
       "id": "focus-wagon-stline",
       "brand": "Ford",
       "brand_full": "Ford（福特六和汽車）",
