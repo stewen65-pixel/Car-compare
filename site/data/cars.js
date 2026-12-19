@@ -2,8 +2,8 @@
 window.CAR_DATA = {
   "meta": {
     "title": "車輛候選清單｜台灣總代理頂規規格與比較",
-    "updated_at": "2026-12-19 00:19",
-    "count": 10,
+    "updated_at": "2026-12-19 13:06",
+    "count": 11,
     "default_compare_ids": [
       "vw-golf-r-variant",
       "vw-passat",
@@ -13,6 +13,88 @@ window.CAR_DATA = {
   "cars": [
     {
       "order": 1,
+      "id": "subaru-wrx-ts-wagon-2-4-es",
+      "brand": "Subaru",
+      "brand_full": "Subaru（台灣意美汽車股份有限公司）",
+      "display_name": "WRX tS Wagon 2.4 ES",
+      "model": "Subaru WRX tS WAGON 2.4 ES",
+      "model_code": "2026年式・VNH",
+      "recommended_by": "Stewen",
+      "category": "旅行車",
+      "body_style": "日系五門性能旅行車（5門5座）",
+      "distributor": "台灣意美汽車股份有限公司",
+      "origin": "日本進口",
+      "status": "販售中",
+      "status_code": "active",
+      "price_wan": null,
+      "price_short": "以台灣總代理官方最新公告為準",
+      "price_detail": "台灣官網目前並列雙編成：高階頂規 WRX tS WAGON 2.4 ES 與 WRX GT-S WAGON 2.4 ES；官網車系主頁未載明最新建議售價，需以台灣意美汽車最新規配表／公告為準。",
+      "powertrain_type": "汽油渦輪",
+      "engine_spec": "FA24 2.4L 水平對臥四缸缸內直噴渦輪增壓汽油引擎",
+      "displacement_cc": 2387,
+      "horsepower_ps": 275,
+      "torque_kgm": 35.7,
+      "power_detail": "最大馬力 275 PS / 5,600 rpm、最大扭力 35.7 kg-m（350 Nm）/ 2,000–5,200 rpm（搭載 2.4 升渦輪增壓水平對臥引擎）",
+      "zero_to_hundred_s": null,
+      "zero_to_hundred_text": "原廠未公佈",
+      "transmission": "Lineartronic CVT 無段自排變速箱（附 8 速模擬手動換檔與換檔撥片）",
+      "drivetrain": "四輪驅動 AWD",
+      "is_awd": true,
+      "is_hybrid": false,
+      "has_adaptive_suspension": true,
+      "adaptive_suspension_code": "standard",
+      "adaptive_suspension_short": "標配（競技化電子懸吊）",
+      "adaptive_suspension_detail": "頂規 WRX tS WAGON 2.4 ES 標配「競技化電子懸吊」，並整合個性化駕駛模式（4 種預設模式＋個人自訂模式）；低階 GT-S 編成則為固定式跑格化設定懸吊。",
+      "fuel_economy_kml": null,
+      "fuel_economy_detail": "官網車系主頁未列示最新年式經濟部能源署測試值，請以最新官方型錄及能源署公告為準。",
+      "tax_annual_twd": 17410,
+      "tax_detail": "NT$17,410／年（牌照稅 NT$11,230＋燃料費 NT$6,180）",
+      "length_mm": 4755,
+      "width_mm": 1795,
+      "height_mm": 1500,
+      "wheelbase_mm": 2670,
+      "dimensions_text": "4,755 × 1,795 × 1,500 mm（軸距 2,670 mm）",
+      "weight_kg": 1550,
+      "turning_radius_m": 5.5,
+      "fuel_tank_l": 63,
+      "cargo_std_l": 492,
+      "cargo_max_l": 1430,
+      "cargo_detail": "VDA 標準容積約 492 L（含底板下置物空間總計 561 L），後座支援 4/2/4 分離傾倒，最大容積可擴充至 1,430 L（至車頂高度）。",
+      "chassis_brakes": "Subaru Global Platform 全球模組化平台／前麥花臣附電子阻尼懸吊、後雙 A 臂附電子阻尼懸吊／四輪通風碟式煞車",
+      "tires_wheels": "225/45 R18・18 吋鋁合金輪圈",
+      "cockpit_tech": "標配 RECARO 賽車前座椅、雙模式電動天窗、個性化駕駛模式（4 種預設＋個人自訂模式），以及 11.6 吋直立式觸控螢幕（支援 Apple CarPlay / Android Auto）。",
+      "safety_adas": "搭載 All-Around Safety 理念、EyeSight 智能駕駛安全輔助系統（符合 SAE Level 2 定義）、SAWD 對稱式全時四輪驅動、銳利 LED 頭燈配備自動水平調整與多具 SRS 安全氣囊配置。",
+      "airbags_count": null,
+      "has_hud": false,
+      "has_360_cam": false,
+      "silhouette": "wagon",
+      "features": [
+        "2.4L 水平對臥渦輪引擎＋SAWD 對稱式全時四輪驅動",
+        "標配競技化電子懸吊與 4 種預設＋個人化駕駛模式",
+        "標配 RECARO 賽車前座椅與雙模式電動天窗",
+        "4/2/4 分離傾倒後座機能與 EyeSight Level 2 輔助系統"
+      ],
+      "notes": "收錄台灣總代理官網目前最高階頂規編成 WRX tS WAGON 2.4 ES。與同車系另一編成 WRX GT-S WAGON 2.4 ES 相比，tS 頂規升級搭載 RECARO 賽車前座椅、競技化電子懸吊、個性化駕駛模式（4 種，GT-S 為 3 種）及雙模式電動天窗。因官網主頁未附完整規配表與建議售價／油耗／車重／氣囊精確數值，相關欄位維持 null 待對照台灣意美汽車最新年式型錄與經濟部能源署資料補齊。外觀車色包含鋼鐵銀、寶石藍、極地白、鐵騎灰、星馳藍、魔力紅、晶綻黑、行星灰共 8 色。",
+      "user_pros": "",
+      "user_cons": "",
+      "official_url": "https://www.subaru.asia/tw/zh/wrx-wagon/",
+      "ref_url": "https://www.subaru.asia/tw/zh/wrx-wagon/",
+      "sources": [
+        {
+          "url": "https://www.subaru.asia/tw/zh/wrx-wagon/",
+          "used_for": "使用者提交之台灣總代理來源（雲端自動查證：gemini-4-helium (url_context)）"
+        }
+      ],
+      "images": {
+        "photo": "images/subaru-wrx-ts-wagon-2-4-es_ext.jpg",
+        "interior": "",
+        "dim_svg": "images/subaru-wrx-ts-wagon-2-4-es_dim.svg",
+        "official_photo_url": "https://www.subaru.asia/assets/content/vehicles/media/tw/wrxwagon-my23-nav2.jpg",
+        "official_interior_url": ""
+      }
+    },
+    {
+      "order": 2,
       "id": "audi-a3-sportback-30-tfsi",
       "brand": "Audi",
       "brand_full": "Audi（台灣奧迪汽車股份有限公司）",
@@ -94,7 +176,7 @@ window.CAR_DATA = {
       }
     },
     {
-      "order": 2,
+      "order": 3,
       "id": "bmw-320i-touring-m-racing",
       "brand": "BMW",
       "brand_full": "BMW（汎德股份有限公司）",
@@ -180,7 +262,7 @@ window.CAR_DATA = {
       }
     },
     {
-      "order": 3,
+      "order": 4,
       "id": "skoda-octavia-combi-rs",
       "brand": "Škoda",
       "brand_full": "Škoda（台灣福斯集團 Škoda Taiwan）",
@@ -266,7 +348,7 @@ window.CAR_DATA = {
       "adaptive_suspension_detail": "台灣未標配電子懸吊（標配 RS 專屬降 15mm 固定阻尼運動懸吊；DCC 電子可調阻尼懸吊須另行加價選配）"
     },
     {
-      "order": 4,
+      "order": 5,
       "id": "skoda-superb-combi",
       "brand": "Škoda",
       "brand_full": "Škoda（台灣福斯集團 Škoda Taiwan）",
@@ -356,7 +438,7 @@ window.CAR_DATA = {
       "adaptive_suspension_detail": "標配 DCC Plus 升級版主動懸載控制系統（雙閥門獨立控制壓縮／回彈、15 段阻尼軟硬可調＋降 15mm 運動懸吊）"
     },
     {
-      "order": 5,
+      "order": 6,
       "id": "vw-passat",
       "brand": "Volkswagen",
       "brand_full": "Volkswagen（台灣福斯汽車）",
@@ -442,7 +524,7 @@ window.CAR_DATA = {
       "adaptive_suspension_detail": "標配 DCC Pro 進階主動式雙閥門底盤控制系統（壓縮／回彈獨立調整、15 段可調＋15mm 運動懸吊＋VDM 動態管理）"
     },
     {
-      "order": 6,
+      "order": 7,
       "id": "vw-golf-r-variant",
       "brand": "Volkswagen",
       "brand_full": "Volkswagen（台灣福斯汽車）",
@@ -532,7 +614,7 @@ window.CAR_DATA = {
       "adaptive_suspension_detail": "標配 DCC 主動式底盤控制系統（R 專屬降 20mm 運動懸吊＋VDM 動態管理，支援舒適／運動／賽車／個人化多段阻尼調整）"
     },
     {
-      "order": 7,
+      "order": 8,
       "id": "mazda-cx60",
       "brand": "MAZDA",
       "brand_full": "MAZDA（台灣馬自達汽車）",
@@ -622,7 +704,7 @@ window.CAR_DATA = {
       "adaptive_suspension_detail": "無電子可變阻尼懸吊（採純機械前雙A臂／後多連桿＋2026年式柔彈簧強阻尼調校＋KPC 煞車式車身平衡控制）"
     },
     {
-      "order": 8,
+      "order": 9,
       "id": "toyota-gr-yaris",
       "brand": "TOYOTA",
       "brand_full": "TOYOTA（和泰汽車）",
@@ -708,7 +790,7 @@ window.CAR_DATA = {
       "adaptive_suspension_detail": "無電子可變阻尼懸吊（採 GR 專屬純機械強化前麥花臣／後雙A臂固定阻尼懸吊，強調剛性與輕量化）"
     },
     {
-      "order": 9,
+      "order": 10,
       "id": "focus-wagon-st",
       "brand": "Ford",
       "brand_full": "Ford（福特六和汽車）",
@@ -794,7 +876,7 @@ window.CAR_DATA = {
       "adaptive_suspension_detail": "無電子懸吊（考量旅行車後懸與載重，台灣 Focus ST X Wagon 未配置 CCD 電子懸吊，採 Ford Performance 固定阻尼賽道懸吊；僅五門掀背 ST 6MT 標配 CCD）"
     },
     {
-      "order": 10,
+      "order": 11,
       "id": "focus-wagon-stline",
       "brand": "Ford",
       "brand_full": "Ford（福特六和汽車）",
