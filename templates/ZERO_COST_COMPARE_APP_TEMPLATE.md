@@ -237,16 +237,22 @@ AI 建立新專案時請一律採用此清晰分層結構（純靜態 HTML/CSS/J
 
 ---
 
-## 七、一次性 0 元密鑰配置表（完成後 AI 環境可全數清空！）
+## 七、一次性 0 元密鑰配置與「多專案共用策略」（完成後 AI 環境可全數清空！）
 
-系統上線後，所有密鑰都獨立存放於 **Cloudflare** 與 **GitHub**，**Antigravity 或任何 AI 工具的 Environment 中不需保留任何變數**：
+系統上線後，所有密鑰都獨立存放於 **Cloudflare** 與 **GitHub**，**Antigravity 或任何 AI 工具的 Environment 中不需保留任何變數**。未來你會開多個同類專案（例如車輛、帳篷、咖啡機、相機…），請遵守以下 **共用 vs 分開原則**，既最省事又安全：
 
-| 存放位置 | Secret 名稱 | 取得方式（全部 0 元免綁信用卡） |
-| --- | --- | --- |
-| **GitHub Repo Secrets** | `<PREFIX>_WORKER_ADMIN_TOKEN` | AI 部署 Worker 時自動產生高強度亂數並直接用 `gh secret set` 寫入 |
-| **GitHub Repo Secrets** | `GEMINI_API_KEY` | `https://aistudio.google.com/apikey` → Create API key（多個同類專案可共用同一把免費 Key） |
-| **Cloudflare Worker Secret** | `GH_WORKFLOW_TOKEN` | `https://github.com/settings/personal-access-tokens/new` → **Repository access** 選 **Only select repositories** 勾該 Repo → **Repository permissions**（注意：不是 Account permissions！）只把 **`Actions`** 改為 **`Read and write`** |
-| **GitHub Repo Secrets（選配）** | `SHEET_WEBHOOK_URL`、`SHEET_WEBHOOK_SECRET` | 部署 `scripts/apps_script_sheet_sync.gs` 後取得 |
+| 資源 / Secret | 存放位置 | 多專案共用還是分開？ | 取得方式與實務建議（全部 0 元免綁卡） |
+| --- | --- | --- | --- |
+| **`GEMINI_API_KEY`** | GitHub Repo Secrets | ✅ **強烈建議共用** | `https://aistudio.google.com/apikey` → 免費額度綁 Google 帳號且事件驅動用量極低，直接把同一把免費 Key 寫進新專案的 GitHub Secret 即可，免重申請。 |
+| **`CLOUDFLARE_API_TOKEN`** | 部署時暫用（用完可刪） | ✅ **強烈建議共用** | 帳號層級 `Edit Cloudflare Workers` 權限，開新專案直接沿用同一把部署新 Worker；部署完即可從 AI 環境清除，不影響已上線服務。 |
+| **`GH_WORKFLOW_TOKEN`** | Cloudflare Worker Secret | ✅ **可共用（最省事）** 或分開 | GitHub Fine-grained PAT（**Repository permissions** 僅開 **`Actions: Read and write`**，注意不是 Account permissions，完全無法改程式或刪 Repo）。開新專案**免重產 Token**，只要回 GitHub 編輯原本那把 PAT，在 `Only select repositories` 多勾選新 Repo 按 Save，同一組 Token 字串就能直接寫進新專案的 Worker！ |
+| **`<PREFIX>_WORKER_ADMIN_TOKEN`** | Cloudflare Worker Secret ＋ GitHub Repo Secret | 🔒 **分開（AI 自動產）** | 由 AI 部署每個新 Worker 時自動亂數產生並寫入兩邊，你完全不用手動申請；各自獨立最安全。 |
+| **Worker 程式 ＋ KV 資料庫** | Cloudflare 帳號內 | 🔒 **分開（AI 自動建）** | 每個專案各 1 個 Worker + 1 個 KV，資料乾淨互不污染，以後停用某專案可直接整組刪除。 |
+| **`SHEET_WEBHOOK_URL` / `SECRET`**（選配） | GitHub Repo Secrets | 🔒 **分開（依試算表）** | 每份 Google Sheet 各自貼上 `apps_script_sheet_sync.gs` 部署一次即可。 |
+
+> **⚠️ 免費額度天花板提醒（超過 5 個專案的擴充解法）**：
+> - **Cloudflare KV 寫入**：全帳號共用每天 1,000 次；因本架構有智慧節流（每專案約 24 次／天），單帳號可同時養 **20～30 個專案** 毫無壓力。
+> - **Cloudflare Cron Triggers**：免費帳號全帳號上限為 **5 個 Cron**（1 個專案掛 1 個 `*/5 * * * *` 最多可同時獨立跑 5 個專案）。若未來做到 **第 6 個以上** 專案，請 AI 建立一支 **「共用總管 Cron Worker」**，綁定單一 `*/5 * * * *` 排程去輪詢所有專案的 `/api/cron/run`（或共用巡檢清單），即可永久突破 5 個限制、維持 0 元！
 
 ---
 
