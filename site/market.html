@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261222-0151" />
+  <link rel="stylesheet" href="styles.css?v=20261222-0200" />
 </head>
 <body>
   <header class="site-header">
@@ -88,14 +88,16 @@
       <div class="toolbar-row">
         <div class="pill-group" id="market-dealer-pills"></div>
         <div class="pill-group" id="market-feature-pills">
+          <button class="pill" data-mfilter="priceDropOnly" type="button">🔻 降價中</button>
           <button class="pill" data-mfilter="hasMods" type="button">✨ 有改裝／選配</button>
           <button class="pill" data-mfilter="hasWarranty" type="button">🛡️ 保固中</button>
           <button class="pill" data-mfilter="recent3y" type="button">📅 3 年內新古車（2023+）</button>
+          <button class="pill" data-mfilter="hideDelisted" type="button">隱藏已下架</button>
         </div>
       </div>
       <div class="toolbar-meta">
-        <span id="market-filter-summary">顯示全部 20 輛在庫車</span>
-        <span>篩選原則：僅收錄「目標編成或同車體更高階車款」，已嚴格排除低階編成與已收訂車輛</span>
+        <span id="market-filter-summary">顯示全部 20 輛追蹤紀錄</span>
+        <span>已售出／消失車輛保留最後紀錄並標紅 X「已下架」；降價車以紅字標示</span>
       </div>
     </section>
 
@@ -131,7 +133,7 @@
       <div class="market-analytics-grid">
         <div class="market-panel">
           <h2 class="market-panel-title">各車款 × 車齡折舊均價（萬）</h2>
-          <p class="market-panel-sub">以「記錄年份 − 出廠年份」計算車齡，方便跨 1–2 年追蹤同車齡折舊曲線。</p>
+          <p class="market-panel-sub">以「記錄年份 − 出廠年份」計算車齡，方便跨 1–2 年追蹤同車齡折舊曲線（含歷史已下架最後售價）。</p>
           <div class="market-table-wrap">
             <table class="market-table" id="analytics-age-table"></table>
           </div>
@@ -151,7 +153,7 @@
     <section class="market-zero-box" id="market-zero-box"></section>
   </main>
 
-  <script src="data/market.js?v=20261222-0151"></script>
-  <script src="market.js?v=20261222-0151"></script>
+  <script src="data/market.js?v=20261222-0200"></script>
+  <script src="market.js?v=20261222-0200"></script>
 </body>
 </html>

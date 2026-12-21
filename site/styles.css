@@ -2849,3 +2849,105 @@ a:hover {
   border: 1px solid var(--border);
   flex-shrink: 0;
 }
+
+/* Delisted (Red X + 已下架) & Price Drop (Red Price) States */
+.market-kpi-delisted {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #c82323;
+}
+
+.market-card.is-delisted {
+  border-color: #e6c6c6;
+  background: #fcfaf9;
+}
+
+.market-card.is-delisted .market-photo {
+  filter: grayscale(65%) brightness(0.75);
+}
+
+.delisted-overlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgba(20, 12, 12, 0.28);
+  pointer-events: none;
+}
+
+.delisted-x {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.45));
+}
+
+.delisted-stamp {
+  position: relative;
+  z-index: 2;
+  background: #d92626;
+  color: #ffffff;
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  padding: 6px 18px;
+  border-radius: 8px;
+  border: 2px solid #ffffff;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+}
+
+.delisted-overlay.is-compact .delisted-stamp {
+  font-size: 0.62rem;
+  letter-spacing: 0.04em;
+  padding: 2px 5px;
+  border-width: 1px;
+  border-radius: 4px;
+}
+
+.market-thumb-wrap {
+  position: relative;
+  display: inline-block;
+  flex-shrink: 0;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.is-delisted-row .market-thumb {
+  filter: grayscale(70%) brightness(0.75);
+}
+
+.flag-delisted {
+  font-size: 0.71rem;
+  font-weight: 700;
+  background: #fde8e8;
+  color: #c81e1e;
+  border: 1px solid #f5bcbc;
+  padding: 2px 7px;
+  border-radius: 999px;
+}
+
+.flag-drop {
+  font-size: 0.71rem;
+  font-weight: 700;
+  background: #fde8e8;
+  color: #c81e1e;
+  border: 1px solid #f5bcbc;
+  padding: 2px 7px;
+  border-radius: 999px;
+}
+
+.market-price.is-price-drop {
+  color: #d92626;
+}
+
+.price-strike {
+  text-decoration: line-through;
+  color: var(--ink-muted);
+  margin-right: 4px;
+}
+
+.price-drop-tag {
+  color: #d92626;
+  font-weight: 700;
+}
