@@ -1,7 +1,7 @@
 // Auto-generated market listings data
 window.MARKET_DATA = {
   "meta": {
-    "updated_at": "2026-12-21 17:20",
+    "updated_at": "2026-12-21 17:46",
     "dealerships": [
       {
         "name": "小施汽車",
@@ -53,7 +53,9 @@ window.MARKET_DATA = {
       "has_mods": true,
       "has_warranty": true,
       "status": "在庫",
-      "url": "https://www.twgc91.com/listing/2026-vw-golf-gti-edition-50/"
+      "url": "https://www.twgc91.com/listing/2026-vw-golf-gti-edition-50/",
+      "image": "images/market/twgc91-2026-golf-gti-edition-50.jpg",
+      "image_source_url": "https://www.twgc91.com/wp-content/uploads/2026/12/196600_0.jpg"
     },
     {
       "id": "twgc91-2026-golf-gti",
@@ -74,7 +76,9 @@ window.MARKET_DATA = {
       "has_mods": true,
       "has_warranty": false,
       "status": "在庫",
-      "url": "https://www.twgc91.com/listing/2026-volkswagen-golf-gti/"
+      "url": "https://www.twgc91.com/listing/2026-volkswagen-golf-gti/",
+      "image": "images/market/twgc91-2026-golf-gti.jpg",
+      "image_source_url": "https://www.twgc91.com/wp-content/uploads/2026/12/S__104202301_0.jpg"
     },
     {
       "id": "twgc91-2024-golf-gti-3w",
@@ -95,7 +99,9 @@ window.MARKET_DATA = {
       "has_mods": false,
       "has_warranty": false,
       "status": "在庫",
-      "url": "https://www.twgc91.com/listing/2024-volkswagen-golf-gti/"
+      "url": "https://www.twgc91.com/listing/2024-volkswagen-golf-gti/",
+      "image": "images/market/twgc91-2024-golf-gti-3w.jpg",
+      "image_source_url": "https://www.twgc91.com/wp-content/uploads/2026/11/gc91-sale_gti_24_01.jpg"
     },
     {
       "id": "twgc91-2024-golf-gti-6w",
@@ -116,7 +122,9 @@ window.MARKET_DATA = {
       "has_mods": false,
       "has_warranty": true,
       "status": "在庫",
-      "url": "https://www.twgc91.com/listing/2024-volkswagen-gti/"
+      "url": "https://www.twgc91.com/listing/2024-volkswagen-gti/",
+      "image": "images/market/twgc91-2024-golf-gti-6w.jpg",
+      "image_source_url": "https://www.twgc91.com/wp-content/uploads/2026/10/176392_0.jpg"
     },
     {
       "id": "twgc91-2021-golf-gti",
@@ -137,7 +145,9 @@ window.MARKET_DATA = {
       "has_mods": false,
       "has_warranty": false,
       "status": "在庫",
-      "url": "https://www.twgc91.com/listing/2021-volkswagen-golf-gti/"
+      "url": "https://www.twgc91.com/listing/2021-volkswagen-golf-gti/",
+      "image": "images/market/twgc91-2021-golf-gti.jpg",
+      "image_source_url": "https://www.twgc91.com/wp-content/uploads/2026/12/S__1686953987_0.jpg"
     },
     {
       "id": "jwincar-47890-golf-gti",
@@ -158,7 +168,9 @@ window.MARKET_DATA = {
       "has_mods": false,
       "has_warranty": false,
       "status": "在庫",
-      "url": "https://www.jwincar.com.tw/p1_buy_detail.php?detail_PKey=47890"
+      "url": "https://www.jwincar.com.tw/p1_buy_detail.php?detail_PKey=47890",
+      "image": "images/market/jwincar-47890-golf-gti.jpg",
+      "image_source_url": "https://photo.8891.com.tw/2025/12/03/17647648225865409252.jpg"
     },
     {
       "id": "twgc91-2016-golf-gti-clubsport",
@@ -179,7 +191,9 @@ window.MARKET_DATA = {
       "has_mods": false,
       "has_warranty": false,
       "status": "在庫",
-      "url": "https://www.twgc91.com/listing/2016-volkswagen-golf-gti-clubsport/"
+      "url": "https://www.twgc91.com/listing/2016-volkswagen-golf-gti-clubsport/",
+      "image": "images/market/twgc91-2016-golf-gti-clubsport.jpg",
+      "image_source_url": "https://www.twgc91.com/wp-content/uploads/2026/08/gc91-sale_VW_GTI_2016_01.jpg"
     },
     {
       "id": "jwincar-47915-golf-gti-2011",
@@ -200,7 +214,9 @@ window.MARKET_DATA = {
       "has_mods": true,
       "has_warranty": false,
       "status": "在庫",
-      "url": "https://www.jwincar.com.tw/p1_buy_detail.php?detail_PKey=47915"
+      "url": "https://www.jwincar.com.tw/p1_buy_detail.php?detail_PKey=47915",
+      "image": "images/market/jwincar-47915-golf-gti-2011.jpg",
+      "image_source_url": "https://photo.8891.com.tw/2026/12/04/17963802441442937183.jpg"
     },
     {
       "id": "twgc91-2024-golf-8r",
@@ -221,7 +237,9 @@ window.MARKET_DATA = {
       "has_mods": false,
       "has_warranty": true,
       "status": "在庫",
-      "url": "https://www.twgc91.com/listing/2024-volkswagen-golf-8r/"
+      "url": "https://www.twgc91.com/listing/2024-volkswagen-golf-8r/",
+      "image": "images/market/twgc91-2024-golf-8r.jpg",
+      "image_source_url": "https://www.twgc91.com/wp-content/uploads/2026/10/LINE_ALBUM_2024%E7%99%BD%E8%89%B28R%E8%B7%915%E8%90%AC%E5%8E%9F%E9%88%91%E4%BB%B6%E9%96%8B143.8%E6%94%B6137_261023_1.jpg"
     },
     {
       "id": "twgc91-2023-golf-8r-mod",
@@ -242,7 +260,9 @@ window.MARKET_DATA = {
       "has_mods": true,
       "has_warranty": false,
       "status": "在庫",
-      "url": "https://www.twgc91.com/listing/2023-volkswagen-golf-8r/"
+      "url": "https://www.twgc91.com/listing/2023-volkswagen-golf-8r/",
+      "image": "images/market/twgc91-2023-golf-8r-mod.jpg",
+      "image_source_url": "https://www.twgc91.com/wp-content/uploads/2026/10/LINE_ALBUM_2023%E8%97%8D%E8%89%B28R%E8%B7%912.7%E8%90%AC%E5%8E%9F%E9%88%91%E4%BB%B6%E9%96%8B148.8%E6%94%B6140_261013_1.jpg"
     },
     {
       "id": "twgc91-2023-golf-r",
@@ -263,7 +283,9 @@ window.MARKET_DATA = {
       "has_mods": false,
       "has_warranty": false,
       "status": "在庫",
-      "url": "https://www.twgc91.com/listing/2023-volkswagen-golf-r/"
+      "url": "https://www.twgc91.com/listing/2023-volkswagen-golf-r/",
+      "image": "images/market/twgc91-2023-golf-r.jpg",
+      "image_source_url": "https://www.twgc91.com/wp-content/uploads/2026/12/gc91-sale_8r_23_01.jpg"
     },
     {
       "id": "twgc91-2023-focus-wagon-st",
@@ -284,7 +306,9 @@ window.MARKET_DATA = {
       "has_mods": false,
       "has_warranty": false,
       "status": "在庫",
-      "url": "https://www.twgc91.com/listing/2023-ford-focus-wagon-st/"
+      "url": "https://www.twgc91.com/listing/2023-ford-focus-wagon-st/",
+      "image": "images/market/twgc91-2023-focus-wagon-st.jpg",
+      "image_source_url": "https://www.twgc91.com/wp-content/uploads/2026/12/LINE_ALBUM_2023-Focus-wagon-ST-%E8%B7%914.1%E8%90%AC-%E9%96%8B%E5%83%B9-1.jpg"
     },
     {
       "id": "jwincar-48950-focus-wagon-vignale",
@@ -305,7 +329,9 @@ window.MARKET_DATA = {
       "has_mods": false,
       "has_warranty": false,
       "status": "在庫",
-      "url": "https://www.jwincar.com.tw/p1_buy_detail.php?detail_PKey=48950"
+      "url": "https://www.jwincar.com.tw/p1_buy_detail.php?detail_PKey=48950",
+      "image": "images/market/jwincar-48950-focus-wagon-vignale.jpg",
+      "image_source_url": "https://photo.8891.com.tw/2026/12/11/17969786720470176686.jpg"
     },
     {
       "id": "twgc91-2023-focus-wagon-vignale-mod",
@@ -326,7 +352,9 @@ window.MARKET_DATA = {
       "has_mods": true,
       "has_warranty": true,
       "status": "在庫",
-      "url": "https://www.twgc91.com/listing/2023-ford-focus-wagon-ecoboost-182-st-line-vignale/"
+      "url": "https://www.twgc91.com/listing/2023-ford-focus-wagon-ecoboost-182-st-line-vignale/",
+      "image": "images/market/twgc91-2023-focus-wagon-vignale-mod.jpg",
+      "image_source_url": "https://www.twgc91.com/wp-content/uploads/2026/11/IMG_2661-e1795866746186.jpg"
     },
     {
       "id": "twgc91-2023-focus-wagon-vignale-blue",
@@ -347,7 +375,9 @@ window.MARKET_DATA = {
       "has_mods": false,
       "has_warranty": false,
       "status": "在庫",
-      "url": "https://www.twgc91.com/listing/2023-ford-focus-st-line-wagon-vignale/"
+      "url": "https://www.twgc91.com/listing/2023-ford-focus-st-line-wagon-vignale/",
+      "image": "images/market/twgc91-2023-focus-wagon-vignale-blue.jpg",
+      "image_source_url": "https://www.twgc91.com/wp-content/uploads/2026/12/LINE_ALBUM_2023Focus-ST-Line-Wagon-%E8%B7%918.7%E8%90%AC-1.jpg"
     },
     {
       "id": "twgc91-2024-octavia-combi-rs",
@@ -368,7 +398,9 @@ window.MARKET_DATA = {
       "has_mods": false,
       "has_warranty": false,
       "status": "在庫",
-      "url": "https://www.twgc91.com/listing/2024-skoda-octavia-combi-rs-2/"
+      "url": "https://www.twgc91.com/listing/2024-skoda-octavia-combi-rs-2/",
+      "image": "images/market/twgc91-2024-octavia-combi-rs.jpg",
+      "image_source_url": "https://www.twgc91.com/wp-content/uploads/2026/10/IMG_9412-e1792231230169.jpg"
     },
     {
       "id": "twgc91-2015-octavia-combi-rs",
@@ -389,7 +421,9 @@ window.MARKET_DATA = {
       "has_mods": false,
       "has_warranty": false,
       "status": "在庫",
-      "url": "https://www.twgc91.com/listing/2015-skoda-octavia-combi-rs-tsi/"
+      "url": "https://www.twgc91.com/listing/2015-skoda-octavia-combi-rs-tsi/",
+      "image": "images/market/twgc91-2015-octavia-combi-rs.jpg",
+      "image_source_url": "https://www.twgc91.com/wp-content/uploads/2026/10/S__62636050_0.jpg"
     },
     {
       "id": "twgc91-2022-superb-combi-sportplus",
@@ -410,7 +444,9 @@ window.MARKET_DATA = {
       "has_mods": false,
       "has_warranty": true,
       "status": "在庫",
-      "url": "https://www.twgc91.com/listing/2022-skoda-superb-combi-tsi-sportplus-4x4/"
+      "url": "https://www.twgc91.com/listing/2022-skoda-superb-combi-tsi-sportplus-4x4/",
+      "image": "images/market/twgc91-2022-superb-combi-sportplus.jpg",
+      "image_source_url": "https://www.twgc91.com/wp-content/uploads/2026/12/LINE_ALBUM_2022-Super-B%E8%BB%8A%E8%99%9F%EF%BC%9ABRQ-0726_261203_2.jpg"
     },
     {
       "id": "twgc91-2024-bmw-g21-330i",
@@ -431,7 +467,9 @@ window.MARKET_DATA = {
       "has_mods": true,
       "has_warranty": false,
       "status": "在庫",
-      "url": "https://www.twgc91.com/listing/2024-bmw-g21-330i-touring-m-sport/"
+      "url": "https://www.twgc91.com/listing/2024-bmw-g21-330i-touring-m-sport/",
+      "image": "images/market/twgc91-2024-bmw-g21-330i.jpg",
+      "image_source_url": "https://www.twgc91.com/wp-content/uploads/2026/11/LINE_ALBUM_2024%E5%BA%95%E8%89%B2%E9%BB%91330T%E8%B7%912.9%E8%90%AC%E5%8E%9F%E9%88%91%E4%BB%B6%E9%81%B8Rp%E9%96%8B238_261118_1.jpg"
     },
     {
       "id": "2000car-2019-bmw-g21-330i",
@@ -452,91 +490,9 @@ window.MARKET_DATA = {
       "has_mods": true,
       "has_warranty": false,
       "status": "在庫",
-      "url": "https://www.2000car.tw/car/2019%e5%b9%b4-bmw-330i-touring-2-0/"
-    },
-    {
-      "id": "twgc91-2022-audi-a3-30",
-      "recorded_at": "2026-12-21",
-      "dealer": "阿慈車庫",
-      "candidate_model": "Audi A3 Sportback",
-      "candidate_id": "audi-a3-sportback-30-tfsi",
-      "trim": "2022 Audi A3 Sportback 30 TFSI 享馭版",
-      "year": 2022,
-      "price_wan": 73.8,
-      "price_note": "",
-      "msrp_wan": 141.0,
-      "mileage_km": 94000,
-      "color": "深灰",
-      "color_hex": "#4b5563",
-      "condition": "資料證件齊全、里程履約保證、定型化契約",
-      "mods": "無標註改裝；ACC / 盲點 / CarPlay / 免鑰匙",
-      "has_mods": false,
-      "has_warranty": false,
-      "status": "在庫",
-      "url": "https://www.twgc91.com/listing/2022-audi-a3-sportback-30-tfsi%e4%ba%ab%e9%a6%ad%e7%89%88/"
-    },
-    {
-      "id": "jwincar-47821-audi-a3-35-adv",
-      "recorded_at": "2026-12-21",
-      "dealer": "杰運汽車",
-      "candidate_model": "Audi A3 Sportback",
-      "candidate_id": "audi-a3-sportback-30-tfsi",
-      "trim": "2022年式 Audi A3 Sportback 35 TFSI Advanced（21.11出廠・更高階）",
-      "year": 2021,
-      "price_wan": 68.99,
-      "price_note": "網路促銷價（店面價 71.99 萬）",
-      "msrp_wan": 155.0,
-      "mileage_km": 133797,
-      "color": "白",
-      "color_hex": "#f2f2ef",
-      "condition": "杰運桃園、實車實價、第三方認證書、五大保證",
-      "mods": "無標註改裝；ACC / 車道維持 / 駕駛座電動椅 / 換檔撥片",
-      "has_mods": false,
-      "has_warranty": false,
-      "status": "在庫",
-      "url": "https://www.jwincar.com.tw/p1_buy_detail.php?detail_PKey=47821"
-    },
-    {
-      "id": "jwincar-48833-audi-a3-35-prem",
-      "recorded_at": "2026-12-21",
-      "dealer": "杰運汽車",
-      "candidate_model": "Audi A3 Sportback",
-      "candidate_id": "audi-a3-sportback-30-tfsi",
-      "trim": "2020 Audi A3 Sportback 35 TFSI Premium（20.03出廠・更高階）",
-      "year": 2020,
-      "price_wan": 56.99,
-      "price_note": "網路促銷價（店面價 59.99 萬）",
-      "msrp_wan": 153.0,
-      "mileage_km": 80368,
-      "color": "灰",
-      "color_hex": "#6b7280",
-      "condition": "杰運台北、實車實價、第三方認證書、五大保證",
-      "mods": "無標註改裝；雙前座電動椅 / ACC / 車道維持 / 盲點警示",
-      "has_mods": false,
-      "has_warranty": false,
-      "status": "在庫",
-      "url": "https://www.jwincar.com.tw/p1_buy_detail.php?detail_PKey=48833"
-    },
-    {
-      "id": "jwincar-48893-audi-a3-35-premplus",
-      "recorded_at": "2026-12-21",
-      "dealer": "杰運汽車",
-      "candidate_model": "Audi A3 Sportback",
-      "candidate_id": "audi-a3-sportback-30-tfsi",
-      "trim": "2020 Audi A3 Sportback 35 TFSI Premium Plus（20.03出廠・更高階）",
-      "year": 2020,
-      "price_wan": 53.99,
-      "price_note": "網路促銷價（店面價 56.99 萬）",
-      "msrp_wan": 157.0,
-      "mileage_km": 80048,
-      "color": "白",
-      "color_hex": "#f2f2ef",
-      "condition": "杰運台北、實車實價、第三方認證書、五大保證",
-      "mods": "無標註改裝；12.3 吋全數位儀表 / 雙前電動椅 / ACC / 盲點 / AEB",
-      "has_mods": false,
-      "has_warranty": false,
-      "status": "在庫",
-      "url": "https://www.jwincar.com.tw/p1_buy_detail.php?detail_PKey=48893"
+      "url": "https://www.2000car.tw/car/2019%e5%b9%b4-bmw-330i-touring-2-0/",
+      "image": "images/market/2000car-2019-bmw-g21-330i.webp",
+      "image_source_url": "https://www.2000car.tw/wp-content/uploads/%E5%B0%81%E9%9D%A2-1-768x432.webp"
     }
   ]
 };

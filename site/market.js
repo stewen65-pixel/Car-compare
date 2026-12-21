@@ -184,61 +184,73 @@
       .map((c) => {
         const ageLabel = c.age === 0 ? "當年新古" : `${c.age} 年車`;
         const isLightColor = c.color_hex === "#f2f2ef";
+        const imgSrc = c.image || c.image_source_url || "";
         return `
           <article class="market-card">
-            <div class="market-card-top">
-              <div class="market-badges">
-                <span class="dealer-badge ${dealerBadgeClass(c.dealer)}">${esc(c.dealer)}</span>
-                <span class="age-badge mono">${c.year} · ${ageLabel}</span>
-                <span class="color-badge">
-                  <span class="color-dot ${isLightColor ? "is-light" : ""}" style="background:${esc(c.color_hex || "#999")};"></span>
-                  ${esc(c.color)}
-                </span>
-              </div>
-              <div class="market-flags">
-                ${c.has_mods ? `<span class="flag-mod">✨ 改裝／選配</span>` : ""}
-                ${c.has_warranty ? `<span class="flag-warranty">🛡️ 保固中</span>` : ""}
-              </div>
-            </div>
+            ${
+              imgSrc
+                ? `<a class="market-photo-wrap" href="${esc(c.url)}" target="_blank" rel="noopener noreferrer" title="點擊前往車行原頁面查看">
+                    <img class="market-photo" src="${esc(imgSrc)}" alt="${esc(c.trim)}" loading="lazy" />
+                    <span class="market-photo-badge dealer-badge ${dealerBadgeClass(c.dealer)}">${esc(c.dealer)}</span>
+                    <span class="market-photo-age mono">${c.year} · ${ageLabel}</span>
+                  </a>`
+                : ""
+            }
 
-            <div class="market-card-head">
-              <div class="market-candidate-tag">${esc(c.candidate_model)}</div>
-              <h3 class="market-card-title">${esc(c.trim)}</h3>
-            </div>
-
-            <div class="market-price-row">
-              <div>
-                <div class="market-price mono">NT$${esc(fmtWan(c.price_wan))}</div>
-                ${c.price_note ? `<div class="market-price-note">${esc(c.price_note)}</div>` : `<div class="market-price-note">參考新車約 ${c.msrp_wan} 萬</div>`}
-              </div>
-              <div class="market-metrics">
-                <div class="metric-pill">
-                  <span class="metric-k">殘值率</span>
-                  <span class="metric-v mono">${fmtPct(c.residual)}</span>
+            <div class="market-card-body">
+              <div class="market-card-top">
+                <div class="market-badges">
+                  ${imgSrc ? "" : `<span class="dealer-badge ${dealerBadgeClass(c.dealer)}">${esc(c.dealer)}</span><span class="age-badge mono">${c.year} · ${ageLabel}</span>`}
+                  <span class="color-badge">
+                    <span class="color-dot ${isLightColor ? "is-light" : ""}" style="background:${esc(c.color_hex || "#999")};"></span>
+                    ${esc(c.color)}
+                  </span>
                 </div>
-                <div class="metric-pill">
-                  <span class="metric-k">里程</span>
-                  <span class="metric-v mono">${fmtKm(c.mileage_km)}</span>
+                <div class="market-flags">
+                  ${c.has_mods ? `<span class="flag-mod">✨ 改裝／選配</span>` : ""}
+                  ${c.has_warranty ? `<span class="flag-warranty">🛡️ 保固中</span>` : ""}
                 </div>
               </div>
-            </div>
 
-            <div class="market-detail-block">
-              <div class="market-detail-row">
-                <span class="detail-label">車況</span>
-                <span class="detail-text">${esc(c.condition)}</span>
+              <div class="market-card-head">
+                <div class="market-candidate-tag">${esc(c.candidate_model)}</div>
+                <h3 class="market-card-title">${esc(c.trim)}</h3>
               </div>
-              <div class="market-detail-row ${c.has_mods ? "is-mod-highlight" : ""}">
-                <span class="detail-label">${c.has_mods ? "改裝／選配" : "重點配備"}</span>
-                <span class="detail-text">${esc(c.mods)}</span>
-              </div>
-            </div>
 
-            <div class="market-card-foot">
-              <span class="market-rec-date mono">收錄：${esc(c.recorded_at)} · 年均 ${fmtKm(c.annualKm)}</span>
-              <a class="btn btn-sm btn-primary" href="${esc(c.url)}" target="_blank" rel="noopener noreferrer">
-                前往車行原頁面 ↗
-              </a>
+              <div class="market-price-row">
+                <div>
+                  <div class="market-price mono">NT$${esc(fmtWan(c.price_wan))}</div>
+                  ${c.price_note ? `<div class="market-price-note">${esc(c.price_note)}</div>` : `<div class="market-price-note">參考新車約 ${c.msrp_wan} 萬</div>`}
+                </div>
+                <div class="market-metrics">
+                  <div class="metric-pill">
+                    <span class="metric-k">殘值率</span>
+                    <span class="metric-v mono">${fmtPct(c.residual)}</span>
+                  </div>
+                  <div class="metric-pill">
+                    <span class="metric-k">里程</span>
+                    <span class="metric-v mono">${fmtKm(c.mileage_km)}</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="market-detail-block">
+                <div class="market-detail-row">
+                  <span class="detail-label">車況</span>
+                  <span class="detail-text">${esc(c.condition)}</span>
+                </div>
+                <div class="market-detail-row ${c.has_mods ? "is-mod-highlight" : ""}">
+                  <span class="detail-label">${c.has_mods ? "改裝／選配" : "重點配備"}</span>
+                  <span class="detail-text">${esc(c.mods)}</span>
+                </div>
+              </div>
+
+              <div class="market-card-foot">
+                <span class="market-rec-date mono">收錄：${esc(c.recorded_at)} · 年均 ${fmtKm(c.annualKm)}</span>
+                <a class="btn btn-sm btn-primary" href="${esc(c.url)}" target="_blank" rel="noopener noreferrer">
+                  前往車行原頁面 ↗
+                </a>
+              </div>
             </div>
           </article>
         `;
@@ -253,13 +265,19 @@
       return;
     }
     tbody.innerHTML = items
-      .map(
-        (c) => `
+      .map((c) => {
+        const imgSrc = c.image || c.image_source_url || "";
+        return `
         <tr>
           <td><span class="dealer-badge ${dealerBadgeClass(c.dealer)}">${esc(c.dealer)}</span></td>
           <td>
-            <div style="font-size:0.75rem;color:var(--ink-muted);">${esc(c.candidate_model)}</div>
-            <div style="font-weight:600;">${esc(c.trim)}</div>
+            <div class="market-table-car">
+              ${imgSrc ? `<a href="${esc(c.url)}" target="_blank" rel="noopener noreferrer"><img class="market-thumb" src="${esc(imgSrc)}" alt="${esc(c.trim)}" loading="lazy" /></a>` : ""}
+              <div>
+                <div style="font-size:0.75rem;color:var(--ink-muted);">${esc(c.candidate_model)}</div>
+                <div style="font-weight:600;">${esc(c.trim)}</div>
+              </div>
+            </div>
           </td>
           <td class="mono">${c.year}<br><span style="font-size:0.75rem;color:var(--ink-muted);">${c.age === 0 ? "當年" : `${c.age}年`}</span></td>
           <td class="mono" style="font-weight:700;color:var(--pine);">NT$${esc(fmtWan(c.price_wan))}</td>
@@ -272,8 +290,8 @@
           </td>
           <td><a class="btn btn-sm" href="${esc(c.url)}" target="_blank" rel="noopener noreferrer">查看 ↗</a></td>
         </tr>
-      `
-      )
+      `;
+      })
       .join("");
   }
 
