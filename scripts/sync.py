@@ -294,6 +294,9 @@ def push_to_sheet():
     finally:
         os.unlink(resize_path)
 
+    end_col = col_letter(num_cols - 1)
+    run_gsheets(["mutate", "clear", SPREADSHEET_ID, f"'{SHEET_TAB}'!A1:{end_col}{max(40, num_rows + 20)}"])
+
     batch_ops = [
         {"op": "write", "range": f"'{SHEET_TAB}'!A1", "data": rows}
     ]
