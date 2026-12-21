@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>市面在庫二手車｜車輛候選清單</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23244236'/%3E%3Cpath d='M7 20h18M9 20l2-7h10l2 7' stroke='%23f6f3ec' stroke-width='2.2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='11' cy='21' r='2.2' fill='%23f6f3ec'/%3E%3Ccircle cx='21' cy='21' r='2.2' fill='%23f6f3ec'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=20261222-0132" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="header-top">
+        <div class="brand-block">
+          <a href="index.html" class="brand-mark" aria-label="返回車輛候選清單" style="text-decoration:none;">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9L18 10l-2.7-4.5A2 2 0 0 0 13.6 4.5H8.4a2 2 0 0 0-1.7 1L4 10l-1.5 1.1C1.7 11.4 1 12.1 1 13v3c0 .6.4 1 1 1h2"/>
+              <circle cx="7" cy="17" r="2"/>
+              <path d="M9 17h6"/>
+              <circle cx="17" cy="17" r="2"/>
+            </svg>
+          </a>
+          <div>
+            <h1 class="brand-title">
+              市面在庫二手車
+              <span class="verified-chip">每日 10:00 / 17:00 自動追蹤</span>
+            </h1>
+            <p class="brand-sub" id="market-meta">載入中...</p>
+          </div>
+        </div>
+        <div class="header-actions">
+          <a class="btn btn-sm" href="index.html">← 返回新車規格與比較</a>
+          <a class="btn btn-sm btn-clay" href="add.html">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+            新增車款
+          </a>
+          <a class="btn btn-sm btn-primary" id="sheet-link-btn" href="https://docs.google.com/spreadsheets/d/1LWw7CCIp7U3L7szH9B_1hR6nxiJtMkG21ENfKABwi0o/edit" target="_blank" rel="noopener noreferrer">
+            開啟 Google Sheet 折舊表 ↗
+          </a>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" role="tablist" aria-label="市面行情檢視模式">
+        <button class="nav-tab active" data-market-view="cards" role="tab" aria-selected="true">
+          在庫車輛卡片
+          <span class="tab-count" id="market-count-tab">24</span>
+        </button>
+        <button class="nav-tab" data-market-view="table" role="tab" aria-selected="false">
+          完整行情清單表
+        </button>
+        <button class="nav-tab" data-market-view="analytics" role="tab" aria-selected="false">
+          車齡折舊＆車行定價分析
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-wrap">
+    <!-- KPI STRIP -->
+    <section class="market-kpi-grid" id="market-kpi-grid"></section>
+
+    <!-- DEALERSHIP COVERAGE STRIP -->
+    <section class="market-dealer-strip" id="market-dealer-strip"></section>
+
+    <!-- TOOLBAR -->
+    <section class="toolbar" id="market-toolbar">
+      <div class="toolbar-row">
+        <div class="search-box">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input id="market-search" class="search-input" type="search" placeholder="搜尋車型、車行、顏色、改裝（BBS、排氣管、Racing Package、保固、原鈑件）..." />
+        </div>
+        <select id="market-sort" class="sort-select" aria-label="排序方式">
+          <option value="default" selected>排序：依候選車款分組</option>
+          <option value="price-asc">車價：低 → 高</option>
+          <option value="price-desc">車價：高 → 低</option>
+          <option value="year-desc">年份：新 → 舊</option>
+          <option value="mileage-asc">里程：少 → 多</option>
+          <option value="residual-asc">殘值率：低 → 高（折價最多）</option>
+          <option value="residual-desc">殘值率：高 → 低</option>
+        </select>
+      </div>
+      <div class="toolbar-row">
+        <div class="pill-group" id="market-model-pills"></div>
+      </div>
+      <div class="toolbar-row">
+        <div class="pill-group" id="market-dealer-pills"></div>
+        <div class="pill-group" id="market-feature-pills">
+          <button class="pill" data-mfilter="hasMods" type="button">✨ 有改裝／選配</button>
+          <button class="pill" data-mfilter="hasWarranty" type="button">🛡️ 保固中</button>
+          <button class="pill" data-mfilter="recent3y" type="button">📅 3 年內新古車（2023+）</button>
+        </div>
+      </div>
+      <div class="toolbar-meta">
+        <span id="market-filter-summary">顯示全部 24 輛在庫車</span>
+        <span>篩選原則：僅收錄「目標編成或同車體更高階車款」，已嚴格排除低階編成與已收訂車輛</span>
+      </div>
+    </section>
+
+    <!-- VIEW 1: CARDS -->
+    <section id="mview-cards" class="view-panel active">
+      <div id="market-card-grid" class="market-grid"></div>
+    </section>
+
+    <!-- VIEW 2: TABLE -->
+    <section id="mview-table" class="view-panel">
+      <div class="market-table-wrap">
+        <table class="market-table" id="market-table">
+          <thead>
+            <tr>
+              <th>車行</th>
+              <th>候選車款 / 實際編成</th>
+              <th>年份 / 車齡</th>
+              <th>二手價</th>
+              <th>殘值率</th>
+              <th>里程</th>
+              <th>顏色</th>
+              <th>車況與改裝／選配</th>
+              <th>連結</th>
+            </tr>
+          </thead>
+          <tbody id="market-table-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- VIEW 3: ANALYTICS -->
+    <section id="mview-analytics" class="view-panel">
+      <div class="market-analytics-grid">
+        <div class="market-panel">
+          <h2 class="market-panel-title">各車款 × 車齡折舊均價（萬）</h2>
+          <p class="market-panel-sub">以「記錄年份 − 出廠年份」計算車齡，方便跨 1–2 年追蹤同車齡折舊曲線。</p>
+          <div class="market-table-wrap">
+            <table class="market-table" id="analytics-age-table"></table>
+          </div>
+        </div>
+
+        <div class="market-panel">
+          <h2 class="market-panel-title">各車行定價偏差對比</h2>
+          <p class="market-panel-sub">「相對全體平均殘值率差」為正值代表該車行開價偏高（或主打年份新／低里程／精品車）；負值代表開價較有空間。</p>
+          <div class="market-table-wrap">
+            <table class="market-table" id="analytics-dealer-table"></table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ZERO INVENTORY NOTE -->
+    <section class="market-zero-box" id="market-zero-box"></section>
+  </main>
+
+  <script src="data/market.js?v=20261221-1725"></script>
+  <script src="market.js?v=20261221-1725"></script>
+</body>
+</html>

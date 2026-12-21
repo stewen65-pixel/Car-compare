@@ -1,0 +1,433 @@
+(() => {
+  const DATA = window.MARKET_DATA || { meta: {}, listings: [] };
+  const listings = (DATA.listings || []).map((item) => {
+    const recYear = parseInt((item.recorded_at || "2026").slice(0, 4), 10) || 2026;
+    const age = Math.max(0, recYear - Number(item.year || recYear));
+    const ageBin =
+      age <= 1 ? "0-1年" :
+      age === 2 ? "2年" :
+      age === 3 ? "3年" :
+      age === 4 ? "4年" :
+      age === 5 ? "5年" : "6年以上";
+    const residual = item.msrp_wan ? item.price_wan / item.msrp_wan : null;
+    const annualDep = item.msrp_wan ? (item.msrp_wan - item.price_wan) / Math.max(1, age) : null;
+    const annualKm = item.mileage_km != null ? Math.round(item.mileage_km / Math.max(1, age)) : null;
+    return { ...item, age, ageBin, residual, annualDep, annualKm };
+  });
+
+  const state = {
+    view: "cards",
+    query: "",
+    model: "ALL",
+    dealer: "ALL",
+    sort: "default",
+    hasMods: false,
+    hasWarranty: false,
+    recent3y: false,
+  };
+
+  const $ = (sel) => document.querySelector(sel);
+  const $$ = (sel) => Array.from(document.querySelectorAll(sel));
+
+  const esc = (str) =>
+    String(str ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+
+  const fmtWan = (v) => {
+    if (v == null || Number.isNaN(v)) return "-";
+    return Number.isInteger(v) ? `${v} 萬` : `${Number(v.toFixed(2))} 萬`;
+  };
+
+  const fmtPct = (v) => (v == null || Number.isNaN(v) ? "-" : `${(v * 100).toFixed(1)}%`);
+  const fmtKm = (v) => (v == null || Number.isNaN(v) ? "-" : `${Number(v).toLocaleString("zh-TW")} km`);
+
+  function renderHeaderAndKpis() {
+    const meta = DATA.meta || {};
+    const totalScanned = (meta.dealerships || []).reduce((s, d) => s + (d.scanned || 0), 0);
+    $("#market-meta").textContent =
+      `最後全庫存掃描：${meta.updated_at || "-"}｜涵蓋 ${(meta.dealerships || []).length} 家知名車行（共掃描 ${totalScanned} 輛）`;
+    $("#market-count-tab").textContent = listings.length;
+    if (meta.sheet_url) {
+      $("#sheet-link-btn").href = meta.sheet_url;
+    }
+
+    const withRes = listings.filter((c) => c.residual != null);
+    const avgRes = withRes.length ? withRes.reduce((s, c) => s + c.residual, 0) / withRes.length : null;
+    const minPrice = listings.length ? Math.min(...listings.map((c) => c.price_wan)) : null;
+    const maxPrice = listings.length ? Math.max(...listings.map((c) => c.price_wan)) : null;
+    const moddedCount = listings.filter((c) => c.has_mods).length;
+    const warrantyCount = listings.filter((c) => c.has_warranty).length;
+    const dealersWithCars = new Set(listings.map((c) => c.dealer)).size;
+
+    $("#market-kpi-grid").innerHTML = `
+      <div class="market-kpi">
+        <div class="market-kpi-label">符合在庫總數</div>
+        <div class="market-kpi-val mono">${listings.length} <span class="market-kpi-unit">輛</span></div>
+        <div class="market-kpi-sub">${dealersWithCars} / ${(meta.dealerships || []).length} 家車行有現車</div>
+      </div>
+      <div class="market-kpi">
+        <div class="market-kpi-label">開價區間</div>
+        <div class="market-kpi-val mono">${minPrice != null ? minPrice : "-"}–${maxPrice != null ? maxPrice : "-"} <span class="market-kpi-unit">萬</span></div>
+        <div class="market-kpi-sub">含目標編成與更高階性能版</div>
+      </div>
+      <div class="market-kpi">
+        <div class="market-kpi-label">整體平均殘值率</div>
+        <div class="market-kpi-val mono">${fmtPct(avgRes)}</div>
+        <div class="market-kpi-sub">二手開價 ÷ 參考新車價</div>
+      </div>
+      <div class="market-kpi">
+        <div class="market-kpi-label">精品改裝 / 保固中</div>
+        <div class="market-kpi-val mono">${moddedCount} / ${warrantyCount} <span class="market-kpi-unit">輛</span></div>
+        <div class="market-kpi-sub">點下方標籤可快速篩選</div>
+      </div>
+    `;
+
+    const dealerCounts = {};
+    listings.forEach((c) => {
+      dealerCounts[c.dealer] = (dealerCounts[c.dealer] || 0) + 1;
+    });
+
+    $("#market-dealer-strip").innerHTML = (meta.dealerships || [])
+      .map((d) => {
+        const cnt = dealerCounts[d.name] || 0;
+        return `
+          <a class="dealer-chip ${cnt > 0 ? "has-cars" : "is-empty"}" href="${esc(d.url)}" target="_blank" rel="noopener noreferrer">
+            <span class="dealer-chip-name">${esc(d.name)}</span>
+            <span class="dealer-chip-meta">掃描 ${d.scanned} 輛 · 符合 <strong>${cnt}</strong> 輛 ↗</span>
+          </a>
+        `;
+      })
+      .join("");
+
+    const zeroModels = meta.zero_inventory_models || [];
+    if (zeroModels.length) {
+      $("#market-zero-box").innerHTML = `
+        <div class="market-zero-title">目前 4 家車行皆「0 輛在庫」的候選車款（排程持續盯盤中）：</div>
+        <div class="market-zero-tags">
+          ${zeroModels.map((m) => `<span class="zero-tag">${esc(m)}</span>`).join("")}
+        </div>
+      `;
+    }
+  }
+
+  function renderPills() {
+    const modelCounts = {};
+    listings.forEach((c) => {
+      modelCounts[c.candidate_model] = (modelCounts[c.candidate_model] || 0) + 1;
+    });
+    const modelOrder = Object.keys(modelCounts);
+    $("#market-model-pills").innerHTML = [
+      `<button class="pill ${state.model === "ALL" ? "active" : ""}" data-model="ALL" type="button">全部車款 (${listings.length})</button>`,
+      ...modelOrder.map(
+        (m) =>
+          `<button class="pill ${state.model === m ? "active" : ""}" data-model="${esc(m)}" type="button">${esc(m)} (${modelCounts[m]})</button>`
+      ),
+    ].join("");
+
+    const dealerCounts = {};
+    listings.forEach((c) => {
+      dealerCounts[c.dealer] = (dealerCounts[c.dealer] || 0) + 1;
+    });
+    const dealers = (DATA.meta?.dealerships || []).map((d) => d.name);
+    $("#market-dealer-pills").innerHTML = [
+      `<button class="pill ${state.dealer === "ALL" ? "active" : ""}" data-dealer="ALL" type="button">全部車行</button>`,
+      ...dealers.map(
+        (d) =>
+          `<button class="pill ${state.dealer === d ? "active" : ""}" data-dealer="${esc(d)}" type="button">${esc(d)} (${dealerCounts[d] || 0})</button>`
+      ),
+    ].join("");
+  }
+
+  function getFilteredListings() {
+    const q = state.query.trim().toLowerCase();
+    let arr = listings.filter((c) => {
+      if (state.model !== "ALL" && c.candidate_model !== state.model) return false;
+      if (state.dealer !== "ALL" && c.dealer !== state.dealer) return false;
+      if (state.hasMods && !c.has_mods) return false;
+      if (state.hasWarranty && !c.has_warranty) return false;
+      if (state.recent3y && c.year < 2023) return false;
+      if (q) {
+        const hay = `${c.dealer} ${c.candidate_model} ${c.trim} ${c.year} ${c.color} ${c.condition} ${c.mods}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+
+    if (state.sort === "price-asc") arr.sort((a, b) => a.price_wan - b.price_wan);
+    else if (state.sort === "price-desc") arr.sort((a, b) => b.price_wan - a.price_wan);
+    else if (state.sort === "year-desc") arr.sort((a, b) => b.year - a.year || a.price_wan - b.price_wan);
+    else if (state.sort === "mileage-asc") arr.sort((a, b) => a.mileage_km - b.mileage_km);
+    else if (state.sort === "residual-asc") arr.sort((a, b) => (a.residual ?? 9) - (b.residual ?? 9));
+    else if (state.sort === "residual-desc") arr.sort((a, b) => (b.residual ?? -1) - (a.residual ?? -1));
+
+    return arr;
+  }
+
+  function dealerBadgeClass(dealer) {
+    if (dealer === "阿慈車庫") return "dealer-badge-twgc";
+    if (dealer === "杰運汽車") return "dealer-badge-jwin";
+    if (dealer === "兩千好車") return "dealer-badge-2000";
+    return "dealer-badge-ss";
+  }
+
+  function renderCards(items) {
+    const grid = $("#market-card-grid");
+    if (!items.length) {
+      grid.innerHTML = `<div class="market-empty">沒有符合目前篩選條件的在庫車，試著放寬條件或切換其他車行。</div>`;
+      return;
+    }
+
+    grid.innerHTML = items
+      .map((c) => {
+        const ageLabel = c.age === 0 ? "當年新古" : `${c.age} 年車`;
+        const isLightColor = c.color_hex === "#f2f2ef";
+        return `
+          <article class="market-card">
+            <div class="market-card-top">
+              <div class="market-badges">
+                <span class="dealer-badge ${dealerBadgeClass(c.dealer)}">${esc(c.dealer)}</span>
+                <span class="age-badge mono">${c.year} · ${ageLabel}</span>
+                <span class="color-badge">
+                  <span class="color-dot ${isLightColor ? "is-light" : ""}" style="background:${esc(c.color_hex || "#999")};"></span>
+                  ${esc(c.color)}
+                </span>
+              </div>
+              <div class="market-flags">
+                ${c.has_mods ? `<span class="flag-mod">✨ 改裝／選配</span>` : ""}
+                ${c.has_warranty ? `<span class="flag-warranty">🛡️ 保固中</span>` : ""}
+              </div>
+            </div>
+
+            <div class="market-card-head">
+              <div class="market-candidate-tag">${esc(c.candidate_model)}</div>
+              <h3 class="market-card-title">${esc(c.trim)}</h3>
+            </div>
+
+            <div class="market-price-row">
+              <div>
+                <div class="market-price mono">NT$${esc(fmtWan(c.price_wan))}</div>
+                ${c.price_note ? `<div class="market-price-note">${esc(c.price_note)}</div>` : `<div class="market-price-note">參考新車約 ${c.msrp_wan} 萬</div>`}
+              </div>
+              <div class="market-metrics">
+                <div class="metric-pill">
+                  <span class="metric-k">殘值率</span>
+                  <span class="metric-v mono">${fmtPct(c.residual)}</span>
+                </div>
+                <div class="metric-pill">
+                  <span class="metric-k">里程</span>
+                  <span class="metric-v mono">${fmtKm(c.mileage_km)}</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="market-detail-block">
+              <div class="market-detail-row">
+                <span class="detail-label">車況</span>
+                <span class="detail-text">${esc(c.condition)}</span>
+              </div>
+              <div class="market-detail-row ${c.has_mods ? "is-mod-highlight" : ""}">
+                <span class="detail-label">${c.has_mods ? "改裝／選配" : "重點配備"}</span>
+                <span class="detail-text">${esc(c.mods)}</span>
+              </div>
+            </div>
+
+            <div class="market-card-foot">
+              <span class="market-rec-date mono">收錄：${esc(c.recorded_at)} · 年均 ${fmtKm(c.annualKm)}</span>
+              <a class="btn btn-sm btn-primary" href="${esc(c.url)}" target="_blank" rel="noopener noreferrer">
+                前往車行原頁面 ↗
+              </a>
+            </div>
+          </article>
+        `;
+      })
+      .join("");
+  }
+
+  function renderTable(items) {
+    const tbody = $("#market-table-body");
+    if (!items.length) {
+      tbody.innerHTML = `<tr><td colspan="9" style="text-align:center;padding:28px;color:var(--ink-muted);">無符合條件的車輛</td></tr>`;
+      return;
+    }
+    tbody.innerHTML = items
+      .map(
+        (c) => `
+        <tr>
+          <td><span class="dealer-badge ${dealerBadgeClass(c.dealer)}">${esc(c.dealer)}</span></td>
+          <td>
+            <div style="font-size:0.75rem;color:var(--ink-muted);">${esc(c.candidate_model)}</div>
+            <div style="font-weight:600;">${esc(c.trim)}</div>
+          </td>
+          <td class="mono">${c.year}<br><span style="font-size:0.75rem;color:var(--ink-muted);">${c.age === 0 ? "當年" : `${c.age}年`}</span></td>
+          <td class="mono" style="font-weight:700;color:var(--pine);">NT$${esc(fmtWan(c.price_wan))}</td>
+          <td class="mono">${fmtPct(c.residual)}</td>
+          <td class="mono">${fmtKm(c.mileage_km)}</td>
+          <td>${esc(c.color)}</td>
+          <td style="max-width:340px;font-size:0.82rem;">
+            <div>${esc(c.condition)}</div>
+            ${c.has_mods ? `<div style="margin-top:4px;color:var(--clay);font-weight:600;">✨ ${esc(c.mods)}</div>` : `<div style="margin-top:2px;color:var(--ink-muted);">${esc(c.mods)}</div>`}
+          </td>
+          <td><a class="btn btn-sm" href="${esc(c.url)}" target="_blank" rel="noopener noreferrer">查看 ↗</a></td>
+        </tr>
+      `
+      )
+      .join("");
+  }
+
+  function renderAnalytics() {
+    const ageBins = ["0-1年", "2年", "3年", "4年", "5年", "6年以上"];
+    const models = Array.from(new Set(listings.map((c) => c.candidate_model)));
+
+    const ageHead = `
+      <thead>
+        <tr>
+          <th>候選車款</th>
+          <th>樣本數</th>
+          ${ageBins.map((b) => `<th>${b}</th>`).join("")}
+          <th>平均殘值率</th>
+          <th>平均里程</th>
+        </tr>
+      </thead>
+    `;
+    const ageBody = models
+      .map((m) => {
+        const sub = listings.filter((c) => c.candidate_model === m);
+        const avgRes = sub.reduce((s, c) => s + (c.residual || 0), 0) / sub.length;
+        const avgKm = Math.round(sub.reduce((s, c) => s + c.mileage_km, 0) / sub.length);
+        const binCells = ageBins
+          .map((b) => {
+            const inBin = sub.filter((c) => c.ageBin === b);
+            if (!inBin.length) return `<td class="mono" style="color:var(--ink-muted);">-</td>`;
+            const avgP = inBin.reduce((s, c) => s + c.price_wan, 0) / inBin.length;
+            return `<td class="mono"><strong>${avgP.toFixed(1)}</strong><span style="font-size:0.72rem;color:var(--ink-muted);"> (${inBin.length})</span></td>`;
+          })
+          .join("");
+        return `
+          <tr>
+            <td style="font-weight:600;">${esc(m)}</td>
+            <td class="mono">${sub.length}</td>
+            ${binCells}
+            <td class="mono" style="font-weight:600;color:var(--pine);">${fmtPct(avgRes)}</td>
+            <td class="mono">${fmtKm(avgKm)}</td>
+          </tr>
+        `;
+      })
+      .join("");
+    $("#analytics-age-table").innerHTML = ageHead + `<tbody>${ageBody}</tbody>`;
+
+    const overallRes = listings.reduce((s, c) => s + (c.residual || 0), 0) / (listings.length || 1);
+    const dealers = (DATA.meta?.dealerships || []).map((d) => d.name);
+    const dealerRows = dealers
+      .map((d) => {
+        const sub = listings.filter((c) => c.dealer === d);
+        if (!sub.length) {
+          return `<tr><td><span class="dealer-badge ${dealerBadgeClass(d)}">${esc(d)}</span></td><td class="mono">0</td><td colspan="5" style="color:var(--ink-muted);">目前無符合在庫車</td></tr>`;
+        }
+        const avgAge = sub.reduce((s, c) => s + c.age, 0) / sub.length;
+        const avgPrice = sub.reduce((s, c) => s + c.price_wan, 0) / sub.length;
+        const avgRes = sub.reduce((s, c) => s + (c.residual || 0), 0) / sub.length;
+        const diff = avgRes - overallRes;
+        const avgKm = Math.round(sub.reduce((s, c) => s + c.mileage_km, 0) / sub.length);
+        const diffColor = diff > 0.02 ? "var(--clay)" : diff < -0.02 ? "var(--ok)" : "var(--ink-secondary)";
+        const diffText = `${diff >= 0 ? "+" : ""}${(diff * 100).toFixed(1)}%`;
+        return `
+          <tr>
+            <td><span class="dealer-badge ${dealerBadgeClass(d)}">${esc(d)}</span></td>
+            <td class="mono">${sub.length}</td>
+            <td class="mono">${avgAge.toFixed(1)} 年</td>
+            <td class="mono">NT$${avgPrice.toFixed(1)} 萬</td>
+            <td class="mono" style="font-weight:600;">${fmtPct(avgRes)}</td>
+            <td class="mono" style="font-weight:700;color:${diffColor};">${diffText}</td>
+            <td class="mono">${fmtKm(avgKm)}</td>
+          </tr>
+        `;
+      })
+      .join("");
+
+    $("#analytics-dealer-table").innerHTML = `
+      <thead>
+        <tr>
+          <th>車行</th>
+          <th>樣本數</th>
+          <th>平均車齡</th>
+          <th>平均二手價</th>
+          <th>平均殘值率</th>
+          <th>相對全體殘值率差</th>
+          <th>平均里程</th>
+        </tr>
+      </thead>
+      <tbody>${dealerRows}</tbody>
+    `;
+  }
+
+  function render() {
+    const filtered = getFilteredListings();
+    $("#market-filter-summary").textContent =
+      filtered.length === listings.length
+        ? `顯示全部 ${listings.length} 輛在庫車`
+        : `篩選結果：${filtered.length} / ${listings.length} 輛在庫車`;
+    renderCards(filtered);
+    renderTable(filtered);
+  }
+
+  function bindEvents() {
+    $$("[data-market-view]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.view = btn.dataset.marketView;
+        $$("[data-market-view]").forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle("active", active);
+          b.setAttribute("aria-selected", String(active));
+        });
+        ["cards", "table", "analytics"].forEach((v) => {
+          $(`#mview-${v}`).classList.toggle("active", v === state.view);
+        });
+        $("#market-toolbar").style.display = state.view === "analytics" ? "none" : "";
+      });
+    });
+
+    $("#market-search").addEventListener("input", (e) => {
+      state.query = e.target.value;
+      render();
+    });
+
+    $("#market-sort").addEventListener("change", (e) => {
+      state.sort = e.target.value;
+      render();
+    });
+
+    $("#market-model-pills").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-model]");
+      if (!btn) return;
+      state.model = btn.dataset.model;
+      renderPills();
+      render();
+    });
+
+    $("#market-dealer-pills").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-dealer]");
+      if (!btn) return;
+      state.dealer = btn.dataset.dealer;
+      renderPills();
+      render();
+    });
+
+    $("#market-feature-pills").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-mfilter]");
+      if (!btn) return;
+      const key = btn.dataset.mfilter;
+      state[key] = !state[key];
+      btn.classList.toggle("active", state[key]);
+      render();
+    });
+  }
+
+  renderHeaderAndKpis();
+  renderPills();
+  renderAnalytics();
+  render();
+  bindEvents();
+})();
