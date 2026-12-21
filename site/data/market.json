@@ -30,6 +30,19 @@
       "Subaru WRX tS Wagon 2.4 ES",
       "MAZDA CX-60 33T AWD Premium Sport",
       "TOYOTA GR YARIS"
+    ],
+    "tracked_candidate_ids": [
+      "volkswagen-golf-gti",
+      "subaru-wrx-ts-wagon-2-4-es",
+      "bmw-320i-touring-m-racing",
+      "skoda-octavia-combi-rs",
+      "skoda-superb-combi",
+      "vw-passat",
+      "vw-golf-r-variant",
+      "mazda-cx60",
+      "toyota-gr-yaris",
+      "focus-wagon-st",
+      "focus-wagon-stline"
     ]
   },
   "listings": [

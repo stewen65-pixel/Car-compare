@@ -56,3 +56,20 @@
    python3 scripts/sync.py mark-done <req_id> --car-id <id>
    ```
 6. **靜默原則**：使用者明確要求**不發送手機推播與 Email 通知**，嚴禁自行寄信或加回自動開 Issue 通知。
+
+## 4. 市面二手車自動追蹤與「新車加入即時比對」規範
+- **追蹤車行（共 4 家）**：
+  1. 小施汽車：`https://sscars.com.tw/search/?current-page=1&sort-by=newest`
+  2. 阿慈車庫（91車網）：`https://www.twgc91.com/search/?current-page=1&sort-by=newest`
+  3. 杰運汽車：`https://www.jwincar.com.tw/p1_buy.php`
+  4. 兩千好車：`https://www.2000car.tw/usedcar/`
+- **篩選鐵則**：僅納入「**目標編成**或**同車體更高階／性能編成**」，嚴格排除低階編成、錯誤車體及已售出／已收訂車輛。
+- **新車加入候選清單必做流程（即時觸發）**：
+  每當有新車款加入 `site/data/cars.json`（不論透過 `add.html` 自動收錄或對話手動加入），**必須立即執行以下步驟**：
+  1. **全庫存比對**：立刻掃描上述 4 家車行的**全部在庫車輛**，找出符合該新車款（含更高階編成）的現車。
+  2. **同步網頁與 Google Sheet**：
+     - 下載車行實車外觀照至 `site/images/market/<id>.jpg`（下載後務必以圖片檢視確認為實車照，不得為地圖、廣告或監理資料表）。
+     - 更新 `site/data/market.json` 與 `site/data/market.js`（並將新車 `id` 加入 `meta.tracked_candidate_ids`）、同步更新 `site/index.html` / `site/add.html` 的在庫筆數與快取版本號，推送部署 GitHub Pages。
+     - 將找到的車輛補登至 Google Sheet `車輛候選清單` 的 `二手行情追蹤` 分頁（含車齡／殘值率／年均折舊公式），並在 `車齡折舊統計` 分頁新增該車款列。
+  3. **寄信通知**：若該新車款在 4 家車行有找到現車，依使用者明確授權寄信至 `stewen65@gmail.com`；若 0 台則不寄信。
+  4. **自動納入每日定時巡檢**：每日 **10:00 / 17:00**（`Asia/Taipei`）排程會自動讀取最新版 `site/data/cars.json` 持續追蹤新上架、降價（紅字標示並寄信）與已售出／消失（保留最後狀態，於 `market.json` 標記 `status: "已下架"` 與 `delisted_at`，網頁自動疊上大紅 X 與「已下架」印章）。
