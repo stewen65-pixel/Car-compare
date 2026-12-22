@@ -90,11 +90,6 @@
       $("#sheet-link-btn").href = meta.sheet_url;
     }
 
-    const withRes = listings.filter((c) => c.residual != null);
-    const avgRes = withRes.length ? withRes.reduce((s, c) => s + c.residual, 0) / withRes.length : null;
-    const pricePool = activeListings.length ? activeListings : listings;
-    const minPrice = pricePool.length ? Math.min(...pricePool.map((c) => c.price_wan)) : null;
-    const maxPrice = pricePool.length ? Math.max(...pricePool.map((c) => c.price_wan)) : null;
     const moddedCount = activeListings.filter((c) => c.has_mods).length;
     const dealersWithCars = new Set(activeListings.map((c) => c.dealer)).size;
 
@@ -105,38 +100,11 @@
         <div class="market-kpi-sub">${dealersWithCars} / ${(meta.dealerships || []).length} 家車行有現車</div>
       </div>
       <div class="market-kpi">
-        <div class="market-kpi-label">在庫開價區間</div>
-        <div class="market-kpi-val mono">${minPrice != null ? minPrice : "-"}–${maxPrice != null ? maxPrice : "-"} <span class="market-kpi-unit">萬</span></div>
-        <div class="market-kpi-sub">含目標編成與更高階性能版</div>
-      </div>
-      <div class="market-kpi">
-        <div class="market-kpi-label">整體平均殘值率</div>
-        <div class="market-kpi-val mono">${fmtPct(avgRes)}</div>
-        <div class="market-kpi-sub">二手開價 ÷ 參考新車價</div>
-      </div>
-      <div class="market-kpi">
         <div class="market-kpi-label">降價中 / 精品改裝</div>
         <div class="market-kpi-val mono"><span style="color:${priceDropCount ? "var(--danger)" : "inherit"};">${priceDropCount}</span> / ${moddedCount} <span class="market-kpi-unit">輛</span></div>
         <div class="market-kpi-sub">降價車以紅字標示售價</div>
       </div>
     `;
-
-    const dealerCounts = {};
-    activeListings.forEach((c) => {
-      dealerCounts[c.dealer] = (dealerCounts[c.dealer] || 0) + 1;
-    });
-
-    $("#market-dealer-strip").innerHTML = (meta.dealerships || [])
-      .map((d) => {
-        const cnt = dealerCounts[d.name] || 0;
-        return `
-          <a class="dealer-chip ${cnt > 0 ? "has-cars" : "is-empty"}" href="${esc(d.url)}" target="_blank" rel="noopener noreferrer">
-            <span class="dealer-chip-name">${esc(d.name)}</span>
-            <span class="dealer-chip-meta">掃描 ${d.scanned} 輛 · 在庫符合 <strong>${cnt}</strong> 輛 ↗</span>
-          </a>
-        `;
-      })
-      .join("");
 
     const zeroModels = meta.zero_inventory_models || [];
     if (zeroModels.length) {
