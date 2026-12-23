@@ -1,6 +1,6 @@
 (() => {
   const DATA = window.MARKET_DATA || { meta: {}, listings: [] };
-  const listings = (DATA.listings || []).map((item) => {
+  const listings = (DATA.listings || []).map((item, idx) => {
     const recYear = parseInt((item.recorded_at || "2026").slice(0, 4), 10) || 2026;
     const age = Math.max(0, recYear - Number(item.year || recYear));
     const ageBin =
@@ -33,6 +33,7 @@
         : null;
     return {
       ...item,
+      _idx: idx,
       age,
       ageBin,
       residual,
@@ -162,7 +163,8 @@
       return true;
     });
 
-    if (state.sort === "price-asc") arr.sort((a, b) => a.price_wan - b.price_wan);
+    if (state.sort === "default") arr.sort((a, b) => String(b.recorded_at || "").localeCompare(String(a.recorded_at || "")) || b._idx - a._idx);
+    else if (state.sort === "price-asc") arr.sort((a, b) => a.price_wan - b.price_wan);
     else if (state.sort === "price-desc") arr.sort((a, b) => b.price_wan - a.price_wan);
     else if (state.sort === "year-desc") arr.sort((a, b) => b.year - a.year || a.price_wan - b.price_wan);
     else if (state.sort === "mileage-asc") arr.sort((a, b) => a.mileage_km - b.mileage_km);
