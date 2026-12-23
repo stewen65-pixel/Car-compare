@@ -29,9 +29,11 @@
       "Volkswagen Passat 430 TSI R-Line Performance",
       "Subaru WRX tS Wagon 2.4 ES",
       "MAZDA CX-60 33T AWD Premium Sport",
-      "TOYOTA GR YARIS"
+      "TOYOTA GR YARIS",
+      "Audi A4 Avant 45 TFSI quattro S line"
     ],
     "tracked_candidate_ids": [
+      "audi-a4-avant-45-tfsi-quattro-s-line",
       "volkswagen-golf-gti",
       "subaru-wrx-ts-wagon-2-4-es",
       "bmw-320i-touring-m-racing",
