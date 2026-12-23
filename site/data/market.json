@@ -1,6 +1,6 @@
 {
   "meta": {
-    "updated_at": "2026-12-21 17:46",
+    "updated_at": "2026-12-23 17:00",
     "dealerships": [
       {
         "name": "小施汽車",
@@ -77,7 +77,7 @@
       "candidate_id": "volkswagen-golf-gti",
       "trim": "2026 Volkswagen Golf GTI (Mk8.5)",
       "year": 2026,
-      "price_wan": 139.8,
+      "price_wan": 138.8,
       "price_note": "",
       "msrp_wan": 159.8,
       "mileage_km": 4000,
@@ -90,7 +90,9 @@
       "status": "在庫",
       "url": "https://www.twgc91.com/listing/2026-volkswagen-golf-gti/",
       "image": "images/market/twgc91-2026-golf-gti.jpg",
-      "image_source_url": "https://www.twgc91.com/wp-content/uploads/2026/12/S__104202301_0.jpg"
+      "image_source_url": "https://www.twgc91.com/wp-content/uploads/2026/12/S__104202301_0.jpg",
+      "original_price_wan": 139.8,
+      "price_dropped": true
     },
     {
       "id": "twgc91-2024-golf-gti-3w",
@@ -363,10 +365,11 @@
       "mods": "升級空力套件、360 環景、麂皮方向盤、Brembo 卡鉗、VIP FF550 鋁圈；B&O 音響 / HUD",
       "has_mods": true,
       "has_warranty": true,
-      "status": "在庫",
+      "status": "已下架",
       "url": "https://www.twgc91.com/listing/2023-ford-focus-wagon-ecoboost-182-st-line-vignale/",
       "image": "images/market/twgc91-2023-focus-wagon-vignale-mod.jpg",
-      "image_source_url": "https://www.twgc91.com/wp-content/uploads/2026/11/IMG_2661-e1795866746186.jpg"
+      "image_source_url": "https://www.twgc91.com/wp-content/uploads/2026/11/IMG_2661-e1795866746186.jpg",
+      "delisted_at": "2026-12-23"
     },
     {
       "id": "twgc91-2023-focus-wagon-vignale-blue",
@@ -386,10 +389,11 @@
       "mods": "無標註改裝；B&O 音響 / HUD / 電動尾門 / 主動轉向頭燈 / Level 2",
       "has_mods": false,
       "has_warranty": false,
-      "status": "在庫",
+      "status": "已下架",
       "url": "https://www.twgc91.com/listing/2023-ford-focus-st-line-wagon-vignale/",
       "image": "images/market/twgc91-2023-focus-wagon-vignale-blue.jpg",
-      "image_source_url": "https://www.twgc91.com/wp-content/uploads/2026/12/LINE_ALBUM_2023Focus-ST-Line-Wagon-%E8%B7%918.7%E8%90%AC-1.jpg"
+      "image_source_url": "https://www.twgc91.com/wp-content/uploads/2026/12/LINE_ALBUM_2023Focus-ST-Line-Wagon-%E8%B7%918.7%E8%90%AC-1.jpg",
+      "delisted_at": "2026-12-23"
     },
     {
       "id": "twgc91-2024-octavia-combi-rs",
@@ -478,10 +482,11 @@
       "mods": "原廠選配 Racing Package（M 跑車化電子懸吊、791M 輪圈、紅色 M 煞車套件、黑化外觀／窗框／車頂架、燻黑頭燈、M 雙前跑車椅、M 縫線安全帶、Sprint 衝刺功能）",
       "has_mods": true,
       "has_warranty": false,
-      "status": "在庫",
+      "status": "已下架",
       "url": "https://www.twgc91.com/listing/2024-bmw-g21-330i-touring-m-sport/",
       "image": "images/market/twgc91-2024-bmw-g21-330i.jpg",
-      "image_source_url": "https://www.twgc91.com/wp-content/uploads/2026/11/LINE_ALBUM_2024%E5%BA%95%E8%89%B2%E9%BB%91330T%E8%B7%912.9%E8%90%AC%E5%8E%9F%E9%88%91%E4%BB%B6%E9%81%B8Rp%E9%96%8B238_261118_1.jpg"
+      "image_source_url": "https://www.twgc91.com/wp-content/uploads/2026/11/LINE_ALBUM_2024%E5%BA%95%E8%89%B2%E9%BB%91330T%E8%B7%912.9%E8%90%AC%E5%8E%9F%E9%88%91%E4%BB%B6%E9%81%B8Rp%E9%96%8B238_261118_1.jpg",
+      "delisted_at": "2026-12-23"
     },
     {
       "id": "2000car-2019-bmw-g21-330i",
