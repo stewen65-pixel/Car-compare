@@ -8,10 +8,10 @@
   <rect width="760" height="315" fill="url(#grid)"/>
 
   <!-- Header -->
-  <text x="28" y="34" font-family="Noto Sans TC, sans-serif" font-size="16" font-weight="700" fill="#1c211e">Audi Audi A4 Avant 45 TFSI quattro S line 運動版</text>
+  <text x="28" y="34" font-family="Noto Sans TC, sans-serif" font-size="16" font-weight="700" fill="#1c211e">Audi Audi A4 Avant 40 TFSI S line 運動版</text>
   <text x="28" y="54" font-family="Noto Sans TC, sans-serif" font-size="12" fill="#6e756f">豪華運動旅行車（5門5座）・台灣總代理官方尺碼</text>
   <rect x="615" y="18" width="117" height="26" rx="13" fill="#e7efe9"/>
-  <text x="673.5" y="35" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600" fill="#244236">265 ps / 37.7 kgm</text>
+  <text x="673.5" y="35" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600" fill="#244236">204 ps / 32.6 kgm</text>
 
   <!-- Ground line -->
   <line x1="28" y1="218.0" x2="732" y2="218.0" stroke="#cfc8ba" stroke-width="1.5"/>
@@ -71,7 +71,7 @@
 
     <line x1="210" y1="330" x2="210" y2="380" stroke="#e2ddd3" stroke-width="1"/>
     <text x="230" y="343" font-size="11" fill="#6e756f">空車重</text>
-    <text x="230" y="366" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700" fill="#1c211e">1,681 kg</text>
+    <text x="230" y="366" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700" fill="#1c211e">1,562 kg</text>
 
     <line x1="365" y1="330" x2="365" y2="380" stroke="#e2ddd3" stroke-width="1"/>
     <text x="385" y="343" font-size="11" fill="#6e756f">最小迴轉半徑</text>
