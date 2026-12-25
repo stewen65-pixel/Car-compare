@@ -1,6 +1,6 @@
 {
   "meta": {
-    "updated_at": "2026-12-23 17:00",
+    "updated_at": "2026-12-25 10:00",
     "dealerships": [
       {
         "name": "小施汽車",
@@ -48,6 +48,29 @@
     ]
   },
   "listings": [
+    {
+      "id": "sscars-2024-golf-gti",
+      "recorded_at": "2026-12-25",
+      "dealer": "小施汽車",
+      "candidate_model": "Golf GTI / R",
+      "candidate_id": "volkswagen-golf-gti",
+      "trim": "2024 Volkswagen Golf GTI",
+      "year": 2024,
+      "price_wan": 119.8,
+      "price_note": "",
+      "msrp_wan": 175.8,
+      "mileage_km": 36000,
+      "color": "藍",
+      "color_hex": "#1e3a8a",
+      "condition": "原廠保固至2028.04、里程3.6WKM、原鈑件、實車實價、絕不調錶",
+      "mods": "無標註改裝",
+      "has_mods": false,
+      "has_warranty": true,
+      "status": "在庫",
+      "url": "https://sscars.com.tw/listing/2024-volkswagen-golf-gti-%E8%87%AA%E6%8E%92-%E8%97%8D/",
+      "image": "images/market/sscars-2024-golf-gti.jpg",
+      "image_source_url": "https://sscars.com.tw/wp-content/uploads/2026/12/9e62b06479933d3359abb6fdb340bd68-1024x768.jpg"
+    },
     {
       "id": "twgc91-2026-golf-gti-edition-50",
       "recorded_at": "2026-12-21",

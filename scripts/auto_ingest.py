@@ -697,7 +697,42 @@ def sync_google_sheet_via_webhook():
         print(f"Google Sheet webhook sync HTTP {resp.status}: {body}")
 
 
+def sync_market_images():
+    market_json_path = os.path.join(ROOT, "site", "data", "market.json")
+    if not os.path.exists(market_json_path):
+        return
+    try:
+        with open(market_json_path, "r", encoding="utf-8") as f:
+            mdata = json.load(f)
+    except Exception as e:
+        print(f"Failed to read market.json: {e}", file=sys.stderr)
+        return
+
+    listings = mdata.get("listings") or []
+    for it in listings:
+        img_rel = it.get("image")
+        src_url = it.get("image_source_url")
+        if not img_rel or not src_url:
+            continue
+        dest_path = os.path.join(ROOT, "site", img_rel)
+        if not os.path.exists(dest_path) or os.path.getsize(dest_path) == 0:
+            os.makedirs(os.path.dirname(dest_path), exist_ok=True)
+            print(f"Downloading missing market image for {it.get('id')}: {src_url} -> {dest_path}")
+            try:
+                req = urllib.request.Request(src_url, headers={
+                    "User-Agent": UA,
+                    "Referer": "https://sscars.com.tw/",
+                    "Accept": "image/avif,image/webp,image/apng,image/svg+xml,image/*,*/*;q=0.8"
+                })
+                with urllib.request.urlopen(req, timeout=30) as resp, open(dest_path, "wb") as out_f:
+                    out_f.write(resp.read())
+                print(f"  ✓ Downloaded {dest_path} ({os.path.getsize(dest_path)} bytes)")
+            except Exception as e:
+                print(f"  ✗ Failed downloading {src_url}: {e}", file=sys.stderr)
+
+
 def cmd_run(max_items=3, dry_run=False, out_manifest="/tmp/ingested_requests.json"):
+    sync_market_images()
     data = sync_mod.worker_api("GET", "/api/requests?status=pending")
     pending = data.get("requests") or []
     if not pending:

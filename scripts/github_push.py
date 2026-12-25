@@ -73,8 +73,8 @@ def push_files(file_rel_paths, commit_message):
     ], input=json.dumps(update_payload), text=True, capture_output=True, check=True)
     print(f"  ✓ Ref updated to {new_commit_sha[:8]}")
 
-    # 6. Pull locally to sync git
-    res = subprocess.run(["git", "-C", ROOT, "pull", "--ff-only"], capture_output=True, text=True, check=True)
+    subprocess.run(["git", "-C", ROOT, "fetch", "origin", "main"], capture_output=True, text=True, check=True)
+    res = subprocess.run(["git", "-C", ROOT, "reset", "--hard", "origin/main"], capture_output=True, text=True, check=True)
     print(f"  ✓ Local git synced: {res.stdout.strip()}")
     return new_commit_sha
 
