@@ -1,0 +1,2796 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+
+<meta property="og:site_name" content="AutoStar 全新的汽車買賣交換服務"/>
+<meta property="og:url" content="http://www.jwincar.com.tw/" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Autostar-中古車、二手車實價買賣、新車資訊"/>
+<meta property="og:description" content="線上1000家精選車商，提供最真實的中古車價格買賣參考，輕鬆搜尋到每個年份每個車型的分別，提供您想要賣車最好的資訊與協助。" />
+<meta property="og:image" content="images/fb_img.jpg"/>
+<link rel="image_src" type="image/jpeg" href="images/fb_img.jpg" />
+<link rel="shortcut icon" href="favicon.ico" type="image/x-icon" />
+
+<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" >
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="format-detection" content="telephone=no">
+
+<title>杰運汽車｜SAVE認證中古車買賣、二手車收購估價</title>
+<meta name="description" content="杰運汽車為SAVE認證中古車商，庫存超過500台。提供中古車買賣、免費到府估價收購、線上估價、共享汽車與汽車維修，北投、南港、桃園、新竹、台中、高雄都有門市。" />
+<meta name="keywords" content="二手車-中古車-二手車價-汽車買賣-買車-賣車-汽車買賣網-賣中古車行情-賣車估價" />
+<meta name="Robots" content="all" /><script src="js/jquery-1.11.1.min.js"></script>
+<!-- Bootstrap core CSS -->
+<link href="js/bootstrap/bootstrap.min.css" rel="stylesheet">
+<script src="js/bootstrap/bootstrap.min.js"></script>
+<script src="js/bootstrap/selectivizr-min.js"></script>
+<script src="js/jquery.easing.1.3.js"></script>
+<script src="js/jquery.placeholder.js"></script>
+<script src="js/script.js"></script>
+<!--menu-->
+<script src="js/slicknav/jquery.slicknav.js"></script>
+<link rel="stylesheet" href="js/slicknav/slicknav.css">
+<script>
+	$(function(){
+		$('.menu').slicknav();
+	});
+</script>
+
+<!-- carousel 滾動-->
+<script src="js/owl-carousel/owl.carousel.min.js"></script>
+<link href="js/owl-carousel/owl.carousel.css" rel="stylesheet">
+<link href="js/owl-carousel/owl.theme.css" rel="stylesheet">
+<!-- WOW -->
+<link href="js/wow/animate.css" rel="stylesheet">
+<link href="css/fontawesome-all.css?20250217" rel="stylesheet">
+<link href="css/style.css?ver=1798165094" rel="stylesheet">
+<link href="css/style2.css?ver=1798165094" rel="stylesheet">
+
+<!-- lightbox 燈箱-->
+<script src="js/lightbox/lightbox.min.js"></script>
+<link href="js/lightbox/lightbox.css" rel="stylesheet">
+
+<script>
+  $(document).ready(function() { 
+      $('#myCarousel').carousel({ interval: 5000, pause: false });
+  }); 
+</script>
+
+<!--[if lt IE 9]>
+<script src="assets/html5shiv.min.js"></script>
+<script src="assets/respond.min.js"></script>
+<![endif]-->
+
+<div id="fb-root"></div>
+<script>
+	(function(d, s, id) {
+		  var js, fjs = d.getElementsByTagName(s)[0];
+		  if (d.getElementById(id)) return;
+		  js = d.createElement(s); js.id = id;
+		  js.src = "//connect.facebook.net/zh_TW/sdk.js#xfbml=1&version=v2.6&appId=236082043093257";
+		  fjs.parentNode.insertBefore(js, fjs);
+	}(document, 'script', 'facebook-jssdk'));
+</script>
+
+<script language="JavaScript" src="manage/js/area.js"></script>
+<script language="JavaScript" type="text/JavaScript" src="ckeditor/ckeditor.js"></script>
+<script language="JavaScript" src="manage/_date/calendar.js"></script>
+<script language="JavaScript" src="manage/_date/calendar-setup.js"></script>
+<script language="JavaScript" src="manage/_date/lang/calendar-big5-utf8.js"></script>
+<link href="manage/_date/skins/aqua/theme.css" rel="stylesheet" type="text/css">
+
+<!--2019.05.29 取消此GACODE
+<script>
+  (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+  (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+  m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+  })(window,document,'script','https://www.google-analytics.com/analytics.js','ga');
+ 
+  ga('create', 'UA-90391737-1', 'auto');
+  ga('send', 'pageview');
+</script>
+-->
+
+<!-- 2026-12-14 拿掉舊的 Google Analytics（UA-140431551-1）：Google 2023 年起已停止收 UA 的資料，載入也沒作用。之後改裝 GA4。 -->
+
+<!-- Google tag (gtag.js) - Google Ads -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-778704117"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'AW-778704117');
+  // 2026-12-14 GA4（資源 autostar - GA4，串流 5826802855；autostar.com.tw 301 到這裡，同一條串流）
+  gtag('config', 'G-H5NGFQJ9LX');
+</script>
+
+<!--
+  Google Ads 轉換（2026-12-14 修正，轉換代碼沒變）：
+  - 打電話：原本只認 href="tel:0800-899-990"（全站只有 2 個連結這樣寫），改成所有 tel: 連結都算
+  - 加入表單：原本每一頁按送出都去讀 #strName 等欄位，沒有那些欄位的頁面會出 JS 錯誤；改成欄位都在、都有填才算（同原本）
+  - 加入LINE：原本網址含 "line" 就算（例如 line_ai、online），改成只認 LINE 官方網址（line.me、lin.ee）
+  用 document 的 click 事件判斷，之後動態加上的連結也算得到。
+-->
+<script>
+(function () {
+  function jwA(el) { while (el && el !== document) { if (el.tagName && el.tagName.toLowerCase() === 'a') return el; el = el.parentNode; } return null; }
+  function jwVal(id) { var e = document.getElementById(id); return e ? String(e.value || '') : null; }
+  function jwConv(label) { if (typeof gtag === 'function') gtag('event', 'conversion', {'send_to': 'AW-778704117/' + label}); }
+  // GA4 事件（2026-12-14）：只送到 GA4，名稱用英文小寫（GA4 規定）；在 GA4 可標成「重要事件」再匯入 Google Ads
+  function jwGa(name, params) { if (typeof gtag === 'function') { params = params || {}; params.send_to = 'G-H5NGFQJ9LX'; gtag('event', name, params); } }
+  // 付款成功等一張單只該算一次的事件（2026-12-14）：同一個瀏覽器同一個 key 只送一次，付款完成頁重新整理或之後再開不會重複算。
+  // 付款完成頁用 _ga_purchase_inc.php 的 jw_ga_event_js() 呼叫。
+  window.jwGaOnce = function (name, key, params) {
+    try { var k = 'jw_ga_' + name + '_' + key; if (window.localStorage) { if (localStorage.getItem(k)) return; localStorage.setItem(k, '1'); } } catch (e) {}
+    jwGa(name, params);
+  };
+  document.addEventListener('click', function (ev) {
+    var t = ev.target;
+    var a = jwA(t);
+    if (a) {
+      var href = String(a.getAttribute('href') || '');
+      // 打電話
+      if (/^\s*tel:/i.test(href)) { jwConv('75KFCOaOreMZEPWpqPMC'); jwGa('click_call', {phone_link: href.replace(/^\s*tel:/i, '')}); return; }
+      // 加入LINE（LINE 官方網址）
+      if (/^\s*(https?:)?\/\/([a-z0-9-]+\.)*(line\.me|lin\.ee)(:\d+)?(\/|$|\?|#)/i.test(href)) { jwConv('5c8VCMKOreMZEPWpqPMC'); jwGa('click_line', {link_url: href}); return; }
+    }
+    // 加入表單（聯絡我們：姓名、留言、電話、驗證碼都有填才算）
+    var s = t;
+    while (s && s !== document && !(s.getAttribute && String(s.getAttribute('type') || '').toLowerCase() === 'submit')) s = s.parentNode;
+    if (s && s !== document) {
+      var n = jwVal('strName'), m = jwVal('Message'), tel = jwVal('Tel'), c = jwVal('Code');
+      if (n !== null && m !== null && tel !== null && c !== null && n !== '' && m !== '' && tel !== '' && c !== '') { jwConv('Wd7dCMWOreMZEPWpqPMC'); jwGa('generate_lead', {lead_source: 'contact_form'}); }
+    }
+  }, true);
+})();
+</script>
+
+
+
+<script language="JavaScript" src="js/ajax.js?1798165094"></SCRIPT>
+<script language="JavaScript" src="js/area.js?1798165094"></SCRIPT>
+</head><body  >
+<header class="header">
+  <!-- Navigation -->
+  <nav class="navbar navbar-custom" role="navigation">
+    <div class="container">
+      <div class="navbar-header">
+        <a class="navbar-brand logo" href="index.php">
+          <img src="images/logo.jpg?v3.4" alt="Autostar-中古車、二手車實價買賣、新車資訊"/>
+          <!--  <span class="logo__txt">杰運汽車</span> -->
+        </a>
+      </div>
+            <nav class="nav navbar navbar-right">
+        <ul class="menu">
+          <li><a href="p1_buy.php">買中古車</a></li>
+          <li><a href="p2_sale_2.php">賣中古車</a></li>
+          <li><a href="p12_car_rental.php">租車（共享汽車）</a></li>
+                    <li class="menu-monthly"><a href="p13_monthly.php"><span class="menu-pc">月租車（先租後買）</span><span class="menu-mb">月租車（先租後買）</span></a></li>          <li><a href="p2_sale_3.php">汽車實價登錄</a></li>
+          <li><a href="p8_assessment.php">中古車線上估價</a></li>
+                    <li><a href="p10_assessment.php">汽車維修線上估價</a></li>
+          <!-- <li><a href="p3_new.php">新車團購</a></li> -->
+          <!-- 汽車百貨（已停用，2026-05 改為新車團購）
+          <li><a href="https://shopee.tw/autostar0701" target="_blank" rel="noopener noreferrer">汽車百貨</a></li>
+          -->
+
+
+          <li class="mobile mobile-contact"><a href="https://lin.ee/5gh5JYL" target="_blank" rel="noopener">聯絡我們</a></li>          <!--<li class="mobile mobile-login">
+                        <a href="mem_login.php">會員登入</a> / <a href="mem_pact.php">註冊</a>
+                      </li> -->
+          <!-- 會員登入 (手機版)。2026-11-02 起租車／維修共用一組 -->
+          <li class="mobile mobile-rental-login">
+                        <a href="javascript:void(0);" onclick="openRentalLoginModal()">會員登入</a>
+                      </li>
+        </ul>
+        <ul class="list submenu">
+          <!-- <li class="login">
+                        <a href="mem_login.php">會員登入</a> / <a href="mem_pact.php">註冊</a>
+                      </li> ->>
+          <!-- 會員登入 (桌面版)。2026-11-02 起租車／維修共用一組 -->
+          <li class="rental-login">
+                        <a href="javascript:void(0);" onclick="openRentalLoginModal()">會員登入</a>
+                      </li>
+          <li class="contact"><a href="https://lin.ee/5gh5JYL" target="_blank" rel="noopener">聯絡我們</a></li>
+        </ul>
+      </nav>
+    </div>
+  </nav>
+</header>
+<style>
+/* 2026-11-06 月租式購車：電腦版不顯示括號那段，手機版（slicknav 複製這份清單，不吃 .nav .menu 的樣式）保留（使用者指定）。
+   多了這一項，971～1200 寬原本剛好一行的選單會被擠到 logo 下方，這個區間把字和間距縮小一點（沙箱實測） */
+/* 2026-11-07 手機版改成「長租車（月租式購車）」、不再顯示免頭款那段（使用者指定）；slicknav 複製出來的清單在 .slicknav_menu 底下 */
+.nav .menu li.menu-monthly .menu-mb{display:none}
+.slicknav_menu li.menu-monthly .menu-pc{display:none}
+/* 2026-11-12 電腦版也改成「長租車（月租式購車）」，字多了 6 個，原本 1201～1249 剛好一行的也被擠下去；
+   改成兩段：1101～1249 用 16px、971～1100 用 15px，間距一起縮（沙箱 972／1024／1100／1201／1249 實測都和 logo 同一行） */
+@media (min-width:1101px) and (max-width:1249px){.nav .menu li a{padding:10px 7px;font-size:16px}}
+@media (min-width:971px) and (max-width:1100px){.nav .menu li a{padding:10px 5px;font-size:15px}}
+</style>
+<div class="banner banner--ix">
+            <!-- banner Carousel -->
+        
+                
+
+            <div class="container">
+            <div class="search-area">
+                                <div class="area-content">
+                    <form id="form1" name="form1" method="get" action="p1_buy.php">
+                        <div class="form-group clearfix">
+                            <span class="column">
+                                <select name="Class1" id="Class1" class="form-control">
+                                    <option value="">廠牌不限</option>
+                                                                            <option value="38" >Alfa Romeo/愛快羅密歐</option>
+                                                                            <option value="78" >ASTONMARTIN/奧斯頓馬丁</option>
+                                                                            <option value="1" >Audi/奧迪</option>
+                                                                            <option value="16" >Bentley/賓利</option>
+                                                                            <option value="4" >Bmw/寶馬</option>
+                                                                            <option value="32" >Citroen/雪鐵龍</option>
+                                                                            <option value="33" >Daihatsu/大發</option>
+                                                                            <option value="13" >Ferrari/法拉利</option>
+                                                                            <option value="22" >Ford/福特</option>
+                                                                            <option value="816" >FOXTRON/鴻華先進</option>
+                                                                            <option value="20" >Honda/本田</option>
+                                                                            <option value="25" >Hyundai/現代</option>
+                                                                            <option value="9" >Infiniti/英菲尼迪</option>
+                                                                            <option value="34" >Jaguar/捷豹</option>
+                                                                            <option value="28" >Kia/起亞</option>
+                                                                            <option value="14" >Lamborghini/ 藍寶堅尼</option>
+                                                                            <option value="52" >Land Rover/荒原路華</option>
+                                                                            <option value="6" >Lexus/凌志</option>
+                                                                            <option value="81" >LOTUS/蓮花</option>
+                                                                            <option value="27" >Luxgen/納智捷</option>
+                                                                            <option value="15" >Maserati/瑪莎拉蒂</option>
+                                                                            <option value="21" >Mazda/馬自達</option>
+                                                                            <option value="5" >Mercedes-Benz/賓士</option>
+                                                                            <option value="55" >MG/名爵</option>
+                                                                            <option value="8" >Mini/迷你</option>
+                                                                            <option value="24" >Mitsubishi/三菱</option>
+                                                                            <option value="23" >Nissan/日產</option>
+                                                                            <option value="35" >Opel/歐普</option>
+                                                                            <option value="10" >Peugeot/寶獅</option>
+                                                                            <option value="12" >Porsche/保時捷</option>
+                                                                            <option value="17" >Rolls-Royce/勞斯萊斯</option>
+                                                                            <option value="36" >Saab/紳寶</option>
+                                                                            <option value="3" >Skoda/斯克達</option>
+                                                                            <option value="11" >Smart/司麥特</option>
+                                                                            <option value="29" >Subaru/速霸陸</option>
+                                                                            <option value="26" >Suzuki/鈴木</option>
+                                                                            <option value="54" >Tesla/特斯拉</option>
+                                                                            <option value="19" >Toyota/豐田</option>
+                                                                            <option value="2" >Volkswagen/福斯</option>
+                                                                            <option value="7" >Volvo/富豪</option>
+                                                                    </select>
+                            </span>
+                            <span class="column">
+                                <select name="Class4" id="Class4" class="form-control">
+                                    <option value="">車種不限</option>
+                                                                    </select>
+                            </span>
+                        </div>
+                        <!--form-group-->
+                        <div class="form-group clearfix">
+                            <span class="column">
+                                <select name="Class2" id="Class2" class="form-control">
+                                    <option value="">車型不限</option>
+                                                                    </select>
+                            </span>
+                            <span class="column">
+                                <select name="Store" id="Store" class="form-control">
+                                    <option value="">地區不限</option>
+                                                                            <option value="北投店" >北投店</option>
+                                                                            <option value="濱江店" >濱江店</option>
+                                                                            <option value="桃園店" >桃園店</option>
+                                                                            <option value="新竹店" >新竹店</option>
+                                                                            <option value="台中環中店" >台中環中店</option>
+                                                                            <option value="台中朝馬店" >台中朝馬店</option>
+                                                                            <option value="高雄店" >高雄店</option>
+                                                                            <option value="南港店" >南港店</option>
+                                                                    </select>
+                            </span>
+                        </div>
+                        <div class="form-group clearfix">
+                            <span class="column" style="width:100%;margin-right:0;">
+                                <input type="text" name="Keywords" id="Keywords" class="form-control" value="" placeholder="請輸入關鍵字" />
+                            </span>
+                        </div>
+                        <span class="searchWrap">
+                            <input type="submit" name="button" id="button" class="btn btn-primary" value="搜尋" />
+                        </span>
+                    </form>
+                </div>
+            </div>
+
+        </div>
+
+    
+</div>
+<!--banner--><h1 class="major-title seo-h1" style="color:#333;font-size:24px;line-height:1.5;margin:0;padding:22px 15px 0;">杰運汽車｜SAVE認證中古車買賣與收購</h1><section class="wrapper index-focus">
+    <div class="container">
+        <ul class="img-txt-list">
+                        <li>
+                <div class="col-md-6 col-lg-4 wrap"> <a href="http://www.autostar.com.tw/p2_sale_2.php"><img src="../Upload/banner/banner_201907101849091.jpg" class="img-responsive"></a> </div>
+                <div class="col-md-6 col-lg-8 wrap">
+                    <h3 class="title"><a href="http://www.autostar.com.tw/p2_sale_2.php">免費到府估價</a></h3>
+                    <div class="small">免費的車體結構認證，詳細記錄車況好壞，給您車輛收購價最好的參考，真正的一手車認證，真實的保養記錄、審核上傳，讓消費者因為您對愛車的細心呵護，換來買方的信任及感謝</div>
+                </div>
+            </li>
+                        <li>
+                <div class="col-md-6 col-lg-4 wrap"> <a href="http://www.autostar.com.tw/p8_assessment.php"><img src="../Upload/banner/banner_201907101848441.jpg" class="img-responsive"></a> </div>
+                <div class="col-md-6 col-lg-8 wrap">
+                    <h3 class="title"><a href="http://www.autostar.com.tw/p8_assessment.php">線上估價 點三下 馬上告訴您愛車收購價</a></h3>
+                    <div class="small">整合現在台灣市場8大進口品牌8大國產品牌16個品牌163種車型，自2005-2016的所有收購價格參考，點選年份，顏色，里程，精準的出現收購價格，給您買車賣車最好的參考。</div>
+                </div>
+            </li>
+                    </ul>
+    </div>
+</section>
+<!--精選國產車start-------------------------------------------------------------------------->
+
+
+<!-- 搜尋表單（獨立 section 隔離 CSS） -->
+<section class="wrapper" style="background:#fff; padding:30px 0; border-top:1px solid #f0f0f0;" id="indexSearchForm">
+    <div class="container">
+        <div style="background:#f8f9fa; padding:25px; border-radius:6px; border:1px solid #e0e0e0;">
+            <h3 style="text-align:center; margin:0 0 20px 0; color:#007a3d; font-size:20px;">🔍 搜尋找車</h3>
+            <form name="indexSearchForm" method="get" action="p1_buy.php">
+                                <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:10px;">
+                    <span style="flex:1; min-width:160px;">
+                        <select name="Class1" id="idxClass1" class="form-control" onchange="reloadIdxClass4(this.value)">
+                            <option value="">廠牌不限</option>
+                                                            <option value="38" >Alfa Romeo/愛快羅密歐</option>
+                                                            <option value="78" >ASTONMARTIN/奧斯頓馬丁</option>
+                                                            <option value="1" >Audi/奧迪</option>
+                                                            <option value="16" >Bentley/賓利</option>
+                                                            <option value="4" >Bmw/寶馬</option>
+                                                            <option value="32" >Citroen/雪鐵龍</option>
+                                                            <option value="33" >Daihatsu/大發</option>
+                                                            <option value="13" >Ferrari/法拉利</option>
+                                                            <option value="22" >Ford/福特</option>
+                                                            <option value="816" >FOXTRON/鴻華先進</option>
+                                                            <option value="20" >Honda/本田</option>
+                                                            <option value="25" >Hyundai/現代</option>
+                                                            <option value="9" >Infiniti/英菲尼迪</option>
+                                                            <option value="34" >Jaguar/捷豹</option>
+                                                            <option value="28" >Kia/起亞</option>
+                                                            <option value="14" >Lamborghini/ 藍寶堅尼</option>
+                                                            <option value="52" >Land Rover/荒原路華</option>
+                                                            <option value="6" >Lexus/凌志</option>
+                                                            <option value="81" >LOTUS/蓮花</option>
+                                                            <option value="27" >Luxgen/納智捷</option>
+                                                            <option value="15" >Maserati/瑪莎拉蒂</option>
+                                                            <option value="21" >Mazda/馬自達</option>
+                                                            <option value="5" >Mercedes-Benz/賓士</option>
+                                                            <option value="55" >MG/名爵</option>
+                                                            <option value="8" >Mini/迷你</option>
+                                                            <option value="24" >Mitsubishi/三菱</option>
+                                                            <option value="23" >Nissan/日產</option>
+                                                            <option value="35" >Opel/歐普</option>
+                                                            <option value="10" >Peugeot/寶獅</option>
+                                                            <option value="12" >Porsche/保時捷</option>
+                                                            <option value="17" >Rolls-Royce/勞斯萊斯</option>
+                                                            <option value="36" >Saab/紳寶</option>
+                                                            <option value="3" >Skoda/斯克達</option>
+                                                            <option value="11" >Smart/司麥特</option>
+                                                            <option value="29" >Subaru/速霸陸</option>
+                                                            <option value="26" >Suzuki/鈴木</option>
+                                                            <option value="54" >Tesla/特斯拉</option>
+                                                            <option value="19" >Toyota/豐田</option>
+                                                            <option value="2" >Volkswagen/福斯</option>
+                                                            <option value="7" >Volvo/富豪</option>
+                                                    </select>
+                    </span>
+                    <span style="flex:1; min-width:160px;">
+                        <select name="Class4" id="idxClass4" class="form-control" onchange="reloadIdxClass2(this.value)">
+                            <option value="">車種不限</option>
+                                                    </select>
+                    </span>
+                    <span style="flex:1; min-width:160px;">
+                        <select name="Class2" id="idxClass2" class="form-control">
+                            <option value="">車型不限</option>
+                                                    </select>
+                    </span>
+                    <span style="flex:1; min-width:160px;">
+                        <select name="Store" id="idxStore" class="form-control">
+                            <option value="">地區不限</option>
+                                                            <option value="北投店">北投店</option>
+                                                            <option value="濱江店">濱江店</option>
+                                                            <option value="桃園店">桃園店</option>
+                                                            <option value="新竹店">新竹店</option>
+                                                            <option value="台中環中店">台中環中店</option>
+                                                            <option value="台中朝馬店">台中朝馬店</option>
+                                                            <option value="高雄店">高雄店</option>
+                                                            <option value="南港店">南港店</option>
+                                                    </select>
+                    </span>
+                </div>
+                <div style="display:flex; gap:10px; align-items:center;">
+                    <span style="flex:1;">
+                        <input type="text" name="Keywords" class="form-control" placeholder="請輸入標題關鍵字" />
+                    </span>
+                    <span>
+                        <input type="submit" class="btn btn-primary" value="搜尋找車" style="padding:8px 35px; background:#007a3d; border-color:#007a3d;" />
+                    </span>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+<script>
+function reloadIdxClass4(class1Pkey) {
+    location.href = '/index.php?idxClass1=' + class1Pkey + '#indexSearchForm';
+}
+function reloadIdxClass2(class4Pkey) {
+    var c1 = document.getElementById('idxClass1').value;
+    location.href = '/index.php?idxClass1=' + c1 + '&idxClass4=' + class4Pkey + '#indexSearchForm';
+}
+</script>
+
+<section class="index-grid wow fadeInUp">
+    <div class="container">
+        <header class="index-title">精選車</header>
+        <div class="row">        <div class="col-xs-6 col-sm-4 col-lg-3 item"> <a href="p1_buy_detail.php?detail_PKey=49031" class="fadeout"><img src="Upload/publish/20261224/s_publish_202612242201474.jpg"></a>
+            <h3>Volvo/富豪 XC40<br>
+                2022年<strong class="red"><i class="fa fa-dollar"></i>79.99萬</strong></h3>
+        </div>
+                <div class="col-xs-6 col-sm-4 col-lg-3 item"> <a href="p1_buy_detail.php?detail_PKey=49030" class="fadeout"><img src="Upload/publish/20261224/s_publish_202612242149194.jpg"></a>
+            <h3>Honda/本田 HR-V<br>
+                2024年<strong class="red"><i class="fa fa-dollar"></i>67.99萬</strong></h3>
+        </div>
+                <div class="col-xs-6 col-sm-4 col-lg-3 item"> <a href="p1_buy_detail.php?detail_PKey=49029" class="fadeout"><img src="Upload/publish/20261224/s_publish_202612242010304.jpg"></a>
+            <h3>Volkswagen/福斯 PASSAT<br>
+                2015年<strong class="red"><i class="fa fa-dollar"></i>19.99萬</strong></h3>
+        </div>
+                <div class="col-xs-6 col-sm-4 col-lg-3 item"> <a href="p1_buy_detail.php?detail_PKey=49028" class="fadeout"><img src="Upload/publish/20261224/s_publish_202612241950434.jpg"></a>
+            <h3>Ford/福特 KUGA<br>
+                2022年<strong class="red"><i class="fa fa-dollar"></i>55.99萬</strong></h3>
+        </div>
+        </div><div class="row">        <div class="col-xs-6 col-sm-4 col-lg-3 item"> <a href="p1_buy_detail.php?detail_PKey=49026" class="fadeout"><img src="Upload/publish/20261224/s_publish_202612241904584.jpg"></a>
+            <h3>Nissan/日產 KICKS<br>
+                2021年<strong class="red"><i class="fa fa-dollar"></i>34.99萬</strong></h3>
+        </div>
+                <div class="col-xs-6 col-sm-4 col-lg-3 item"> <a href="p1_buy_detail.php?detail_PKey=49025" class="fadeout"><img src="Upload/publish/20261224/s_publish_202612241805404.JPG"></a>
+            <h3>Audi/奧迪 A6<br>
+                2015年<strong class="red"><i class="fa fa-dollar"></i>38.99萬</strong></h3>
+        </div>
+                <div class="col-xs-6 col-sm-4 col-lg-3 item"> <a href="p1_buy_detail.php?detail_PKey=49024" class="fadeout"><img src="Upload/publish/20261224/s_publish_202612241637524.jpg"></a>
+            <h3>Mercedes-Benz/賓士 A-CLASS 五門<br>
+                2017年<strong class="red"><i class="fa fa-dollar"></i>59.99萬</strong></h3>
+        </div>
+                <div class="col-xs-6 col-sm-4 col-lg-3 item"> <a href="p1_buy_detail.php?detail_PKey=49023" class="fadeout"><img src="Upload/publish/20261224/s_publish_202612241618344.JPG"></a>
+            <h3>Nissan/日產 LIVINA<br>
+                2014年<strong class="red"><i class="fa fa-dollar"></i>15.99萬</strong></h3>
+        </div>
+        </div><div class="row">        <div class="col-xs-6 col-sm-4 col-lg-3 item"> <a href="p1_buy_detail.php?detail_PKey=49021" class="fadeout"><img src="Upload/publish/20261224/s_publish_202612241425314.jpg"></a>
+            <h3>Mitsubishi/三菱 ZINGER<br>
+                2019年<strong class="red"><i class="fa fa-dollar"></i>19.99萬</strong></h3>
+        </div>
+                <div class="col-xs-6 col-sm-4 col-lg-3 item"> <a href="p1_buy_detail.php?detail_PKey=49019" class="fadeout"><img src="Upload/publish/20261224/s_publish_202612241346154.jpg"></a>
+            <h3>Ford/福特 RANGER<br>
+                2020年<strong class="red"><i class="fa fa-dollar"></i>59.99萬</strong></h3>
+        </div>
+                <div class="col-xs-6 col-sm-4 col-lg-3 item"> <a href="p1_buy_detail.php?detail_PKey=49018" class="fadeout"><img src="Upload/publish/20261224/s_publish_202612241314104.jpg"></a>
+            <h3>Toyota/豐田 COROLLA CROSS<br>
+                2026年<strong class="red"><i class="fa fa-dollar"></i>71.99萬</strong></h3>
+        </div>
+                <div class="col-xs-6 col-sm-4 col-lg-3 item"> <a href="p1_buy_detail.php?detail_PKey=49016" class="fadeout"><img src="Upload/publish/20261223/s_publish_202612231958144.JPG"></a>
+            <h3>Honda/本田 CR-V<br>
+                2018年<strong class="red"><i class="fa fa-dollar"></i>50.99萬</strong></h3>
+        </div>
+        </div><div class="row">        <div class="col-xs-6 col-sm-4 col-lg-3 item"> <a href="p1_buy_detail.php?detail_PKey=49015" class="fadeout"><img src="Upload/publish/20261223/s_publish_202612231909004.jpg"></a>
+            <h3>Bmw/寶馬 3SERIES GT<br>
+                2016年<strong class="red"><i class="fa fa-dollar"></i>34.99萬</strong></h3>
+        </div>
+                <div class="col-xs-6 col-sm-4 col-lg-3 item"> <a href="p1_buy_detail.php?detail_PKey=49014" class="fadeout"><img src="Upload/publish/20261223/s_publish_202612231621394.jpg"></a>
+            <h3>Bmw/寶馬 3SERIES<br>
+                2015年<strong class="red"><i class="fa fa-dollar"></i>24.99萬</strong></h3>
+        </div>
+                <div class="col-xs-6 col-sm-4 col-lg-3 item"> <a href="p1_buy_detail.php?detail_PKey=49013" class="fadeout"><img src="images/0.png"></a>
+            <h3>Lexus/凌志 CT<br>
+                2018年<strong class="red"><i class="fa fa-dollar"></i>52.00萬</strong></h3>
+        </div>
+                <div class="col-xs-6 col-sm-4 col-lg-3 item"> <a href="p1_buy_detail.php?detail_PKey=49012" class="fadeout"><img src="Upload/publish/20261223/s_publish_202612231329194.jpg"></a>
+            <h3>Mercedes-Benz/賓士 C-CLASS<br>
+                2010年<strong class="red"><i class="fa fa-dollar"></i>13.99萬</strong></h3>
+        </div>
+        </div><div class="row">        <div class="col-xs-6 col-sm-4 col-lg-3 item"> <a href="p1_buy_detail.php?detail_PKey=49011" class="fadeout"><img src="Upload/publish/20261223/s_publish_202612231303424.jpg"></a>
+            <h3>Mazda/馬自達 CX-5<br>
+                2026年<strong class="red"><i class="fa fa-dollar"></i>92.99萬</strong></h3>
+        </div>
+                <div class="col-xs-6 col-sm-4 col-lg-3 item"> <a href="p1_buy_detail.php?detail_PKey=49010" class="fadeout"><img src="Upload/publish/20261222/s_publish_202612221911534.JPG"></a>
+            <h3>Honda/本田 CR-V<br>
+                2018年<strong class="red"><i class="fa fa-dollar"></i>46.99萬</strong></h3>
+        </div>
+                <div class="col-xs-6 col-sm-4 col-lg-3 item"> <a href="p1_buy_detail.php?detail_PKey=49009" class="fadeout"><img src="Upload/publish/20261222/s_publish_202612221840474.jpg"></a>
+            <h3>Bmw/寶馬 3SERIES TOURING<br>
+                2023年<strong class="red"><i class="fa fa-dollar"></i>179.99萬</strong></h3>
+        </div>
+                <div class="col-xs-6 col-sm-4 col-lg-3 item"> <a href="p1_buy_detail.php?detail_PKey=49008" class="fadeout"><img src="Upload/publish/20261222/s_publish_202612221811254.JPG"></a>
+            <h3>Lexus/凌志 NX<br>
+                2016年<strong class="red"><i class="fa fa-dollar"></i>59.99萬</strong></h3>
+        </div>
+        </div>        	<div class="page_04">
+				 									   				  <a href="#" class="on">1</a>
+			   					 									   <a href="javascript:GotoPageA(2,document.SearchF);">
+				  2			   </a>
+					 									   <a href="javascript:GotoPageA(3,document.SearchF);">
+				  3			   </a>
+					 									   <a href="javascript:GotoPageA(4,document.SearchF);">
+				  4			   </a>
+					 									   <a href="javascript:GotoPageA(5,document.SearchF);">
+				  5			   </a>
+					 									   <a href="javascript:GotoPageA(6,document.SearchF);">
+				  6			   </a>
+					 									   <a href="javascript:GotoPageA(7,document.SearchF);">
+				  7			   </a>
+					 									   <a href="javascript:GotoPageA(8,document.SearchF);">
+				  8			   </a>
+					 									   <a href="javascript:GotoPageA(9,document.SearchF);">
+				  9			   </a>
+					 									   <a href="javascript:GotoPageA(10,document.SearchF);">
+				  10			   </a>
+					 					<a href="javascript:GotoPageA(2,document.SearchF);" class="next"><i class="fa fa-angle-double-right" aria-hidden="true"></i></a>
+			
+       <span>共 70 頁</span>
+	</div>    </div>
+</section>
+<!--精選進口車start-------------------------------------------------------------------------->
+<form id="SearchF" name="SearchF" method="post" action="">
+	<input name="Page" type="hidden" id="Page" value="" />
+	<input name="PageA" type="hidden" id="PageA" value="1" />
+	<input name="PageB" type="hidden" id="PageB" value="1" />
+	<input name="Keyword" type="hidden" id="Keyword" value="" />
+	<input name="Keywords" type="hidden" id="Keywords" value="" />
+	<input name="Class1" type="hidden" id="Class1" value="" />
+	<input name="Class2" type="hidden" id="Class2" value="" />
+	<input name="Class4" type="hidden" id="Class4" value="" />
+	<input name="Car_Type" type="hidden" id="Car_Type" value="" />
+	<input name="strCountry" type="hidden" id="strCountry" value="" />
+	<input name="StartDate" type="hidden" id="StartDate" value="" />
+	<input name="EndDate" type="hidden" id="EndDate" value="" />
+	<input name="intYear" type="hidden" value="" />
+	<input name="Price" type="hidden" id="Price" value="&lt;i class=&quot;fa fa-dollar&quot;&gt;&lt;/i&gt;59.99萬" />
+	<input name="PriceFlag" type="hidden" id="PriceFlag" value="" />
+	<input name="Milage_Check" type="hidden" id="Milage_Check" value="" />
+	<input name="CheckPaper" type="hidden" id="CheckPaper" value="" />
+	<input name="Record" type="hidden" id="Record" value="" />
+	<input name="CarNumber" type="hidden" id="CarNumber" value="" />
+	<input name="Send" type="hidden" value="OK" />
+    <input type="hidden" name="area" id="area">
+</form>
+<section class="wrapper footer-banner">
+    <div class="container">
+        
+        <div class="row">
+            <div class="col-xs-12">
+                <div class="ftInfoBox">
+                    <h3 class="text-center"><strong style="font-size:1.5em;">杰運汽車</strong></h3>
+                    <p class="ftInfoBox__item"><span class="txt">杰運汽車股份有限公司是一家專門經營中古車買賣的企業，在全台設有多個據點，提供中古車收購、維修、短期租賃、融資租賃等多元服務。該公司以專業、誠信和透明為核心價值，並已建立起良好的線上知名度，吸引了眾多求職者與客戶。</span></p>
+                    <p class="ftInfoBox__item"><span class="tit">產業類別</span><span class="txt">汽機車及其零配件用品／批發業。主要業務：中古車買賣、汽車維修、汽車短期租賃、融資租賃服務。</span></p>
+                    <p class="ftInfoBox__item"><span class="tit">特色</span><span class="txt">為全台最大最專業且經過SAVE認證的中古車企業。擁有超過500台的庫存車輛。在網路有廣泛的影響力，例如YouTube頻道訂閱數達45.5萬。重視誠信、專業、熱忱與透明的服務。員工人數約90人。</span></p>
+                </div>
+            </div>
+            <!-- <div class="col-xs-12"><h3 class="text-center">如需進一步諮詢請聯絡我們</h3><br /></div> -->
+                        <div class="col-xs-12">
+                <div class="info">
+
+                    <p>地址：台北市北投區大度路一段21號</p>
+                    <!--<p>電話：<a href="tel:02-2823-7869">02-2823-7869</a></p>
+                    <p>傳真：<a href="tel:02-2823-5668">02-2823-5668</a></p>-->
+                    <p>總機電話：<a href="tel:(02)2823-0139">(02)2823-0139</a></p>
+                    <p>營業時間：10:00-20:00</p>
+                    <p>LINE客服：@autostar</p>
+                </div>
+            </div>
+            <div class="col-xs-12">
+                <ul class="list clearfix circle circle--7">
+                    <li><a href="p14_article.php"><i class="fa fa-newspaper-o"></i>汽車專欄</a></li>
+                    <li><a href="https://autostarschool.com.tw/" target="_blank" rel="noopener noreferrer"><i class="fa fa-graduation-cap"></i>杰運汽車學校</a></li>
+                    <li><a href="https://shopee.tw/autostar0701" target="_blank" rel="noopener noreferrer"><i class="fa fa-shopping-bag"></i>杰運汽車百貨</a></li>
+                    <li><a href="https://lin.ee/5gh5JYL" target="_blank" rel="noopener"><i class="fa fa-envelope"></i>聯絡我們</a></li>                    <li><a href="https://www.facebook.com/jwincar/" target="_blank"><i class="fa fa-thumbs-up"></i>FACEBOOK</a></li>
+                    <li class="line"><a href="https://lin.ee/5gh5JYL" target="_blank"><img src="images/footer/line.png" />@autostar</a></li>
+                    <li><a href="tel:0800-899-990"><i class="fa fa-phone"></i>0800-899-990</a></li>
+                </ul>
+            </div>
+        </div>
+        
+    </div>
+</section>
+
+<style>
+/* 2026-09-29 頁尾圓形按鈕 7 個一列（寫在這裡不動 style.css，避免瀏覽器快取舊樣式時版面錯亂） */
+.footer-banner .circle--7 { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px 8px; padding: 1.5em 0 0; margin: 0; list-style: none; }
+.footer-banner .circle--7::before, .footer-banner .circle--7::after { display: none; }
+.footer-banner .circle--7 li { float: none; width: auto; margin: 0; }
+.footer-banner .circle--7 li a { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 140px; height: 140px; padding: 0 8px; font-size: 16px; line-height: 1.3; text-decoration: none; }
+.footer-banner .circle--7 li .fa, .footer-banner .circle--7 li:first-child .fa { font-size: 42px; line-height: 48px; }
+.footer-banner .circle--7 li.line img { height: 42px; margin: 0 auto 6px; }
+@media (max-width: 1199px) {
+    .footer-banner .circle--7 li a { width: 118px; height: 118px; font-size: 14px; }
+    .footer-banner .circle--7 li .fa, .footer-banner .circle--7 li:first-child .fa { font-size: 34px; line-height: 40px; }
+    .footer-banner .circle--7 li.line img { height: 34px; }
+}
+@media (max-width: 991px) {
+    .footer-banner .circle--7 li a { width: 96px; height: 96px; font-size: 12px; padding: 0 4px; }
+    .footer-banner .circle--7 li .fa, .footer-banner .circle--7 li:first-child .fa { font-size: 26px; line-height: 32px; }
+    .footer-banner .circle--7 li.line img { height: 26px; margin-bottom: 4px; }
+}
+@media (max-width: 767px) {
+    /* 手機一列三個，置中 */
+    .footer-banner .circle--7 { justify-content: center; gap: 14px 4%; }
+    .footer-banner .circle--7 li { width: 30%; display: flex; justify-content: center; }
+    .footer-banner .circle--7 li a { width: 100px; height: 100px; font-size: 13px; }
+}
+@media (max-width: 359px) {
+    .footer-banner .circle--7 li a { width: 88px; height: 88px; font-size: 12px; }
+}
+/* 灰色區三欄連結關閉後不留空白帶，版權列直接接在背景圖區塊下面 */
+.footer.wrapper { padding-top: 0; }
+</style>
+<!-- 會員登入彈窗（2026-11-02 起租車／維修共用） -->
+<div id="rentalLoginModal" class="modal fade" tabindex="-1" role="dialog">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+                <h4 class="modal-title">會員登入</h4>
+            </div>
+            <div class="modal-body">
+                <form id="rentalLoginForm" method="post" action="rental_login_process.php">
+                    <div class="form-group">
+                        <label for="rental_account">Email</label>
+                        <input type="text" class="form-control" id="rental_account" name="account" required placeholder="請輸入註冊時的 Email">
+                    </div>
+                    <div class="form-group">
+                        <label for="rental_password">密碼</label>
+                        <input type="password" class="form-control" id="rental_password" name="password" required placeholder="請輸入密碼">
+                    </div>
+                    <div class="form-group">
+                        <div class="checkbox">
+                            <label>
+                                <input type="checkbox" name="remember_me" value="1"> 記住我
+                            </label>
+                        </div>
+                    </div>
+                    <div id="loginMessage" class="alert" style="display:none;"></div>
+                    <button type="submit" class="btn btn-primary btn-block">登入</button>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <div class="text-center">
+                    <a href="javascript:void(0);" onclick="openRentalRegisterModal()">註冊新帳號</a> |
+                    <a href="javascript:void(0);" onclick="openRentalForgotModal()">忘記密碼</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 租車會員註冊彈窗 - 步驟 1：選擇方案 -->
+<div id="rentalRegisterModal" class="modal fade" tabindex="-1" role="dialog">
+    <div class="modal-dialog modal-dialog-centered modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+                <h4 class="modal-title">
+                    <span class="reg-title-text">租車會員註冊</span>
+                    <span class="step-indicator">步驟 1/2:選擇會員方案</span>
+                </h4>
+            </div>
+            <div class="modal-body">
+                <!-- 步驟進度條 -->
+                <div class="progress-steps">
+                    <div class="step active">
+                        <div class="step-number">1</div>
+                        <div class="step-label">選擇方案</div>
+                    </div>
+                    <div class="step-line"></div>
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <div class="step-label">填寫資料</div>
+                    </div>
+                </div>
+
+                <h5 style="text-align: center; margin: 30px 0 20px;">請選擇適合您的會員方案</h5>
+
+                <!-- 會員方案選擇（2026-09-16 起由 MembershipPlan 產生，加方案不用改這裡） -->
+                <div class="membership-plans">
+                    <div class="row">
+                                                <div class="col-md-4 col-sm-6">
+                            <div class="plan-card" data-plan="trial" onclick="selectPlan('trial')">
+                                <div class="plan-header">
+                                    <h5>體驗會員</h5>
+                                    <div class="plan-price">
+                                                                                <span class="price">$899</span>
+                                        <span class="period">/次</span>
+                                    </div>
+                                                                    </div>
+                                <ul class="plan-features">
+                                    <li>✓ 一個月內可租車1天</li>
+                                    <li>✓ 平均 $899/天</li>
+                                                                    </ul>
+                                <div class="plan-check">
+                                    <i class="glyphicon glyphicon-ok"></i>
+                                </div>
+                            </div>
+                        </div>
+                                                <div class="col-md-4 col-sm-6">
+                            <div class="plan-card" data-plan="standard" onclick="selectPlan('standard')">
+                                <div class="plan-header">
+                                    <h5>標準會員</h5>
+                                    <div class="plan-price">
+                                                                                <span class="price">$3,999</span>
+                                        <span class="period">/月</span>
+                                    </div>
+                                                                    </div>
+                                <ul class="plan-features">
+                                    <li>✓ 一個月內可租車5天</li>
+                                    <li>✓ 平均 $799/天</li>
+                                                                    </ul>
+                                <div class="plan-check">
+                                    <i class="glyphicon glyphicon-ok"></i>
+                                </div>
+                            </div>
+                        </div>
+                                                <div class="col-md-4 col-sm-6">
+                            <div class="plan-card" data-plan="advanced" onclick="selectPlan('advanced')">
+                                <div class="plan-header">
+                                    <h5>進階會員</h5>
+                                    <div class="plan-price">
+                                                                                <span class="price">$4,999</span>
+                                        <span class="period">/月</span>
+                                    </div>
+                                                                    </div>
+                                <ul class="plan-features">
+                                    <li>✓ 一個月內可租車7天</li>
+                                    <li>✓ 平均 $714/天</li>
+                                                                    </ul>
+                                <div class="plan-check">
+                                    <i class="glyphicon glyphicon-ok"></i>
+                                </div>
+                            </div>
+                        </div>
+                                                <div class="col-md-4 col-sm-6">
+                            <div class="plan-card" data-plan="luxury" onclick="selectPlan('luxury')">
+                                <div class="plan-header">
+                                    <h5>豪華會員</h5>
+                                    <div class="plan-price">
+                                                                                <span class="price">$6,999</span>
+                                        <span class="period">/月</span>
+                                    </div>
+                                                                    </div>
+                                <ul class="plan-features">
+                                    <li>✓ 一個月內可租車10天</li>
+                                    <li>✓ 平均 $700/天</li>
+                                                                    </ul>
+                                <div class="plan-check">
+                                    <i class="glyphicon glyphicon-ok"></i>
+                                </div>
+                            </div>
+                        </div>
+                                                <div class="col-md-4 col-sm-6">
+                            <div class="plan-card popular" data-plan="flagship" onclick="selectPlan('flagship')">
+                                <div class="plan-header">
+                                    <h5>旗艦會員</h5>
+                                    <div class="plan-price">
+                                                                                <span class="price">$9,999</span>
+                                        <span class="period">/月</span>
+                                    </div>
+                                                                    </div>
+                                <ul class="plan-features">
+                                    <li>✓ 一個月內可租車20天</li>
+                                    <li>✓ 平均 $500/天</li>
+                                                                    </ul>
+                                <div class="plan-check">
+                                    <i class="glyphicon glyphicon-ok"></i>
+                                </div>
+                            </div>
+                        </div>
+                                                <div class="col-md-4 col-sm-6">
+                            <div class="plan-card" data-plan="premium" onclick="selectPlan('premium')">
+                                <div class="plan-header">
+                                    <h5>尊榮會員</h5>
+                                    <div class="plan-price">
+                                                                                <span class="price">$12,999</span>
+                                        <span class="period">/月</span>
+                                    </div>
+                                                                    </div>
+                                <ul class="plan-features">
+                                    <li>✓ 一個月內可租車30天</li>
+                                    <li>✓ 平均 $433/天</li>
+                                                                    </ul>
+                                <div class="plan-check">
+                                    <i class="glyphicon glyphicon-ok"></i>
+                                </div>
+                            </div>
+                        </div>
+                                                <div class="col-md-4 col-sm-6">
+                            <div class="plan-card" data-plan="quarter" onclick="selectPlan('quarter')">
+                                <div class="plan-header">
+                                    <h5>季繳會員</h5>
+                                    <div class="plan-price">
+                                                                                <span class="price">$11,999</span>
+                                        <span class="period">/月</span>
+                                    </div>
+                                                                        <div class="plan-total" style="font-size: 13px; color: #888; margin-top: 4px;">季繳 $35,997 一次付清</div>
+                                                                    </div>
+                                <ul class="plan-features">
+                                    <li>✓ 3 個月內可租車92天</li>
+                                    <li>✓ 平均 $391/天</li>
+                                    <li>✓ 可分 3 期</li>                                </ul>
+                                <div class="plan-check">
+                                    <i class="glyphicon glyphicon-ok"></i>
+                                </div>
+                            </div>
+                        </div>
+                                                <div class="col-md-4 col-sm-6">
+                            <div class="plan-card" data-plan="halfyear" onclick="selectPlan('halfyear')">
+                                <div class="plan-header">
+                                    <h5>半年繳會員</h5>
+                                    <div class="plan-price">
+                                                                                <span class="price">$10,999</span>
+                                        <span class="period">/月</span>
+                                    </div>
+                                                                        <div class="plan-total" style="font-size: 13px; color: #888; margin-top: 4px;">半年繳 $65,994 一次付清</div>
+                                                                    </div>
+                                <ul class="plan-features">
+                                    <li>✓ 6 個月內可租車182天</li>
+                                    <li>✓ 平均 $363/天</li>
+                                    <li>✓ 可分 6 期</li>                                </ul>
+                                <div class="plan-check">
+                                    <i class="glyphicon glyphicon-ok"></i>
+                                </div>
+                            </div>
+                        </div>
+                                                <div class="col-md-4 col-sm-6">
+                            <div class="plan-card" data-plan="year" onclick="selectPlan('year')">
+                                <div class="plan-header">
+                                    <h5>年繳會員</h5>
+                                    <div class="plan-price">
+                                                                                <span class="price">$9,999</span>
+                                        <span class="period">/月</span>
+                                    </div>
+                                                                        <div class="plan-total" style="font-size: 13px; color: #888; margin-top: 4px;">年繳 $119,988 一次付清</div>
+                                                                    </div>
+                                <ul class="plan-features">
+                                    <li>✓ 1 年內可租車365天</li>
+                                    <li>✓ 平均 $329/天</li>
+                                    <li>✓ 可分 12 期</li>                                </ul>
+                                <div class="plan-check">
+                                    <i class="glyphicon glyphicon-ok"></i>
+                                </div>
+                            </div>
+                        </div>
+                                            </div>
+                </div>
+
+                <div id="planMessage" class="alert alert-warning" style="display:none; margin-top: 20px;">
+                    請選擇一個會員方案
+                </div>
+
+                <button type="button" class="btn btn-primary btn-block btn-lg" onclick="goToStep2()" style="margin-top: 20px;">
+                    下一步:填寫資料
+                </button>
+            </div>
+            <div class="modal-footer">
+                <div class="text-center">
+                    已有帳號?<a href="javascript:void(0);" onclick="backToLogin()">返回登入</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 租車會員註冊彈窗 - 步驟 2:填寫資料 -->
+<div id="rentalRegisterModal2" class="modal fade" tabindex="-1" role="dialog">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+                <h4 class="modal-title">
+                    <span class="reg-title-text">租車會員註冊</span>
+                    <span class="step-indicator">步驟 2/2:填寫會員資料</span>
+                </h4>
+            </div>
+            <div class="modal-body">
+                <!-- 步驟進度條 -->
+                <div class="progress-steps">
+                    <div class="step completed">
+                        <div class="step-number"></div>
+                        <div class="step-label">選擇方案</div>
+                    </div>
+                    <div class="step-line completed"></div>
+                    <div class="step active">
+                        <div class="step-number">2</div>
+                        <div class="step-label">填寫資料</div>
+                    </div>
+                </div>
+
+                <!-- 已選方案顯示 -->
+                <div class="selected-plan-summary">
+                    <div class="summary-header">
+                        您選擇的方案
+                    </div>
+                    <div class="summary-content">
+                        <span id="selectedPlanName" class="plan-name">體驗會員</span>
+                        <span id="selectedPlanPrice" class="plan-price">$899/次</span>
+                    </div>
+                    <a href="javascript:void(0);" onclick="backToStep1()" class="change-plan">
+                        更換方案
+                    </a>
+                </div>
+
+                <!-- 註冊表單 -->
+                <form id="rentalRegisterForm" method="post" action="rental_register_process.php">
+                    <input type="hidden" name="membership_plan" id="hidden_membership_plan" value="">
+                    <input type="hidden" name="upgrade_rental" id="hidden_upgrade_rental" value="">
+                                        <div id="regUpgradeNote" class="alert alert-info" style="display:none; font-size:13px;">
+                        您已經是杰運會員，帳號、密碼、姓名、手機都沿用現有資料；開通租車會員只需補身分證字號、駕照與簽名，並選擇方案付款。
+                    </div>
+                    <div id="regBasicFields">
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <label for="reg_account">帳號 *</label>
+                                <div class="input-with-feedback">
+                                    <input type="text" class="form-control" id="reg_account" name="account" required minlength="4">
+                                    <span class="feedback-icon"></span>
+                                </div>
+                                <small class="help-block">至少 4 個字元</small>
+                                <div id="accountFeedback" class="feedback-message"></div>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <label for="reg_email">Email *</label>
+                                <div class="input-with-feedback">
+                                    <input type="email" class="form-control" id="reg_email" name="email" required>
+                                    <span class="feedback-icon"></span>
+                                </div>
+                                <div id="emailFeedback" class="feedback-message"></div>
+                            </div>
+                        </div>
+                    </div>
+                                        <div class="row">
+                        <div class="col-xs-6">
+                            <div class="form-group" style="margin-bottom:0;">
+                                <label for="reg_email_code">Email 驗證碼 *</label>
+                                <input type="text" class="form-control" id="reg_email_code" name="email_code" maxlength="6" inputmode="numeric" autocomplete="one-time-code" placeholder="6 位數驗證碼" required>
+                            </div>
+                        </div>
+                        <div class="col-xs-6">
+                            <div class="form-group" style="margin-bottom:0;">
+                                <label style="display:block;">&nbsp;</label>
+                                <button type="button" class="btn btn-default btn-block" style="height:34px; padding-top:0; padding-bottom:0;" id="reg_send_code" onclick="jwSendEmailCode('#reg_email', '#reg_send_code', '#reg_code_msg')">寄送驗證碼</button>
+                            </div>
+                        </div>
+                        <div class="col-xs-12">
+                            <div class="form-group"><small id="reg_code_msg" class="help-block" style="margin:4px 0 0;"></small></div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <label for="reg_password">密碼 *</label>
+                                <input type="password" class="form-control" id="reg_password" name="password" required minlength="6">
+                                <small class="text-muted">至少6個字元</small>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <label for="reg_password_confirm">確認密碼 *</label>
+                                <input type="password" class="form-control" id="reg_password_confirm" name="password_confirm" required>
+                                <div id="passwordMatchFeedback" class="feedback-message"></div>
+                            </div>
+                        </div>
+                    </div>
+                    </div><!-- /regBasicFields -->
+
+                    <div class="row">
+                        <div class="col-sm-6" id="regNameCol">
+                            <div class="form-group">
+                                <label for="reg_name">姓名 *</label>
+                                <input type="text" class="form-control" id="reg_name" name="name" required>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <label for="reg_id_number">身分證字號/統一編號 *</label>
+                                <input type="text" class="form-control" id="reg_id_number" name="idcard" required placeholder="請輸入身分證字號或統一編號">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row" id="regContactRow">
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <label for="reg_mobile">手機 *</label>
+                                <input type="text" class="form-control" id="reg_mobile" name="mobile" required placeholder="請輸入手機號碼">
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <label for="reg_phone">電話</label>
+                                <input type="text" class="form-control" id="reg_phone" name="phone" placeholder="市話(選填)">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <label for="reg_referrer">介紹人</label>
+                                <input type="text" class="form-control" id="reg_referrer" name="referrer" placeholder="介紹人姓名或帳號(選填)">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 駕照上傳區 -->
+                    <div class="form-section-header"
+                        style="margin-top: 30px; margin-bottom: 15px; padding: 10px; background: #f8f9fa; border-left: 4px solid #1488DE;">
+                        <h5 style="margin: 0; color: #1488DE;">
+                            上傳駕照照片
+                        </h5>
+                        <small style="color: #666;">請確保照片清晰可辨識</small>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <div class="form-group">
+                                <label for="reg_license_front">駕照(正面)*</label>
+                                <input type="file" class="form-control-file" id="reg_license_front" name="license_front" accept="image/jpeg,image/jpg,image/png" required>
+                                <small class="text-muted">格式:JPG, PNG,大小不超過 2MB</small>
+                                <div id="preview_license_front" class="img-preview"></div>
+                            </div>
+                        </div>
+                                                <div class="col-sm-12">
+                            <div class="form-group">
+                                <label for="reg_license_back">駕照(背面)*</label>
+                                <input type="file" class="form-control-file" id="reg_license_back" name="license_back" accept="image/jpeg,image/jpg,image/png" required>
+                                <small class="text-muted">格式:JPG, PNG,大小不超過 2MB（交通罰單歸責需要）</small>
+                                <div id="preview_license_back" class="img-preview"></div>
+                            </div>
+                        </div>
+                                            </div>
+                    <div class="noteBoard --big">
+                        <p class="txt">您好，以下為杰運租車相關說明，請詳閱：</p>
+                        <ol class="rentalTerms" style="list-style: decimal; padding-left: 22px; margin: 10px 0; font-size: 13px; color: #555; line-height: 1.9;">
+                        <li>先購買會員，再選擇車輛以及日期付租車費，即可於預約時間來店取車</li>
+                        <li>(本公司僅接受信用卡付款)並請攜帶駕照身分證至現場提供審核完成租車手續</li>
+                        <li>可預約高鐵站或是捷運站取車：<br>南港（南港高鐵站）、台北（奇岩捷運站）、桃園（桃園高鐵站）、新竹（新竹高鐵站）、台中（文心櫻花捷運站）、高雄（高雄高鐵站）</li>
+                        <li>若車輛超速扣牌，依照扣牌天數支付租金，車輛車禍受損，依照維修天數支付租金</li>
+                        <li>計費方案：請參閱<a href="https://www.jwincar.com.tw/p12_car_rental.php" title="公司官方網站" target="_blank" rel="noopener noreferrer"><u>公司官方網站</u></a></li>
+                        <li>租金包含車體保險（理賠上限20萬元、出險自負額國產車2萬元.進口車3萬元），上述保險內容不包含第三人責任保險及其他未列明之保險項目。</li>
+                        <li>租車計費方式：最低租借 1 天（24小時），租滿 1 天後可加租小時，每小時 = 日費 ÷ 10，超過 10 小時以 1 天計費</li>
+                        <li>會員額度扣除：每天扣 1 天額度，加租小時每小時扣 0.1 天額度，超過 10 小時扣 1 天</li>
+                        <li>一天使用里程數100公里，若超出100公里，每公里計費5元</li>
+                        <li>僅限刷卡付款有提供發票。</li>
+                        <li>使用油量不另外計費，歸還時請將油錶加至原先油量。電動車提供電量50%，還車請依照借出電量歸還</li>
+                        <li>取車時間：週一-週六10:00～20:00、週日10:00-19:00。</li>
+                        <li>可借車款請參閱<a href="https://www.jwincar.com.tw/p12_car_rental.php" title="公司官方網站" target="_blank" rel="noopener noreferrer"><u>公司官方網站</u></a>，車型與車況以現場為準，我方保有同價位車輛交換權</li>
+                        <li>調度費用表 南港到台北500 台北到桃園1500 台北到新竹2000 台北到台中2500 台北到高雄3000</li>
+                        <li>租車免出門取送車：送車到府 10 公里內 200 元、20 公里內 400 元；送車到府＋到府還車 10 公里內 400 元、20 公里內 800 元。</li>
+                        <li>刷卡完成後24小時內可申請取消並辦理全額刷退，超過24小時後恕不接受刷退申請。</li>
+                        <li>車輛歸還時若有抽菸異味，需負擔2000元清潔費（打臭氧內裝深層清潔），若未按時還車致使公司派人尋車取回，需收取5000元尋車費。</li>
+                        <li>25歲以下限租售價100萬以下車型</li>
+                        </ol>
+                        <p style="font-weight: bold; font-size: 13px; color: #555; margin: 14px 0 6px;">【車價減損賠償條款】</p>
+                        <ol class="rentalDuty" style="list-style: none; padding-left: 0; margin: 10px 0; font-size: 13px; color: #555; line-height: 1.9;">
+                        <li><strong>一、承租人應負之責任：</strong><br>承租人因自身故意、過失、操作不當、違反交通法規或其他可歸責於承租人之原因，致車輛受損，應負擔車輛修復後所產生之車價減損。</li>
+                        <li><strong>二、交通事故處理：</strong><br>如涉及交通事故，承租人應負擔本次事故所產生之車價減損，不因警方尚未完成初判或事故鑑定而暫緩處理。嗣後如經警方初判、事故鑑定或其他程序認定第三人應負擔全部或部分責任，由承租人自行向相關責任人請求或追償，出租人不負代為請求或追償之責任。</li>
+                        <li><strong>三、鑑定方式：</strong><br>車價減損金額由雙方約定之具公信力第三方鑑定機構進行鑑定，並以鑑定報告所載金額作為計算依據。</li>
+                        <li><strong>四、保險除外：</strong><br>承租人明確知悉車體險之理賠範圍不包含車價減損，不得以車輛已出險或完成修復為由，拒絕負擔車價減損。</li>
+                        </ol>
+                        <p style="font-weight: bold; font-size: 13px; color: #555; margin: 14px 0 6px;">【承租人管理義務及違法使用禁止條款】</p>
+                        <ol class="rentalDuty" style="list-style: decimal; padding-left: 22px; margin: 10px 0; font-size: 13px; color: #555; line-height: 1.9;">
+                        <li>承租人聲明其持有合法有效駕駛執照，且未受吊扣、吊銷、停止駕駛等限制。</li>
+                        <li>違反契約致出租人進行催收、協商、追償、寄發存證信函、聲請支付命令、強制執行、法務追償需依照合約內容損害賠償。</li>
+                        <li>承租人應以善良管理人注意義務保管及使用租賃車輛。</li>
+                        <li>承租人不得酒後駕車、毒品駕駛、拒絕酒測、危險駕駛、參與犯罪、運送違禁品、或利用租賃車從事任何違法行為。</li>
+                        <li>承租人知悉車輛遭警方攔查、查扣、扣牌、扣車、酒測、毒測或涉及刑事案件時，應立即通知出租人，不得隱匿，並配合出租人向主管機關提出申訴或行政救濟所需資料，不得拒絕。</li>
+                        <li>承租人不得將車輛出借、轉借、轉租、交付、委由第三人駕駛、使用、保管或占有，不得酒駕、毒駕、拒測、危險駕駛、違反道路交通管理處罰條例或從事違法行為，如有違反法令致出租人遭受扣牌、扣車、行政裁罰、營業損失、商譽損失或其他損害者，承租人願負全部法律責任。</li>
+                        <li>如承租人將車輛交由未授權第三人駕駛，所發生之一切損害（包含但不限於車輛損壞、第三人損害、營業損失），概由承租人負全部賠償責任</li>
+                        <li>未經同意交由第三人駕駛者，承租人應支付違約金新台幣5萬元，並負擔因此所生之一切損害。</li>
+                        <li>承租人已詳閱本契約確認已逐條了解本契約內容也同意，並充分了解租賃期間所有權利義務及法律責任。</li>
+                        <li>嚴格禁止毒駕，汽車罰款加重至原本1.5倍 高達新台幣15萬元，拒絕接受毒品檢測，直接罰新台幣27萬元，毒駕或拒測，車輛一律沒入拍賣！切勿以身試法</li>
+                        </ol>
+
+                        <p>歡迎線上或來電預約<a href="tel:(02)28230139"
+                                title="(02)28230139"><u>(02)28230139</u></a>完成預約作業流程。謝謝！</p>
+                    </div>
+                    <!-- 線上簽名區 -->
+                    <div class="form-section-header"
+                        style="margin-top: 30px; margin-bottom: 15px; padding: 10px; background: #f8f9fa; border-left: 4px solid #28a745;">
+                        <h5 style="margin: 0; color: #28a745;">
+                            線上簽名 *
+                        </h5>
+                        <small style="color: #666;">承租方就汽車租賃事宜,同意遵守上列條款並簽名確認</small>
+                    </div>
+
+                    <div class="form-group">
+                        <div id="signature-pad-container"
+                            style="border: 2px solid #ccc; border-radius: 8px; background: #fff; padding: 10px;">
+                            <canvas id="signature-pad"
+                                style="width: 100%; height: 200px; border: 1px dashed #ddd; border-radius: 4px; cursor: crosshair;"></canvas>
+                            <input type="hidden" name="signature_data" id="signature_data">
+                        </div>
+                        <div style="margin-top: 10px; text-align: right;">
+                            <button type="button" class="btn btn-default btn-sm" onclick="clearSignature()">
+                                <i class="glyphicon glyphicon-refresh"></i> 清除簽名
+                            </button>
+                        </div>
+                        <small class="text-muted">請使用滑鼠或手指在上方區域簽名</small>
+                        <div id="signatureFeedback" class="feedback-message"></div>
+                    </div>
+
+                    <div class="alert alert-info" style="margin-top: 15px; font-size: 13px;">
+                        <strong>注意事項:</strong>
+                        <ul style="margin: 5px 0 0 0; padding-left: 20px;">
+                            <li>駕照照片檔案大小不超過 2MB</li>
+                            <li>請確保駕照上的文字清晰可見</li>
+                            <li>簽名將作為租車合約的電子簽署</li>
+                        </ul>
+                    </div>
+                    <div id="registerMessage" class="alert" style="display:none;"></div>
+
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-default" onclick="backToStep1()">
+                            上一步
+                        </button>
+                        <button type="submit" class="btn btn-primary btn-lg" id="submitRegisterBtn">
+                            完成註冊
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 2026-11-02 會員整合：註冊步驟 0 ─ 選要辦哪一種會員 -->
+<div id="memberTypeModal" class="modal fade" tabindex="-1" role="dialog">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+                <h4 class="modal-title">會員註冊</h4>
+            </div>
+            <div class="modal-body">
+                <p style="text-align:center; color:#666; margin-bottom:18px;">一組帳號可同時擁有兩種身分，先選您現在要辦的：</p>
+                <div class="row">
+                    <div class="col-xs-6">
+                        <div class="member-type-card member-type-card--rent" onclick="chooseMemberType('rental')">
+                            <div class="member-type-card__icon"><i class="glyphicon glyphicon-road"></i></div>
+                            <h5>租車會員</h5>
+                            <p>選擇會員方案，上傳駕照、線上簽名，付款後即可預約租車。</p>
+                        </div>
+                    </div>
+                    <div class="col-xs-6">
+                        <div class="member-type-card member-type-card--fix" onclick="chooseMemberType('maintain')">
+                            <div class="member-type-card__icon"><i class="glyphicon glyphicon-wrench"></i></div>
+                            <h5>杰運會員</h5>
+                            <p>填姓名、手機、Email、車牌，查維修紀錄、儲值折抵、線上付工單。</p>
+                        </div>
+                    </div>
+                </div>
+                <p style="text-align:center; color:#999; font-size:12px; margin-top:12px;">之後都可以在會員中心開通另一種身分。</p>
+            </div>
+            <div class="modal-footer">
+                <div class="text-center">
+                    已有帳號?<a href="javascript:void(0);" onclick="backToLogin()">返回登入</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 2026-11-02 會員整合：維修會員註冊（欄位同原本的 maintain_member_join.php） -->
+<div id="maintainRegisterModal" class="modal fade" tabindex="-1" role="dialog">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+                <h4 class="modal-title">杰運會員註冊</h4>
+            </div>
+            <div class="modal-body">
+                <div id="mmPayHint" class="alert alert-warning" style="display:none; font-size:13px;">已幫您帶入工單上的資料，請確認後設定密碼，註冊完成會直接回到付款頁。</div>
+                <form id="maintainRegisterForm" method="post" action="rental_register_process.php">
+                    <input type="hidden" name="member_type" value="maintain">
+                    <div class="form-group">
+                        <label for="mm_reg_name">姓名 *</label>
+                        <input type="text" class="form-control" id="mm_reg_name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="mm_reg_mobile">手機 *</label>
+                        <input type="text" class="form-control" id="mm_reg_mobile" name="mobile" maxlength="10" placeholder="09xxxxxxxx" required>
+                        <small class="text-muted">請填寫留給車廠的號碼。</small>
+                    </div>
+                    <div class="form-group">
+                        <label for="mm_reg_email">Email *</label>
+                        <input type="email" class="form-control" id="mm_reg_email" name="email" required>
+                        <small class="text-muted">這也是您的登入帳號，工單與發票通知會寄到這裡。</small>
+                    </div>
+                                        <div class="row">
+                        <div class="col-xs-6">
+                            <div class="form-group" style="margin-bottom:0;">
+                                <label for="mm_reg_email_code">Email 驗證碼 *</label>
+                                <input type="text" class="form-control" id="mm_reg_email_code" name="email_code" maxlength="6" inputmode="numeric" autocomplete="one-time-code" placeholder="6 位數驗證碼" required>
+                            </div>
+                        </div>
+                        <div class="col-xs-6">
+                            <div class="form-group" style="margin-bottom:0;">
+                                <label style="display:block;">&nbsp;</label>
+                                <button type="button" class="btn btn-default btn-block" style="height:34px; padding-top:0; padding-bottom:0;" id="mm_reg_send_code" onclick="jwSendEmailCode('#mm_reg_email', '#mm_reg_send_code', '#mm_reg_code_msg')">寄送驗證碼</button>
+                            </div>
+                        </div>
+                        <div class="col-xs-12">
+                            <div class="form-group"><small id="mm_reg_code_msg" class="help-block" style="margin:4px 0 0;"></small></div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="mm_reg_plate">車牌號碼 *</label>
+                        <input type="text" class="form-control" id="mm_reg_plate" name="plate" placeholder="ABC-1234" required>
+                        <small class="text-muted">系統以「手機 + 車牌」對應您在杰運的維修紀錄，兩者都要與留給車廠的一致。有無「-」都可以。</small>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <label for="mm_reg_password">密碼 *</label>
+                                <input type="password" class="form-control" id="mm_reg_password" name="password" minlength="8" required>
+                                <small class="text-muted">至少 8 碼</small>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <label for="mm_reg_password_confirm">確認密碼 *</label>
+                                <input type="password" class="form-control" id="mm_reg_password_confirm" name="password_confirm" minlength="8" required>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <div class="checkbox">
+                            <label><input type="checkbox" name="remember_me" value="1"> 記住我（30 天內不用再登入）</label>
+                            <small class="text-muted" style="display:block;">店內或公用電腦請不要勾選。</small>
+                        </div>
+                    </div>
+                    <div id="maintainRegisterMessage" class="alert" style="display:none;"></div>
+                    <button type="submit" class="btn btn-primary btn-block btn-lg" id="submitMaintainRegisterBtn">註冊</button>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <div class="text-center">
+                    <a href="javascript:void(0);" onclick="openRentalRegisterModal()">改辦租車會員</a> |
+                    已有帳號?<a href="javascript:void(0);" onclick="backToLogin()">返回登入</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 忘記密碼彈窗 -->
+<div id="rentalForgotModal" class="modal fade" tabindex="-1" role="dialog">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+                <h4 class="modal-title">忘記密碼</h4>
+            </div>
+            <div class="modal-body">
+                <form id="rentalForgotForm" method="post" action="rental_forgot_process.php">
+                    <div class="form-group">
+                        <label for="forgot_email">請輸入註冊時的Email</label>
+                        <input type="email" class="form-control" id="forgot_email" name="email" required placeholder="example@email.com">
+                        <p class="help-block">我們將發送密碼重置連結到您的Email</p>
+                    </div>
+                    <div id="forgotMessage" class="alert" style="display:none;"></div>
+                    <button type="submit" class="btn btn-primary btn-block">發送重置連結</button>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <div class="text-center">
+                    <a href="javascript:void(0);" onclick="backToLogin()">返回登入</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // 全域變數
+var selectedPlan = null;
+var accountCheckTimeout = null;
+var emailCheckTimeout = null;
+var accountAvailable = false;
+var emailAvailable = false;
+var isSubmitting = false; // ⭐ 防止重複提交的旗標
+
+// 方案資訊（2026-09-16 起由 MembershipPlan 產生）
+var planInfo = {"trial":{"name":"體驗會員","price":"$899/次"},"standard":{"name":"標準會員","price":"$3,999/月"},"advanced":{"name":"進階會員","price":"$4,999/月"},"luxury":{"name":"豪華會員","price":"$6,999/月"},"flagship":{"name":"旗艦會員","price":"$9,999/月"},"premium":{"name":"尊榮會員","price":"$12,999/月"},"quarter":{"name":"季繳會員","price":"$11,999/月（季繳 $35,997）"},"halfyear":{"name":"半年繳會員","price":"$10,999/月（半年繳 $65,994）"},"year":{"name":"年繳會員","price":"$9,999/月（年繳 $119,988）"}};
+
+// 2026-11-02 會員整合：既有會員開通租車身分的模式（帳號／密碼等欄位隱藏，送 upgrade_rental=1）
+var upgradeMode = false;
+
+// 2026-12-02 Email 驗證碼：寄送（member_email_code.php）＋重寄倒數。規則（10 分鐘有效、60 秒才能重寄…）在 include/email_verify.php
+// 按鈕能不能按統一由 jwCodeSync 決定：寄送中（jwCodeSending）、倒數中（jwCodeLeft）、表單送出中（form 的 data jwSubmitting）任一個就不能按
+var jwCodeTimers = {}, jwCodeLeft = {}, jwCodeSending = {}, jwCodeSent = {};
+function jwCodeSync(btnSel) {
+    var $btn = $(btnSel);
+    if (!$btn.length) return;
+    var left = jwCodeLeft[btnSel] || 0;
+    var submitting = !!$btn.closest('form').data('jwSubmitting');
+    $btn.prop('disabled', !!jwCodeSending[btnSel] || left > 0 || submitting);
+    $btn.text(jwCodeSending[btnSel] ? '寄送中...' : (left > 0 ? '重新寄送 (' + left + ')' : (jwCodeSent[btnSel] ? '重新寄送' : '寄送驗證碼')));
+}
+function jwFormSubmitting(formSel, on) {   // 表單送出前 on=true、結束（成功或失敗）on=false
+    var $f = $(formSel);
+    $f.data('jwSubmitting', on ? 1 : 0);
+    $f.find('button[id$="_send_code"]').each(function () { jwCodeSync('#' + this.id); });
+}
+function jwSendEmailCode(emailSel, btnSel, msgSel) {
+    var email = $.trim($(emailSel).val());
+    var $btn = $(btnSel), $msg = $(msgSel);
+    var codeSel = btnSel.replace(/_send_code$/, '_email_code');   // 同一組的驗證碼欄（#reg_send_code → #reg_email_code）
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        $msg.data('jwCheck', 0).css('color', '#a94442').text('請先填寫正確的 Email');
+        $(emailSel).focus();
+        return;
+    }
+    if (jwCodeSending[btnSel] || (jwCodeLeft[btnSel] || 0) > 0 || $btn.closest('form').data('jwSubmitting')) return;
+    jwCodeCheckReset(codeSel, msgSel);   // 重寄：之前的檢查結果（含還沒回來的）作廢
+    jwCodeSending[btnSel] = true;
+    jwCodeSync(btnSel);
+    $.ajax({
+        type: 'POST',
+        url: 'member_email_code.php',
+        data: { email: email },
+        dataType: 'json',
+        timeout: 30000,
+        success: function (r) {
+            jwCodeSending[btnSel] = false;
+            if (r.success) jwCodeSent[btnSel] = true;
+            jwCodeCheckReset(codeSel, msgSel);   // 寄送期間才發出的檢查也作廢（新的一組碼已經寄出）
+            $msg.data('jwCheck', 0).css('color', r.success ? '#3c763d' : '#a94442').text(r.message || (r.success ? '驗證碼已寄出' : '寄送失敗，請稍後再試'));
+            jwCodeCountdown(btnSel, parseInt(r.wait, 10) || 0);
+            if (r.success) $(codeSel).focus();
+        },
+        error: function () {
+            jwCodeSending[btnSel] = false;
+            jwCodeCheckReset(codeSel, msgSel);
+            $msg.data('jwCheck', 0).css('color', '#a94442').text('寄送失敗，請稍後再試');
+            jwCodeCountdown(btnSel, 0);
+        }
+    });
+}
+function jwCodeCountdown(btnSel, sec) {
+    clearInterval(jwCodeTimers[btnSel]);
+    jwCodeLeft[btnSel] = sec > 0 ? sec : 0;
+    jwCodeSync(btnSel);
+    if (sec <= 0) return;
+    jwCodeTimers[btnSel] = setInterval(function () {
+        jwCodeLeft[btnSel] = Math.max(0, (jwCodeLeft[btnSel] || 0) - 1);
+        if (jwCodeLeft[btnSel] <= 0) clearInterval(jwCodeTimers[btnSel]);
+        jwCodeSync(btnSel);
+    }, 1000);
+}
+function jwCodeOk(sel) { return /^[0-9]{6}$/.test($.trim($(sel).val())); }
+
+// 2026-12-02 使用者：「應該都是下一步時 先確認檢查」→ 驗證碼填滿 6 碼就先問伺服器對不對（送出註冊時還會再檢查一次）
+// Email 或驗證碼一改，之前的檢查結果（含還沒回來的請求）就作廢；回應回來時也再比一次目前的值
+var jwCodeCheckSeq = {};
+function jwCodeCheckReset(codeSel, msgSel) {
+    jwCodeCheckSeq[codeSel] = (jwCodeCheckSeq[codeSel] || 0) + 1;
+    var $msg = $(msgSel);
+    if ($msg.data('jwCheck')) { $msg.data('jwCheck', 0).text(''); }   // 只清檢查結果，不清「驗證碼已寄到…」那種寄送訊息
+    return jwCodeCheckSeq[codeSel];
+}
+function jwCheckEmailCode(emailSel, codeSel, msgSel) {
+    var seq = jwCodeCheckReset(codeSel, msgSel);
+    var code = $.trim($(codeSel).val()), email = $.trim($(emailSel).val());
+    var $msg = $(msgSel);
+    if (!/^[0-9]{6}$/.test(code) || !email) return;
+    var still = function () { return seq === jwCodeCheckSeq[codeSel] && $.trim($(codeSel).val()) === code && $.trim($(emailSel).val()) === email; };
+    $msg.data('jwCheck', 1).css('color', '#888').text('檢查驗證碼中...');
+    $.ajax({
+        type: 'POST',
+        url: 'member_email_code.php',
+        data: { action: 'check', email: email, code: code },
+        dataType: 'json',
+        timeout: 20000,
+        success: function (r) {
+            if (!still()) return;   // 期間又改過，這個結果不算
+            $msg.data('jwCheck', 1).css('color', r.success ? '#3c763d' : '#a94442').text(r.success ? '✓ 驗證碼正確' : (r.message || '驗證碼不正確'));
+        },
+        error: function () {
+            if (!still()) return;
+            $msg.data('jwCheck', 1).css('color', '#a94442').text('無法檢查驗證碼，請稍後再試');
+        }
+    });
+}
+$(function () {
+    $('#reg_email_code').on('input', function () { jwCheckEmailCode('#reg_email', '#reg_email_code', '#reg_code_msg'); });
+    $('#mm_reg_email_code').on('input', function () { jwCheckEmailCode('#mm_reg_email', '#mm_reg_email_code', '#mm_reg_code_msg'); });
+    $('#reg_email').on('input', function () { jwCodeCheckReset('#reg_email_code', '#reg_code_msg'); });
+    $('#mm_reg_email').on('input', function () { jwCodeCheckReset('#mm_reg_email_code', '#mm_reg_code_msg'); });
+});
+
+// 開啟登入視窗
+function openRentalLoginModal() {
+    if (window.jwMemberUpgrade) {   // 登入了但沒有租車身分（_header.php 設的旗標）：改走「開通租車會員」
+        openRentalUpgrade();
+        return;
+    }
+    $('#rentalLoginModal').modal('show');
+}
+
+// 開啟註冊視窗：先選要辦哪一種會員（付款頁導過來的預設直接進維修會員）
+function openRentalRegisterModal() {
+    $('#rentalLoginModal, #maintainRegisterModal, #rentalRegisterModal, #rentalRegisterModal2').modal('hide');
+    if (window.mmRegisterDefault === 'maintain' && !window.__mmDefaultUsed) {
+        window.__mmDefaultUsed = true;
+        openMaintainRegisterModal();
+        return;
+    }
+    $('#memberTypeModal').modal('show');
+}
+
+// 步驟 0 選好身分
+function chooseMemberType(type) {
+    $('#memberTypeModal').modal('hide');
+    if (type === 'maintain') {
+        openMaintainRegisterModal();
+        return;
+    }
+    openRentalPlanStep(false);
+}
+
+// 租車會員：步驟 1 選方案（upgrade=true 是既有會員開通租車身分）
+function openRentalPlanStep(upgrade) {
+    upgradeMode = !!upgrade;
+    $('.reg-title-text').text(upgradeMode ? '開通租車會員' : '租車會員註冊');
+    $('#rentalRegisterModal').modal('show');
+    // 重置選擇
+    selectedPlan = null;
+    $('.plan-card').removeClass('selected');
+    $('#planMessage').hide();
+}
+
+// 既有會員（例如只有維修身分）開通租車會員：直接從選方案開始，基本資料沿用
+function openRentalUpgrade() {
+    $('#rentalLoginModal, #memberTypeModal, #maintainRegisterModal').modal('hide');
+    openRentalPlanStep(true);
+}
+
+// 維修會員註冊
+function openMaintainRegisterModal() {
+    $('#rentalLoginModal, #memberTypeModal, #rentalRegisterModal, #rentalRegisterModal2').modal('hide');
+    var p = window.mmPrefill || {};
+    if (p.name)  $('#mm_reg_name').val(p.name);
+    if (p.phone) $('#mm_reg_mobile').val(p.phone);
+    if (p.email) $('#mm_reg_email').val(p.email);
+    if (p.plate) $('#mm_reg_plate').val(p.plate);
+    $('#mmPayHint').toggle(!!(p.name || p.phone || p.plate));
+    $('#maintainRegisterMessage').hide();
+    $('#maintainRegisterModal').modal('show');
+}
+
+// 選擇方案
+function selectPlan(plan) {
+    selectedPlan = plan;
+    $('.plan-card').removeClass('selected');
+    $('.plan-card[data-plan="' + plan + '"]').addClass('selected');
+    $('#planMessage').hide();
+}
+
+// 前往步驟2
+function goToStep2() {
+    if (!selectedPlan) {
+        $('#planMessage').show();
+        return;
+    }
+    
+    // 更新步驟2的方案顯示
+    $('#selectedPlanName').text(planInfo[selectedPlan].name);
+    $('#selectedPlanPrice').text(planInfo[selectedPlan].price);
+    $('#hidden_membership_plan').val(selectedPlan);
+    
+    // 重置驗證狀態
+    accountAvailable = false;
+    emailAvailable = false;
+    isSubmitting = false; // ⭐ 重置提交旗標
+
+    // 2026-11-02 既有會員開通租車身分：帳號／Email／密碼／姓名／手機沿用，不顯示也不必填
+    $('#regBasicFields, #regNameCol, #regContactRow').toggle(!upgradeMode);
+    $('#regBasicFields input, #regNameCol input, #regContactRow input').each(function () {
+        if ($(this).attr('name') === 'phone') return;   // 市話本來就選填
+        $(this).prop('required', !upgradeMode);
+    });
+    $('#regUpgradeNote').toggle(upgradeMode);
+    $('#hidden_upgrade_rental').val(upgradeMode ? '1' : '');
+    if (upgradeMode) { accountAvailable = true; emailAvailable = true; }
+    $('#accountFeedback').removeClass('success error').text('');
+    $('#emailFeedback').removeClass('success error').text('');
+    $('#reg_account').removeClass('is-valid is-invalid').parent().find('.feedback-icon').removeClass('glyphicon-ok glyphicon-remove');
+    $('#reg_email').removeClass('is-valid is-invalid').parent().find('.feedback-icon').removeClass('glyphicon-ok glyphicon-remove');
+    
+    // 切換視窗
+    $('#rentalRegisterModal').modal('hide');
+    $('#rentalRegisterModal2').modal('show');
+}
+
+// 返回步驟1
+function backToStep1() {
+    $('#rentalRegisterModal2').modal('hide');
+    $('#rentalRegisterModal').modal('show');
+}
+
+// 檢查帳號可用性
+function checkAccountAvailability() {
+    var account = $('#reg_account').val();
+    
+    if (account.length < 4) {
+        $('#accountFeedback').removeClass('success error').text('');
+        $('#reg_account').removeClass('is-valid is-invalid');
+        $('#reg_account').parent().find('.feedback-icon').removeClass('glyphicon glyphicon-ok glyphicon-remove');
+        accountAvailable = false;
+        return;
+    }
+    
+    // 顯示檢查中
+    $('#accountFeedback').removeClass('success error').addClass('checking').text('檢查中...');
+    
+    $.ajax({
+        type: 'POST',
+        url: 'check_account.php',
+        data: { account: account },
+        dataType: 'json',
+        success: function(response) {
+            if (response.available) {
+                $('#accountFeedback').removeClass('checking error').addClass('success').text('✓ ' + response.message);
+                $('#reg_account').removeClass('is-invalid').addClass('is-valid');
+                $('#reg_account').parent().find('.feedback-icon').removeClass('glyphicon-remove').addClass('glyphicon glyphicon-ok');
+                accountAvailable = true;
+            } else {
+                $('#accountFeedback').removeClass('checking success').addClass('error').text('✗ ' + response.message);
+                $('#reg_account').removeClass('is-valid').addClass('is-invalid');
+                $('#reg_account').parent().find('.feedback-icon').removeClass('glyphicon-ok').addClass('glyphicon glyphicon-remove');
+                accountAvailable = false;
+            }
+        },
+        error: function() {
+            $('#accountFeedback').removeClass('checking').text('');
+        }
+    });
+}
+
+// 檢查 Email 可用性
+function checkEmailAvailability() {
+    var email = $('#reg_email').val();
+    
+    // 簡單的 Email 格式驗證
+    var emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(email)) {
+        $('#emailFeedback').removeClass('success error').text('');
+        $('#reg_email').removeClass('is-valid is-invalid');
+        $('#reg_email').parent().find('.feedback-icon').removeClass('glyphicon glyphicon-ok glyphicon-remove');
+        emailAvailable = false;
+        return;
+    }
+    
+    // 顯示檢查中
+    $('#emailFeedback').removeClass('success error').addClass('checking').text('檢查中...');
+    
+    $.ajax({
+        type: 'POST',
+        url: 'check_email.php',
+        data: { email: email },
+        dataType: 'json',
+        success: function(response) {
+            if (response.available) {
+                $('#emailFeedback').removeClass('checking error').addClass('success').text('✓ ' + response.message);
+                $('#reg_email').removeClass('is-invalid').addClass('is-valid');
+                $('#reg_email').parent().find('.feedback-icon').removeClass('glyphicon-remove').addClass('glyphicon glyphicon-ok');
+                emailAvailable = true;
+            } else {
+                $('#emailFeedback').removeClass('checking success').addClass('error').text('✗ ' + response.message);
+                $('#reg_email').removeClass('is-valid').addClass('is-invalid');
+                $('#reg_email').parent().find('.feedback-icon').removeClass('glyphicon-ok').addClass('glyphicon glyphicon-remove');
+                emailAvailable = false;
+            }
+        },
+        error: function() {
+            $('#emailFeedback').removeClass('checking').text('');
+        }
+    });
+}
+
+// 檢查密碼一致性
+function checkPasswordMatch() {
+    var password = $('#reg_password').val();
+    var confirm = $('#reg_password_confirm').val();
+    
+    if (confirm.length === 0) {
+        $('#passwordMatchFeedback').removeClass('success error').text('');
+        return;
+    }
+    
+    if (password === confirm) {
+        $('#passwordMatchFeedback').removeClass('error').addClass('success').text('✓ 密碼一致');
+        $('#reg_password_confirm').removeClass('is-invalid').addClass('is-valid');
+    } else {
+        $('#passwordMatchFeedback').removeClass('success').addClass('error').text('✗ 密碼不一致');
+        $('#reg_password_confirm').removeClass('is-valid').addClass('is-invalid');
+    }
+}
+
+// 開啟忘記密碼視窗
+function openRentalForgotModal() {
+    $('#rentalLoginModal').modal('hide');
+    $('#rentalForgotModal').modal('show');
+}
+
+// 返回登入視窗
+function backToLogin() {
+    $('#rentalRegisterModal').modal('hide');
+    $('#rentalRegisterModal2').modal('hide');
+    $('#rentalForgotModal').modal('hide');
+    $('#memberTypeModal').modal('hide');
+    $('#maintainRegisterModal').modal('hide');
+    $('#rentalLoginModal').modal('show');
+}
+
+// 照片預覽功能
+function setupPhotoPreview() {
+    $('#reg_license_front, #reg_license_back').on('change', function(e) {   // 2026-12-13 加駕照背面
+        var input = this;
+        var previewId = 'preview_' + input.id.replace('reg_', '');
+        var $preview = $('#' + previewId);
+        
+        if (input.files && input.files[0]) {
+            var file = input.files[0];
+            
+            // 檢查檔案大小(2MB = 2097152 bytes)
+            if (file.size > 2097152) {
+                alert('檔案大小不能超過 2MB');
+                $(input).val('');
+                $preview.html('');
+                return;
+            }
+            
+            // 檢查檔案類型
+            var validTypes = ['image/jpeg', 'image/jpg', 'image/png'];
+            if (!validTypes.includes(file.type)) {
+                alert('只支援 JPG 和 PNG 格式');
+                $(input).val('');
+                $preview.html('');
+                return;
+            }
+            
+            // 顯示預覽
+            var reader = new FileReader();
+            reader.onload = function(e) {
+                $preview.html('<img src="' + e.target.result + '" style="max-width: 100%; max-height: 150px; margin-top: 10px; border: 1px solid #ddd; border-radius: 4px;">');
+            };
+            reader.readAsDataURL(file);
+        } else {
+            $preview.html('');
+        }
+    });
+}
+
+// ⭐ 線上簽名功能
+var signaturePad = null;
+
+function initSignaturePad() {
+    var canvas = document.getElementById('signature-pad');
+    if (!canvas) return;
+    
+    // 設定 canvas 實際大小
+    var container = canvas.parentElement;
+    canvas.width = container.clientWidth - 22;
+    canvas.height = 200;
+    
+    var ctx = canvas.getContext('2d');
+    var isDrawing = false;
+    var lastX = 0;
+    var lastY = 0;
+    
+    // 設定畫筆樣式
+    ctx.strokeStyle = '#000';
+    ctx.lineWidth = 2;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    
+    // 填充白色背景
+    ctx.fillStyle = '#fff';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    
+    function getPosition(e) {
+        var rect = canvas.getBoundingClientRect();
+        var x, y;
+        
+        if (e.touches) {
+            x = e.touches[0].clientX - rect.left;
+            y = e.touches[0].clientY - rect.top;
+        } else {
+            x = e.clientX - rect.left;
+            y = e.clientY - rect.top;
+        }
+        
+        // 考慮縮放比例
+        x = x * (canvas.width / rect.width);
+        y = y * (canvas.height / rect.height);
+        
+        return { x: x, y: y };
+    }
+    
+    function startDrawing(e) {
+        e.preventDefault();
+        isDrawing = true;
+        var pos = getPosition(e);
+        lastX = pos.x;
+        lastY = pos.y;
+    }
+    
+    function draw(e) {
+        if (!isDrawing) return;
+        e.preventDefault();
+        
+        var pos = getPosition(e);
+        
+        ctx.beginPath();
+        ctx.moveTo(lastX, lastY);
+        ctx.lineTo(pos.x, pos.y);
+        ctx.stroke();
+        
+        lastX = pos.x;
+        lastY = pos.y;
+        
+        // 更新簽名資料
+        updateSignatureData();
+    }
+    
+    function stopDrawing(e) {
+        if (isDrawing) {
+            isDrawing = false;
+            updateSignatureData();
+        }
+    }
+    
+    // 滑鼠事件
+    canvas.addEventListener('mousedown', startDrawing);
+    canvas.addEventListener('mousemove', draw);
+    canvas.addEventListener('mouseup', stopDrawing);
+    canvas.addEventListener('mouseout', stopDrawing);
+    
+    // 觸控事件(手機/平板)
+    canvas.addEventListener('touchstart', startDrawing, { passive: false });
+    canvas.addEventListener('touchmove', draw, { passive: false });
+    canvas.addEventListener('touchend', stopDrawing);
+    
+    signaturePad = {
+        canvas: canvas,
+        ctx: ctx,
+        isEmpty: function() {
+            var blank = document.createElement('canvas');
+            blank.width = canvas.width;
+            blank.height = canvas.height;
+            var blankCtx = blank.getContext('2d');
+            blankCtx.fillStyle = '#fff';
+            blankCtx.fillRect(0, 0, blank.width, blank.height);
+            return canvas.toDataURL() === blank.toDataURL();
+        },
+        clear: function() {
+            ctx.fillStyle = '#fff';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            $('#signature_data').val('');
+            $('#signatureFeedback').removeClass('success error').text('');
+        }
+    };
+}
+
+function updateSignatureData() {
+    var canvas = document.getElementById('signature-pad');
+    if (canvas) {
+        var dataURL = canvas.toDataURL('image/png');
+        $('#signature_data').val(dataURL);
+    }
+}
+
+function clearSignature() {
+    if (signaturePad) {
+        signaturePad.clear();
+    }
+}
+
+function isSignatureEmpty() {
+    return signaturePad ? signaturePad.isEmpty() : true;
+}
+
+// 表單處理
+if (window.jQuery) jQuery(document).ready(function() {
+
+    // ⭐ 初始化照片預覽功能
+    setupPhotoPreview();
+    
+    // ⭐ 初始化簽名板
+    initSignaturePad();
+    
+    // 當視窗顯示時重新初始化簽名板(確保尺寸正確)
+    $('#rentalRegisterModal2').on('shown.bs.modal', function() {
+        setTimeout(function() {
+            initSignaturePad();
+        }, 100);
+    });
+    
+    // 帳號即時檢查(延遲檢查,避免頻繁請求)
+    $('#reg_account').on('input', function() {
+        clearTimeout(accountCheckTimeout);
+        accountCheckTimeout = setTimeout(function() {
+            checkAccountAvailability();
+        }, 500);
+    });
+    
+    // Email 即時檢查
+    $('#reg_email').on('input', function() {
+        clearTimeout(emailCheckTimeout);
+        emailCheckTimeout = setTimeout(function() {
+            checkEmailAvailability();
+        }, 500);
+    });
+    
+    // 密碼確認即時檢查
+    $('#reg_password, #reg_password_confirm').on('input', function() {
+        checkPasswordMatch();
+    });
+    
+    // 登入表單
+    $('#rentalLoginForm').submit(function(e) {
+        e.preventDefault();
+        
+        $.ajax({
+            type: 'POST',
+            url: $(this).attr('action'),
+            data: $(this).serialize(),
+            dataType: 'json',
+            success: function(response) {
+                if (response.success) {
+                    $('#loginMessage').removeClass('alert-danger').addClass('alert-success')
+                        .html(response.message).show();
+                    if (response.is_blacklist) {
+                        alert('您的帳號目前無法進行租車服務，如有疑問請聯繫客服 (02)2823-0139。');
+                    }
+                    if (response.redirect) {   // 2026-11-02 付款頁導過來的／要先開通維修身分的
+                        setTimeout(function() { window.location.href = response.redirect; }, 600);
+                        return;
+                    }
+                    setTimeout(function() {
+                        // 2026-10-30 登入前點了哪台車／哪個方案，交給頁面的 rentalLoginSuccess 接手（p12_car_rental.php 會直接跳到那台車的下單頁，
+                        //            不用重新整理後再點一次）；沒有人接手（其他頁面、或沒點過車）才照舊重新整理
+                        var ev = $.Event('rentalLoginSuccess');
+                        $(document).trigger(ev);
+                        if (!ev.isDefaultPrevented()) location.reload();
+                    }, 1000);
+                } else {
+                    $('#loginMessage').removeClass('alert-success').addClass('alert-danger')
+                        .html(response.message).show();
+                }
+            },
+            error: function(xhr, status, error) {
+                var errMsg = '系統錯誤,請稍後再試';
+                if (status === 'timeout') {
+                    errMsg = '連線超時，請檢查網路後再試';
+                } else if (xhr.status === 0) {
+                    errMsg = '網路連線中斷，請檢查網路後再試';
+                } else if (status === 'parsererror') {
+                    errMsg = '系統處理異常，請稍後再試';
+                } else if (xhr.status >= 500) {
+                    errMsg = '伺服器錯誤，請稍後再試或聯繫客服 (02)2823-0139';
+                }
+                $('#loginMessage').removeClass('alert-success').addClass('alert-danger')
+                    .html(errMsg).show();
+            }
+        });
+    });
+
+    // 註冊表單 - ⭐ 更新驗證邏輯
+    $('#rentalRegisterForm').submit(function(e) {
+        e.preventDefault();
+        
+        if (isSubmitting) {
+            console.log('防止重複提交:已在處理中');
+            return false;
+        }
+        
+        // 檢查密碼是否一致
+        if ($('#reg_password').val() !== $('#reg_password_confirm').val()) {
+            $('#registerMessage').removeClass('alert-success').addClass('alert-danger')
+                .html('密碼與確認密碼不一致').show();
+            return false;
+        }
+        
+        // 檢查帳號和Email是否可用
+        if (!accountAvailable) {
+            $('#registerMessage').removeClass('alert-success').addClass('alert-danger')
+                .html('請確認帳號可用').show();
+            $('#reg_account').focus();
+            return false;
+        }
+        
+        if (!emailAvailable) {
+            $('#registerMessage').removeClass('alert-success').addClass('alert-danger')
+                .html('請確認Email可用').show();
+            $('#reg_email').focus();
+            return false;
+        }
+
+        // 2026-12-02 Email 驗證碼（開通租車身分沿用原帳號 Email，不用）
+        if (!upgradeMode && !jwCodeOk('#reg_email_code')) {
+            $('#registerMessage').removeClass('alert-success').addClass('alert-danger')
+                .html('請按「寄送驗證碼」，並輸入 Email 收到的 6 位數驗證碼').show();
+            $('#reg_email_code').focus();
+            return false;
+        }
+        
+        // ⭐ 檢查駕照是否已上傳
+        if (!$('#reg_license_front')[0].files[0]) {
+            $('#registerMessage').removeClass('alert-success').addClass('alert-danger')
+                .html('請上傳駕照正面照片').show();
+            $('#reg_license_front').focus();
+            return false;
+        }
+        if ($('#reg_license_back').length && !$('#reg_license_back')[0].files[0]) {   // 2026-12-13
+            $('#registerMessage').removeClass('alert-success').addClass('alert-danger')
+                .html('請上傳駕照背面照片').show();
+            $('#reg_license_back').focus();
+            return false;
+        }
+        
+        // ⭐ 檢查簽名
+        if (isSignatureEmpty()) {
+            $('#registerMessage').removeClass('alert-success').addClass('alert-danger')
+                .html('請在簽名區域簽名').show();
+            $('#signatureFeedback').addClass('error').text('請簽名');
+            $('html, body').animate({
+                scrollTop: $('#signature-pad-container').offset().top - 100
+            }, 500);
+            return false;
+        }
+        
+        // 更新簽名資料
+        updateSignatureData();
+        
+        isSubmitting = true;
+        jwFormSubmitting('#rentalRegisterForm', true);   // 2026-12-02 送出中寄送鈕不能按
+        console.log('開始提交註冊表單(含駕照和簽名)');
+        
+        // ⭐ 使用 FormData 處理檔案上傳
+        var formData = new FormData(this);
+        console.log('FormData 已建立(包含檔案)');
+        
+        $('#submitRegisterBtn').prop('disabled', true)
+            .html('<i class="glyphicon glyphicon-refresh glyphicon-spin"></i> 上傳中...');
+        
+        $('#rentalRegisterForm input').prop('disabled', true);
+        $('#rentalRegisterForm button').prop('disabled', true);
+        
+        $.ajax({
+            type: 'POST',
+            url: $(this).attr('action'),
+            data: formData,
+            processData: false,  // ⭐ 重要:不處理資料
+            contentType: false,  // ⭐ 重要:不設定 content-type
+            dataType: 'json',
+            timeout: 60000,      // 增加到 60 秒(因為要上傳檔案)
+            success: function(response) {
+                console.log('收到回應:', response);
+                
+                if (response.success) {
+                    $('#registerMessage').removeClass('alert-danger').addClass('alert-success')
+                        .html(response.message).show();
+                    
+                    if (response.redirect_to_payment && response.payment_url) {
+                        console.log('導向付款頁面:', response.payment_url);
+                        
+                        setTimeout(function() {
+                            window.location.href = response.payment_url;
+                        }, 1500);
+                    } else {
+                        setTimeout(function() {
+                            $('#rentalRegisterModal2').modal('hide');
+                            $('#rentalLoginModal').modal('show');
+                            
+                            $('#rentalRegisterForm')[0].reset();
+                            $('#rentalRegisterForm input').prop('disabled', false);
+                            $('#rentalRegisterForm button').prop('disabled', false);
+                            $('#submitRegisterBtn').html('<i class="glyphicon glyphicon-check"></i> 完成註冊');
+                            
+                            // 清除預覽圖片
+                            $('.img-preview').html('');
+                            
+                            selectedPlan = null;
+                            accountAvailable = false;
+                            emailAvailable = false;
+                            isSubmitting = false;
+                            jwFormSubmitting('#rentalRegisterForm', false);
+                        }, 1500);
+                    }
+                } else {
+                    $('#registerMessage').removeClass('alert-success').addClass('alert-danger')
+                        .html(response.message).show();
+                    
+                    $('#rentalRegisterForm input').prop('disabled', false);
+                    $('#rentalRegisterForm button').prop('disabled', false);
+                    $('#submitRegisterBtn').prop('disabled', false)
+                        .html('<i class="glyphicon glyphicon-check"></i> 完成註冊');
+                    
+                    isSubmitting = false;
+                    jwFormSubmitting('#rentalRegisterForm', false);   // 寄送鈕回到倒數／可按的正確狀態
+                }
+            },
+            error: function(xhr, status, error) {
+                console.error('AJAX錯誤:', status, error);
+                console.error('HTTP狀態碼:', xhr.status);
+                console.error('回應內容:', xhr.responseText);
+                
+                var errMsg = '系統錯誤,請稍後再試';
+                if (status === 'timeout') {
+                    errMsg = '上傳超時，請檢查網路連線後再試一次（建議使用 WiFi）';
+                } else if (xhr.status === 0) {
+                    errMsg = '網路連線中斷，請檢查網路後再試一次';
+                } else if (xhr.status === 413) {
+                    errMsg = '上傳檔案過大，請縮小駕照照片後再試';
+                } else if (xhr.status === 500) {
+                    errMsg = '伺服器處理錯誤，請稍後再試或聯繫客服 (02)2823-0139';
+                } else if (xhr.status > 0) {
+                    errMsg = '連線錯誤 (' + xhr.status + ')，請稍後再試或聯繫客服 (02)2823-0139';
+                }
+                
+                // 如果後端回傳了非 JSON 的內容（例如 PHP 錯誤訊息），嘗試顯示
+                if (status === 'parsererror' && xhr.responseText) {
+                    console.error('後端回傳非JSON:', xhr.responseText.substring(0, 500));
+                    errMsg = '系統處理異常，請聯繫客服 (02)2823-0139';
+                }
+                
+                $('#registerMessage').removeClass('alert-success').addClass('alert-danger')
+                    .html(errMsg).show();
+                
+                $('#rentalRegisterForm input').prop('disabled', false);
+                $('#rentalRegisterForm button').prop('disabled', false);
+                $('#submitRegisterBtn').prop('disabled', false)
+                    .html('<i class="glyphicon glyphicon-check"></i> 完成註冊');
+                
+                isSubmitting = false;
+                jwFormSubmitting('#rentalRegisterForm', false);
+            }
+        });
+        
+        return false;
+    });
+
+    // 2026-11-02 維修會員註冊表單（欄位同原本的 maintain_member_join.php，改成 AJAX）
+    $('#maintainRegisterForm').submit(function(e) {
+        e.preventDefault();
+        var $btn = $('#submitMaintainRegisterBtn');
+        if ($btn.prop('disabled')) return false;
+        var $msg = $('#maintainRegisterMessage');
+        if ($('#mm_reg_password').val().length < 8) {
+            $msg.removeClass('alert-success').addClass('alert-danger').html('密碼至少 8 碼').show();
+            return false;
+        }
+        if ($('#mm_reg_password').val() !== $('#mm_reg_password_confirm').val()) {
+            $msg.removeClass('alert-success').addClass('alert-danger').html('密碼與確認密碼不一致').show();
+            return false;
+        }
+        if (!jwCodeOk('#mm_reg_email_code')) {   // 2026-12-02 Email 驗證碼
+            $msg.removeClass('alert-success').addClass('alert-danger').html('請按「寄送驗證碼」，並輸入 Email 收到的 6 位數驗證碼').show();
+            $('#mm_reg_email_code').focus();
+            return false;
+        }
+        $btn.prop('disabled', true).html('<i class="glyphicon glyphicon-refresh glyphicon-spin"></i> 處理中...');
+        jwFormSubmitting('#maintainRegisterForm', true);   // 2026-12-02 送出中寄送鈕不能按
+        $.ajax({
+            type: 'POST',
+            url: $(this).attr('action'),
+            data: $(this).serialize(),
+            dataType: 'json',
+            timeout: 30000,
+            success: function(response) {
+                if (response.success) {
+                    $msg.removeClass('alert-danger').addClass('alert-success').html(response.message).show();
+                    // 2026-11-23 註冊完要留在原頁的頁面（線上購買訂金頁 p1_order_form.php）自己接手：handler 裡 e.preventDefault() 就不導去會員中心
+                    var regEv = $.Event('memberRegisterSuccess');
+                    $(document).trigger(regEv, [response]);
+                    if (regEv.isDefaultPrevented()) return;
+                    setTimeout(function() { window.location.href = response.redirect || 'maintain_member.php'; }, 800);
+                } else {
+                    $msg.removeClass('alert-success').addClass('alert-danger').html(response.message).show();
+                    $btn.prop('disabled', false).html('註冊');
+                    jwFormSubmitting('#maintainRegisterForm', false);
+                }
+            },
+            error: function(xhr, status) {
+                $msg.removeClass('alert-success').addClass('alert-danger')
+                    .html(status === 'timeout' ? '連線超時，請稍後再試' : '系統錯誤,請稍後再試或聯繫客服 (02)2823-0139').show();
+                $btn.prop('disabled', false).html('註冊');
+                jwFormSubmitting('#maintainRegisterForm', false);
+            }
+        });
+        return false;
+    });
+
+	// 忘記密碼表單
+	$('#rentalForgotForm').submit(function(e) {
+		e.preventDefault();
+		
+		// ⭐ 加入防護:避免重複提交
+		var $submitBtn = $(this).find('button[type="submit"]');
+		if ($submitBtn.prop('disabled')) {
+			console.log('表單正在處理中,請勿重複提交');
+			return false;
+		}
+		
+		// 禁用提交按鈕
+		$submitBtn.prop('disabled', true).html('<i class="glyphicon glyphicon-refresh glyphicon-spin"></i> 發送中...');
+		
+		$.ajax({
+			type: 'POST',
+			url: $(this).attr('action'),
+			data: $(this).serialize(),
+			dataType: 'json',
+			timeout: 30000, // 30秒超時
+			success: function(response) {
+				if (response.success) {
+					$('#forgotMessage').removeClass('alert-danger').addClass('alert-success')
+						.html(response.message).show();
+					
+					// 3秒後自動關閉視窗並返回登入
+					setTimeout(function() {
+						$('#rentalForgotModal').modal('hide');
+						$('#rentalLoginModal').modal('show');
+						$('#rentalForgotForm')[0].reset();
+						$('#forgotMessage').hide();
+					}, 3000);
+				} else {
+					$('#forgotMessage').removeClass('alert-success').addClass('alert-danger')
+						.html(response.message).show();
+				}
+			},
+			error: function(xhr, status, error) {
+				console.error('AJAX錯誤:', status, error);
+				console.error('回應內容:', xhr.responseText);
+				
+				$('#forgotMessage').removeClass('alert-success').addClass('alert-danger')
+					.html('系統錯誤,請稍後再試或聯繫客服 (02)2823-0139').show();
+			},
+			complete: function() {
+				// 恢復提交按鈕
+				$submitBtn.prop('disabled', false).html('發送重置連結');
+			}
+		});
+		
+		return false;
+	});
+    
+    // ⭐ 額外防護:防止Enter鍵重複提交
+    $('#rentalRegisterForm input').on('keypress', function(e) {
+        if (e.which === 13 && isSubmitting) {
+            e.preventDefault();
+            return false;
+        }
+    });
+    
+    // ⭐ 額外防護:防止按鈕被多次點擊
+    $('#submitRegisterBtn').on('click', function(e) {
+        if (isSubmitting) {
+            e.preventDefault();
+            e.stopPropagation();
+            console.log('按鈕已被點擊,正在處理中');
+            return false;
+        }
+    });
+
+
+});
+</script>
+
+<style>
+    /* ============================================
+       視窗置中樣式 - Bootstrap 3 相容版本
+       ============================================ */
+
+    .modal {
+        text-align: center;
+        padding: 0 !important;
+        overflow-x: hidden;
+        overflow-y: auto;
+        /*  允許垂直滾動 */
+    }
+
+    /* 使用 before 偽元素來置中 */
+    .modal:before {
+        content: '';
+        display: inline-block;
+        height: 100%;
+        vertical-align: middle;
+    }
+
+    .modal-dialog {
+        display: inline-block;
+        text-align: left;
+        vertical-align: middle;
+        margin: 30px auto;
+    }
+
+    /* 確保不同尺寸的視窗都能置中 */
+    .modal-dialog-centered {
+        /* Bootstrap 3 不支援 .modal-dialog-centered,但我們用上面的方法實現 */
+    }
+
+    /* ============================================
+       視窗美化樣式
+       ============================================ */
+
+    #rentalLoginModal .modal-content,
+    #rentalRegisterModal .modal-content,
+    #rentalRegisterModal2 .modal-content,
+    #memberTypeModal .modal-content,
+    #maintainRegisterModal .modal-content,
+    #rentalForgotModal .modal-content {
+        border-radius: 8px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    }
+
+    /* 2026-11-02 註冊步驟 0：選租車／維修 */
+    .member-type-card {
+        border: 2px solid #e0e0e0; border-radius: 8px; padding: 18px 12px; text-align: center;
+        cursor: pointer; transition: all .2s ease; height: 100%; min-height: 190px;
+    }
+    .member-type-card:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,.12); }
+    .member-type-card--rent:hover { border-color: #c9302c; }
+    .member-type-card--fix:hover { border-color: #1a7f5a; }
+    .member-type-card__icon { font-size: 30px; margin-bottom: 8px; }
+    .member-type-card--rent .member-type-card__icon { color: #c9302c; }
+    .member-type-card--fix .member-type-card__icon { color: #1a7f5a; }
+    .member-type-card h5 { font-size: 17px; font-weight: bold; margin: 0 0 8px; color: #333; }
+    .member-type-card p { font-size: 12px; color: #666; margin: 0; line-height: 1.6; }
+
+    #rentalLoginModal .modal-header,
+    #rentalRegisterModal .modal-header,
+    #rentalRegisterModal2 .modal-header,
+    #memberTypeModal .modal-header,
+    #maintainRegisterModal .modal-header,
+    #rentalForgotModal .modal-header {
+        background-color: #f8f9fa;
+        border-bottom: 1px solid #dee2e6;
+        border-top-left-radius: 8px;
+        border-top-right-radius: 8px;
+    }
+
+    #rentalLoginModal .modal-footer,
+    #rentalRegisterModal .modal-footer,
+    #rentalRegisterModal2 .modal-footer,
+    #rentalForgotModal .modal-footer {
+        border-top: 1px solid #dee2e6;
+    }
+
+    /* ============================================
+       即時反饋樣式
+       ============================================ */
+
+    .input-with-feedback {
+        position: relative;
+    }
+
+    .input-with-feedback .feedback-icon {
+        position: absolute;
+        right: 10px;
+        top: 10px;
+        font-size: 16px;
+    }
+
+    .input-with-feedback .feedback-icon.glyphicon-ok {
+        color: #28a745;
+    }
+
+    .input-with-feedback .feedback-icon.glyphicon-remove {
+        color: #dc3545;
+    }
+
+    .feedback-message {
+        font-size: 12px;
+        margin-top: 5px;
+        min-height: 18px;
+    }
+
+    .feedback-message.success {
+        color: #28a745;
+    }
+
+    .feedback-message.error {
+        color: #dc3545;
+    }
+
+    .feedback-message.checking {
+        color: #6c757d;
+    }
+
+    .form-control.is-valid {
+        border-color: #28a745;
+    }
+
+    .form-control.is-invalid {
+        border-color: #dc3545;
+    }
+
+    /* ============================================
+       步驟指示器
+       ============================================ */
+
+    .step-indicator {
+        font-size: 14px;
+        color: #666;
+        font-weight: normal;
+        margin-left: 10px;
+    }
+
+    /* 步驟進度條 */
+    .progress-steps {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 30px;
+        padding: 20px 0;
+    }
+
+    .step {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .step-number {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: #e0e0e0;
+        color: #999;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+        font-size: 18px;
+        margin-bottom: 8px;
+    }
+
+    .step.active .step-number {
+        background: #007bff;
+        color: white;
+    }
+
+    .step.completed .step-number {
+        background: #28a745;
+        color: white;
+    }
+
+    .step-label {
+        font-size: 12px;
+        color: #666;
+    }
+
+    .step.active .step-label {
+        color: #007bff;
+        font-weight: bold;
+    }
+
+    .step-line {
+        width: 80px;
+        height: 2px;
+        background: #e0e0e0;
+        margin: 0 10px 25px;
+    }
+
+    .step-line.completed {
+        background: #28a745;
+    }
+
+    /* ============================================
+       會員方案卡片樣式
+       ============================================ */
+
+    .membership-plans {
+        margin: 20px 0;
+    }
+
+    .plan-card {
+        border: 2px solid #e0e0e0;
+        border-radius: 8px;
+        padding: 20px 15px;
+        margin-bottom: 15px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        position: relative;
+        height: 100%;
+    }
+
+    .plan-card:hover {
+        border-color: #007bff;
+        box-shadow: 0 4px 12px rgba(0, 123, 255, 0.15);
+        transform: translateY(-2px);
+    }
+
+    .plan-card.selected {
+        border-color: #007bff;
+        background-color: #f0f8ff;
+        box-shadow: 0 4px 12px rgba(0, 123, 255, 0.2);
+    }
+
+    .plan-card.popular {
+        border-color: #ff9800;
+    }
+
+    .plan-card.popular.selected {
+        border-color: #ff9800;
+        background-color: #fff8f0;
+    }
+
+    .popular-badge {
+        position: absolute;
+        top: -10px;
+        right: 15px;
+        background: linear-gradient(135deg, #ff9800, #ff6b00);
+        color: white;
+        padding: 4px 12px;
+        border-radius: 12px;
+        font-size: 12px;
+        font-weight: bold;
+    }
+
+    .plan-check {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        background: #28a745;
+        color: white;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        font-size: 16px;
+    }
+
+    .plan-card.selected .plan-check {
+        display: flex;
+    }
+
+    .plan-header {
+        text-align: center;
+        margin-bottom: 15px;
+        padding-bottom: 15px;
+        border-bottom: 2px solid #e0e0e0;
+    }
+
+    .plan-header h5 {
+        margin: 0 0 10px 0;
+        font-size: 18px;
+        font-weight: bold;
+        color: #333;
+    }
+
+    .plan-price {
+        margin: 10px 0;
+    }
+
+    .plan-price .price {
+        font-size: 28px;
+        font-weight: bold;
+        color: #007bff;
+    }
+
+    .plan-card.popular .plan-price .price {
+        color: #ff9800;
+    }
+
+    .plan-price .period {
+        font-size: 14px;
+        color: #666;
+    }
+
+    .plan-features {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    .plan-features li {
+        padding: 8px 0;
+        font-size: 14px;
+        color: #555;
+        border-bottom: 1px solid #f0f0f0;
+    }
+
+    .plan-features li:last-child {
+        border-bottom: none;
+    }
+
+    /* ============================================
+       已選方案摘要
+       ============================================ */
+
+    .selected-plan-summary {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 20px;
+        border-radius: 8px;
+        margin-bottom: 25px;
+        position: relative;
+    }
+
+    .summary-header {
+        font-size: 14px;
+        margin-bottom: 10px;
+        opacity: 0.9;
+    }
+
+    .summary-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .summary-content .plan-name {
+        font-size: 20px;
+        font-weight: bold;
+    }
+
+    .summary-content .plan-price {
+        font-size: 24px;
+        font-weight: bold;
+    }
+
+    .change-plan {
+        position: absolute;
+        top: 15px;
+        right: 15px;
+        color: white;
+        font-size: 12px;
+        text-decoration: underline;
+    }
+
+    .change-plan:hover {
+        color: white;
+        opacity: 0.8;
+    }
+
+    /* ============================================
+       表單按鈕
+       ============================================ */
+
+    .form-actions {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 20px;
+    }
+
+    .form-actions .btn-default {
+        min-width: 120px;
+    }
+
+    .form-actions .btn-primary {
+        flex: 1;
+        margin-left: 15px;
+    }
+
+    /* ============================================
+       Loading 動畫
+       ============================================ */
+
+    .glyphicon-spin {
+        animation: spin 1s infinite linear;
+    }
+
+    @keyframes spin {
+        0% {
+            transform: rotate(0deg);
+        }
+
+        100% {
+            transform: rotate(360deg);
+        }
+    }
+
+    /* ============================================
+       響應式設計
+       ============================================ */
+
+    @media (max-width: 768px) {
+        .plan-card {
+            margin-bottom: 20px;
+        }
+
+        .plan-price .price {
+            font-size: 24px;
+        }
+
+        .step-line {
+            width: 50px;
+        }
+
+        .form-actions {
+            flex-direction: column;
+        }
+
+        .form-actions .btn-primary {
+            margin-left: 0;
+            margin-top: 10px;
+        }
+
+        /* 手機版視窗寬度調整 */
+        .modal-dialog {
+            width: 95%;
+            margin: 10px auto;
+        }
+
+        .modal:before {
+            display: none;
+        }
+
+        .modal-dialog {
+            width: 95%;
+            margin: 20px auto;
+            display: block;
+            vertical-align: top;
+        }
+
+        .modal-content {
+            margin-bottom: 20px;
+        }
+
+        #rentalRegisterModal .modal-dialog,
+        #rentalRegisterModal2 .modal-dialog {
+            margin-top: 20px;
+            margin-bottom: 20px;
+        }
+
+        .row>[class*='col-sm-4'] {
+            margin-bottom: 15px;
+        }
+    }
+
+    /* 照片預覽樣式 */
+    .img-preview {
+        min-height: 50px;
+    }
+
+    .img-preview img {
+        display: block;
+        margin-top: 10px;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        padding: 5px;
+        background: #fff;
+    }
+
+    /* 檔案上傳欄位樣式 */
+    .form-control-file {
+        display: block;
+        width: 100%;
+        padding: 6px 12px;
+        font-size: 14px;
+        line-height: 1.42857143;
+        color: #555;
+        background-color: #fff;
+        background-image: none;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+    }
+
+    .form-control-file:focus {
+        border-color: #66afe9;
+        outline: 0;
+        box-shadow: inset 0 1px 1px rgba(0, 0, 0, .075), 0 0 8px rgba(102, 175, 233, .6);
+    }
+
+    /* 表單區塊標題 */
+    .form-section-header {
+        margin-top: 30px;
+        margin-bottom: 15px;
+        padding: 10px;
+        background: #f8f9fa;
+        border-left: 4px solid #1488DE;
+    }
+
+    .form-section-header h5 {
+        margin: 0;
+        color: #1488DE;
+    }
+
+    /* 租車說明區塊樣式 */
+    .noteBoard.--big {
+        background: #fffbf0;
+        border: 1px solid #ffc107;
+        border-radius: 8px;
+        padding: 20px;
+        margin: 20px 0;
+        font-size: 13px;
+        /* 調整字體大小 */
+        line-height: 1.6;
+    }
+
+    .noteBoard.--big .txt {
+        font-size: 14px;
+        font-weight: bold;
+        margin-bottom: 10px;
+        color: #333;
+    }
+
+    .noteBoard.--big .ulStar {
+        padding-left: 20px;
+        margin: 10px 0;
+    }
+
+    .noteBoard.--big .ulStar li {
+        margin-bottom: 8px;
+        font-size: 13px;
+        /* 列表項目字體大小 */
+        color: #555;
+    }
+
+    .noteBoard.--big .red {
+        color: #dc3545;
+    }
+
+    .noteBoard.--big a {
+        color: #007bff;
+    }
+</style><footer class="wrapper footer">
+        <div class="copyright">Copyright &copy; 2016  杰運汽車 &nbsp; All Rights Reserved. &nbsp; TSG <a href="http://www.tsg.com.tw/" target="_blank">網頁設計</a></div>
+</footer>
+<div id="rt_price">
+    <div class="new_code "> 
+        <img src="images/qrcode.jpg" alt="QR code" width="136" Height="136" style="margin:14px 0;" />
+		<a href="https://line.me/ti/p/@autostar"><img height="36" border="0" alt="好友人數" src="https://biz.line.naver.jp/line_business/img/btn/addfriends_en.png"></a>
+		<!--<script src="http://line.tsg.com.tw/line9_2.js"></script>
+        <script src="http://line.tsg.com.tw/line9_1.js"></script>-->
+</div>
+<!--<div id="goTop">↑</div>--><script src="js/scrolling-nav.js"></script>
+
+<!-- WOW JavaScript -->
+<script src="js/wow/wow.min.js"></script>
+<script>
+if (!(/msie [6|7|8|9]/i.test(navigator.userAgent))){
+	new WOW().init();
+};
+</script>
+
+<script src="js/colorbox/jquery.colorbox.js"></script>
+<link href="js/colorbox/colorbox.css" rel="stylesheet">
+<script>
+	$(document).ready(function(){
+		$(".youtube_p").colorbox({iframe:true, innerWidth:"80%", innerHeight:"80%"});
+		$(".iframe").colorbox({iframe:true, innerWidth:"80%", innerHeight:"80%"});
+		$('.ppic').colorbox({rel:'group9'});
+		$('.non-retina').colorbox({rel:'group5', transition:'none'});
+		$('.retina').colorbox({rel:'group5', transition:'none', retinaImage:true, retinaUrl:true});
+	});
+</script>
+
+<script type="text/javascript">
+/* <![CDATA[ */
+var google_conversion_id = 861099975;
+var google_custom_params = window.google_tag_params;
+var google_remarketing_only = true;
+/* ]]> */
+</script>
+<script type="text/javascript" src="//www.googleadservices.com/pagead/conversion.js">
+</script>
+<noscript>
+<div style="display:inline;">
+<img height="1" width="1" style="border-style:none;" alt="" src="//googleads.g.doubleclick.net/pagead/viewthroughconversion/861099975/?guid=ON&amp;script=0"/>
+</div>
+</noscript>
+</body>
+</html>
