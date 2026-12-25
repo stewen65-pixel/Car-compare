@@ -712,23 +712,48 @@ def sync_market_images():
     for it in listings:
         img_rel = it.get("image")
         src_url = it.get("image_source_url")
-        if not img_rel or not src_url:
-            continue
-        dest_path = os.path.join(ROOT, "site", img_rel)
-        if not os.path.exists(dest_path) or os.path.getsize(dest_path) == 0:
-            os.makedirs(os.path.dirname(dest_path), exist_ok=True)
-            print(f"Downloading missing market image for {it.get('id')}: {src_url} -> {dest_path}")
+        if img_rel and src_url:
+            clean_rel = img_rel.split("?")[0]
+            dest_path = os.path.join(ROOT, "site", clean_rel)
+            if not os.path.exists(dest_path) or os.path.getsize(dest_path) == 0:
+                os.makedirs(os.path.dirname(dest_path), exist_ok=True)
+                try:
+                    req = urllib.request.Request(src_url, headers={
+                        "User-Agent": UA,
+                        "Referer": "https://sscars.com.tw/",
+                        "Accept": "image/avif,image/webp,image/apng,image/svg+xml,image/*,*/*;q=0.8"
+                    })
+                    with urllib.request.urlopen(req, timeout=30) as resp, open(dest_path, "wb") as out_f:
+                        out_f.write(resp.read())
+                    print(f"  ✓ Downloaded {dest_path} ({os.path.getsize(dest_path)} bytes)")
+                except Exception as e:
+                    print(f"  ✗ Failed downloading {src_url}: {e}", file=sys.stderr)
+
+        if "sscars" in it.get("id", "") and it.get("url"):
             try:
-                req = urllib.request.Request(src_url, headers={
-                    "User-Agent": UA,
-                    "Referer": "https://sscars.com.tw/",
-                    "Accept": "image/avif,image/webp,image/apng,image/svg+xml,image/*,*/*;q=0.8"
-                })
-                with urllib.request.urlopen(req, timeout=30) as resp, open(dest_path, "wb") as out_f:
-                    out_f.write(resp.read())
-                print(f"  ✓ Downloaded {dest_path} ({os.path.getsize(dest_path)} bytes)")
+                page_req = urllib.request.Request(it["url"], headers={"User-Agent": UA})
+                with urllib.request.urlopen(page_req, timeout=20) as p_resp:
+                    html_text = p_resp.read().decode("utf-8", errors="ignore")
+                found_imgs = re.findall(r'https://sscars\.com\.tw/wp-content/uploads/2026/12/[a-zA-Z0-9_-]+(?:-\d+x\d+)?\.jpg', html_text)
+                seen = set()
+                uniq_imgs = []
+                for u in found_imgs:
+                    clean_u = re.sub(r'-\d+x\d+\.jpg$', '.jpg', u)
+                    if clean_u not in seen:
+                        seen.add(clean_u)
+                        uniq_imgs.append(clean_u)
+                with open(os.path.join(ROOT, "site", "images", "market", "sscars_gallery.json"), "w", encoding="utf-8") as gf:
+                    json.dump(uniq_imgs, gf, indent=2)
+                for idx, u in enumerate(uniq_imgs[:6]):
+                    c_path = os.path.join(ROOT, "site", "images", "market", f"sscars_cand_{idx}.jpg")
+                    try:
+                        r = urllib.request.Request(u, headers={"User-Agent": UA, "Referer": "https://sscars.com.tw/"})
+                        with urllib.request.urlopen(r, timeout=20) as r_resp, open(c_path, "wb") as cf:
+                            cf.write(r_resp.read())
+                    except Exception as err:
+                        pass
             except Exception as e:
-                print(f"  ✗ Failed downloading {src_url}: {e}", file=sys.stderr)
+                print(f"Failed fetching gallery for {it.get('id')}: {e}")
 
 
 def cmd_run(max_items=3, dry_run=False, out_manifest="/tmp/ingested_requests.json"):
