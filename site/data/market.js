@@ -70,7 +70,7 @@ window.MARKET_DATA = {
       "status": "在庫",
       "url": "https://sscars.com.tw/listing/2024-volkswagen-golf-gti-%E8%87%AA%E6%8E%92-%E8%97%8D/",
       "image": "images/market/sscars-2024-golf-gti.jpg",
-      "image_source_url": "https://sscars.com.tw/wp-content/uploads/2026/12/9e62b06479933d3359abb6fdb340bd68-1024x768.jpg"
+      "image_source_url": "https://sscars.com.tw/wp-content/uploads/2026/12/9f430233bb6b2e8fbf770e11d86c6eb8.jpg"
     },
     {
       "id": "twgc91-2026-golf-gti-edition-50",

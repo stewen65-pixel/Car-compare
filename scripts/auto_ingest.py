@@ -729,32 +729,6 @@ def sync_market_images():
                 except Exception as e:
                     print(f"  ✗ Failed downloading {src_url}: {e}", file=sys.stderr)
 
-        if "sscars" in it.get("id", "") and it.get("url"):
-            try:
-                page_req = urllib.request.Request(it["url"], headers={"User-Agent": UA})
-                with urllib.request.urlopen(page_req, timeout=20) as p_resp:
-                    html_text = p_resp.read().decode("utf-8", errors="ignore")
-                found_imgs = re.findall(r'https://sscars\.com\.tw/wp-content/uploads/2026/12/[a-zA-Z0-9_-]+(?:-\d+x\d+)?\.jpg', html_text)
-                seen = set()
-                uniq_imgs = []
-                for u in found_imgs:
-                    clean_u = re.sub(r'-\d+x\d+\.jpg$', '.jpg', u)
-                    if clean_u not in seen:
-                        seen.add(clean_u)
-                        uniq_imgs.append(clean_u)
-                with open(os.path.join(ROOT, "site", "images", "market", "sscars_gallery.json"), "w", encoding="utf-8") as gf:
-                    json.dump(uniq_imgs, gf, indent=2)
-                for idx, u in enumerate(uniq_imgs[:6]):
-                    c_path = os.path.join(ROOT, "site", "images", "market", f"sscars_cand_{idx}.jpg")
-                    try:
-                        r = urllib.request.Request(u, headers={"User-Agent": UA, "Referer": "https://sscars.com.tw/"})
-                        with urllib.request.urlopen(r, timeout=20) as r_resp, open(c_path, "wb") as cf:
-                            cf.write(r_resp.read())
-                    except Exception as err:
-                        pass
-            except Exception as e:
-                print(f"Failed fetching gallery for {it.get('id')}: {e}")
-
 
 def cmd_run(max_items=3, dry_run=False, out_manifest="/tmp/ingested_requests.json"):
     sync_market_images()

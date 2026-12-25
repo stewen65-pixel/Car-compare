@@ -22,12 +22,25 @@ def push_files(file_rel_paths, commit_message):
     tree_items = []
     for rel_path in file_rel_paths:
         abs_path = os.path.join(ROOT, rel_path)
+        if not os.path.exists(abs_path):
+            tree_items.append({
+                "path": rel_path,
+                "mode": "100644",
+                "type": "blob",
+                "sha": None
+            })
+            print(f"  ✓ Delete entry for {rel_path}")
+            continue
         with open(abs_path, "rb") as f:
             b64_content = base64.b64encode(f.read()).decode("ascii")
+        blob_payload = {
+            "content": b64_content,
+            "encoding": "base64"
+        }
         res = subprocess.run([
             "gh", "api", "--method", "POST", f"/repos/{REPO}/git/blobs",
-            "-f", f"content={b64_content}", "-f", "encoding=base64"
-        ], capture_output=True, text=True, check=True)
+            "--input", "-"
+        ], input=json.dumps(blob_payload), text=True, capture_output=True, check=True)
         blob_sha = json.loads(res.stdout)["sha"]
         tree_items.append({
             "path": rel_path,
