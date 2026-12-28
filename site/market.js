@@ -178,6 +178,8 @@
     if (dealer === "阿慈車庫") return "dealer-badge-twgc";
     if (dealer === "杰運汽車") return "dealer-badge-jwin";
     if (dealer === "兩千好車") return "dealer-badge-2000";
+    if (dealer === "福川車業") return "dealer-badge-fulltrust";
+    if (dealer === "鑫總汽車") return "dealer-badge-piopro";
     return "dealer-badge-ss";
   }
 

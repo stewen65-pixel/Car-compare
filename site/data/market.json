@@ -1,6 +1,6 @@
 {
   "meta": {
-    "updated_at": "2026-12-28 10:52",
+    "updated_at": "2026-12-28 11:13",
     "dealerships": [
       {
         "name": "小施汽車",
@@ -21,6 +21,16 @@
         "name": "兩千好車",
         "url": "https://www.2000car.tw/usedcar/",
         "scanned": 36
+      },
+      {
+        "name": "福川車業",
+        "url": "https://fulltrust.com.tw/for-sale-vehicles?sold=exclude",
+        "scanned": 17
+      },
+      {
+        "name": "鑫總汽車",
+        "url": "https://piopro.com.tw/car-list",
+        "scanned": 110
       }
     ],
     "sheet_url": "https://docs.google.com/spreadsheets/d/1LWw7CCIp7U3L7szH9B_1hR6nxiJtMkG21ENfKABwi0o/edit",
@@ -47,6 +57,75 @@
     ]
   },
   "listings": [
+    {
+      "id": "fulltrust-2024-golf-gti-mk8",
+      "recorded_at": "2026-12-28",
+      "dealer": "福川車業",
+      "candidate_model": "Golf GTI / R",
+      "candidate_id": "volkswagen-golf-gti",
+      "trim": "2024 VW Golf GTI MK8（皮椅／通風椅）",
+      "year": 2024,
+      "price_wan": 123.8,
+      "price_note": "",
+      "msrp_wan": 173.8,
+      "mileage_km": 33000,
+      "color": "白",
+      "color_hex": "#f2f2ef",
+      "condition": "原鈑件、原廠品皆留存、剛保養、輪胎剛換新、里程保證、附德國萊因／GOO 認證書（新北五股）",
+      "mods": "Uni ECU+TCU 2 階、MST 進氣、極緻全段閥門排氣管、燻黑尾燈；HK 音響 / HUD / 全景天窗 / Vienna 通風加熱皮椅 / 矩陣 LED 頭燈 / IQ.DRIVE",
+      "has_mods": true,
+      "has_warranty": false,
+      "status": "在庫",
+      "url": "https://fulltrust.com.tw/for-sale-vehicles/vw-golf-gti-mk8-3",
+      "image": "images/market/fulltrust-2024-golf-gti-mk8.jpg",
+      "image_source_url": "https://fulltrust.com.tw/wp-content/uploads/2026/12/1-4.jpg"
+    },
+    {
+      "id": "piopro-2023-bmw-320i-touring",
+      "recorded_at": "2026-12-28",
+      "dealer": "鑫總汽車",
+      "candidate_model": "BMW 3 Series Touring",
+      "candidate_id": "bmw-320i-touring-m-racing",
+      "trim": "2023 BMW 320i M Sport 3-Series Touring（G21）",
+      "year": 2023,
+      "price_wan": 166.8,
+      "price_note": "",
+      "msrp_wan": 264.0,
+      "mileage_km": 42000,
+      "color": "白",
+      "color_hex": "#f2f2ef",
+      "condition": "2022-09 出廠 / 2023-03 領牌、鑫總汽車第三方鑑定現車、提供原廠規格保修",
+      "mods": "無標註改裝；原廠 M Sport Touring 規格",
+      "has_mods": false,
+      "has_warranty": false,
+      "status": "在庫",
+      "url": "https://piopro.com.tw/car/show/01M8WY950ECEWHQE1MQAAH1VMG",
+      "image": "images/market/piopro-2023-bmw-320i-touring.jpg",
+      "image_source_url": "https://firebasestorage.googleapis.com/v0/b/probe-car.firebasestorage.app/o/cars%2F01M8WY950ECEWHQE1MQAAH1VMG%2Fimages%2F1798008049906-74ts8en4o7.jpg?alt=media"
+    },
+    {
+      "id": "piopro-2023-audi-rs4-avant",
+      "recorded_at": "2026-12-28",
+      "dealer": "鑫總汽車",
+      "candidate_model": "Audi A4 Avant",
+      "candidate_id": "audi-a4-avant-40-tfsi-s-line",
+      "trim": "2023 Audi RS 4 Avant（2.9T 性能頂規・更高階）",
+      "year": 2023,
+      "price_wan": 328.8,
+      "price_note": "",
+      "msrp_wan": 527.0,
+      "mileage_km": 33000,
+      "color": "灰",
+      "color_hex": "#6b7280",
+      "condition": "2022-09 出廠 / 2022-11 領牌、2.9T 四驅、鑫總汽車第三方鑑定現車",
+      "mods": "原廠跑車化排氣系統、跑車化外觀／內裝套件、全景天窗、360 環景、ACC、特選高階音響、電動記憶座椅",
+      "has_mods": true,
+      "has_warranty": false,
+      "status": "在庫",
+      "url": "https://piopro.com.tw/car/show/Ig4Yt4",
+      "image": "images/market/piopro-2023-audi-rs4-avant.webp",
+      "image_source_url": "https://firebasestorage.googleapis.com/v0/b/probe-car.firebasestorage.app/o/cars%2FIg4Yt4%2Fimages%2F1793595375026-2cq2kcj3kyk.webp?alt=media"
+    },
     {
       "id": "jwincar-audi-a4-avant-2021-40-tfsi-s-line-acc-y47617",
       "recorded_at": "2026-12-28",

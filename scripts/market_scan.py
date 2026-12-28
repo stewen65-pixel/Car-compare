@@ -489,6 +489,160 @@ def scan_2000car():
     }
 
 
+def _unwrap_next_img(raw_url: str, base: str) -> str:
+    if not raw_url:
+        return ""
+    u = html_mod.unescape(raw_url)
+    if "/_next/image" in u:
+        qs = urllib.parse.parse_qs(urllib.parse.urlsplit(u).query)
+        if qs.get("url"):
+            return qs["url"][0]
+    return urllib.parse.urljoin(base, u)
+
+
+def scan_fulltrust():
+    """Scan 福川車業 (fulltrust.com.tw) available-only listings (?sold=exclude)."""
+    items_by_url = {}
+    ok_pages = 0
+    total_cards = 0
+
+    for page in range(1, 10):
+        url = (
+            "https://fulltrust.com.tw/for-sale-vehicles?sold=exclude"
+            if page == 1
+            else f"https://fulltrust.com.tw/for-sale-vehicles?sold=exclude&p={page}"
+        )
+        st, txt = fetch_text(url)
+        if st != 200 or not txt:
+            break
+        ok_pages += 1
+        matches = list(re.finditer(r'<a[^>]+href="(/for-sale-vehicles/[^"?#]+)"[^>]*>(.*?)</a>', txt, re.S))
+        page_new = 0
+        for m in matches:
+            slug_path = m.group(1).strip()
+            car_url = f"https://fulltrust.com.tw{slug_path}"
+            nurl = norm_url(car_url)
+            if nurl in items_by_url:
+                continue
+            card_html = m.group(2)
+            card_txt = strip_html(card_html)
+            if not card_txt or "已售出" in card_txt or "已收訂" in card_txt:
+                continue
+            p_m = re.search(r"\$\s*([\d,]+)", card_txt)
+            price_wan = round(int(p_m.group(1).replace(",", "")) / 10000.0, 2) if p_m else None
+            km_m = re.search(r"([\d,]+)\s*公里", card_txt)
+            mileage_km = int(km_m.group(1).replace(",", "")) if km_m else None
+            yr_m = re.search(r"\b(20\d{2}|199\d)\b", card_txt)
+            year = int(yr_m.group(1)) if yr_m else None
+            img_m = re.search(r'src="([^"]+)"', card_html)
+            img_url = _unwrap_next_img(img_m.group(1), "https://fulltrust.com.tw") if img_m else ""
+            # Extract clean title (remove leading number/brand/location and trailing specs)
+            title = re.sub(r"^\d+\s+", "", card_txt)
+            title = re.sub(r"\s+[\d,]+\s*公里.*$", "", title).strip()
+            color, color_hex = detect_color(card_txt)
+            items_by_url[nurl] = {
+                "dealer": "福川車業",
+                "url": car_url,
+                "title": title,
+                "price_wan": price_wan,
+                "year": year,
+                "mileage_km": mileage_km,
+                "color": color,
+                "color_hex": color_hex,
+                "desc": card_txt,
+                "image_url": img_url,
+            }
+            page_new += 1
+            total_cards += 1
+        if page_new == 0:
+            break
+
+    return {
+        "ok": ok_pages >= 1 and total_cards > 0,
+        "scanned": total_cards,
+        "items": items_by_url,
+    }
+
+
+def scan_piopro():
+    """Scan 鑫總汽車 (piopro.com.tw/car-list?page=N)."""
+    items_by_url = {}
+    ok_pages = 0
+    total_cards = 0
+
+    for page in range(1, 25):
+        url = f"https://piopro.com.tw/car-list?page={page}"
+        st, txt = fetch_text(url)
+        if st != 200 or not txt:
+            break
+        ok_pages += 1
+        # Only parse main card-list (before recommended sections)
+        main_section = txt.split('<div class="card-list-wrap">', 1)
+        if len(main_section) < 2:
+            break
+        chunk = main_section[1].split("</ul>", 1)[0]
+        blocks = chunk.split('<li class="card-list__item">')[1:]
+        if not blocks:
+            break
+        page_new = 0
+        for blk in blocks:
+            m_href = re.search(r'href="(car/show/[^"]+)"', blk)
+            if not m_href:
+                continue
+            car_url = f"https://piopro.com.tw/{m_href.group(1).lstrip('/')}"
+            nurl = norm_url(car_url)
+            if nurl in items_by_url:
+                continue
+            if re.search(r"已售出|已收訂|已成交", blk):
+                continue
+            m_brand = re.search(r'class="card-brand"[^>]*>(.*?)</p>', blk, re.S)
+            m_title = re.search(r'class="card-title"[^>]*>(.*?)</h3>', blk, re.S)
+            brand = strip_html(m_brand.group(1)) if m_brand else ""
+            raw_title = strip_html(m_title.group(1)) if m_title else ""
+            m_yr = re.search(r"<dt>年式</dt>\s*<dd>(.*?)</dd>", blk, re.S)
+            year = int(re.search(r"(20\d{2})", m_yr.group(1)).group(1)) if (m_yr and re.search(r"(20\d{2})", m_yr.group(1))) else None
+            m_km = re.search(r"<dt>公里數</dt>\s*<dd>(.*?)</dd>", blk, re.S)
+            km_str = re.sub(r"[^\d]", "", m_km.group(1)) if m_km else ""
+            mileage_km = int(km_str) if km_str else None
+            m_p = re.search(r"<dt>價格</dt>\s*<dd>(.*?)</dd>", blk, re.S)
+            price_wan = parse_price_wan(strip_html(m_p.group(1))) if m_p else None
+            m_img = re.search(r'<img[^>]+src="([^"]+)"', blk)
+            img_url = html_mod.unescape(m_img.group(1)) if m_img else ""
+
+            full_title = f"{year or ''} {brand} {raw_title}".strip()
+            # PioPro card titles omit "Touring" for BMW 3-Series; check detail <title> for BMW 3-series candidates
+            if brand.upper() == "BMW" and re.search(r"\b(320i|330i|m340i|m3)\b", raw_title, re.I):
+                dst, dtxt = fetch_text(car_url)
+                if dst == 200 and dtxt:
+                    tm = re.search(r"<title>(.*?)</title>", dtxt, re.S)
+                    if tm:
+                        full_title = strip_html(tm.group(1)).split("｜")[0].strip()
+
+            color, color_hex = detect_color(full_title)
+            items_by_url[nurl] = {
+                "dealer": "鑫總汽車",
+                "url": car_url,
+                "title": full_title,
+                "price_wan": price_wan,
+                "year": year,
+                "mileage_km": mileage_km,
+                "color": color,
+                "color_hex": color_hex,
+                "desc": full_title,
+                "image_url": img_url,
+            }
+            page_new += 1
+            total_cards += 1
+        if page_new == 0:
+            break
+
+    return {
+        "ok": ok_pages >= 1 and total_cards > 0,
+        "scanned": total_cards,
+        "items": items_by_url,
+    }
+
+
 # ── Live HTML Verification (Anti-False-Alarm Guardrail) ──────────────
 
 def verify_live_page(dealer: str, url: str):
@@ -527,6 +681,28 @@ def verify_live_page(dealer: str, url: str):
         price_wan = round(float(p_m.group(1)), 2) if p_m else None
         img_m = re.search(r'(https?://(?:www\.jwincar\.com\.tw/Upload/publish|photo\.8891\.com\.tw)/[^"\']+\.(?:jpg|jpeg|png|webp))', txt, re.I)
         img_url = img_m.group(1) if img_m else ""
+        return {"alive": True, "price_wan": price_wan, "image_url": img_url}
+
+    if dealer == "福川車業":
+        if re.search(r"<title>[^<]*404|找不到", txt, re.I):
+            return {"alive": False, "price_wan": None, "image_url": ""}
+        # Check main section before recommended cars for 已售出
+        main_txt = strip_html(txt.split("相關車款", 1)[0] if "相關車款" in txt else txt[:20000])
+        if re.search(r"已售出|已收訂|已成交", main_txt[:4000]):
+            return {"alive": False, "price_wan": None, "image_url": ""}
+        p_m = re.search(r"\$\s*([\d,]{6,})", main_txt)
+        price_wan = round(int(p_m.group(1).replace(",", "")) / 10000.0, 2) if p_m else None
+        og_img = re.search(r'property="og:image"[^>]+content="([^"]+)"', txt)
+        img_url = _unwrap_next_img(og_img.group(1), "https://fulltrust.com.tw") if og_img else ""
+        return {"alive": True, "price_wan": price_wan, "image_url": img_url}
+
+    if dealer == "鑫總汽車":
+        if re.search(r"<title>[^<]*404|找不到", txt, re.I) or "已售出" in txt[:6000]:
+            return {"alive": False, "price_wan": None, "image_url": ""}
+        p_m = re.search(r"(\d+(?:\.\d+)?)\s*萬", strip_html(txt[:12000]))
+        price_wan = round(float(p_m.group(1)), 2) if p_m else None
+        img_m = re.search(r'(https://(?:firebasestorage\.googleapis\.com|ucar-tw\.storage\.googleapis\.com)/[^\s"\'<>]+)', txt)
+        img_url = html_mod.unescape(img_m.group(1)) if img_m else ""
         return {"alive": True, "price_wan": price_wan, "image_url": img_url}
 
     # 兩千好車
@@ -621,12 +797,14 @@ def main():
     market_data = json.load(open(MARKET_JSON, encoding="utf-8"))
     old_listings = market_data["listings"]
 
-    print(f"[{now_str}] Scanning 4 dealerships for {len(active_ids)} candidate models...")
+    print(f"[{now_str}] Scanning 6 dealerships for {len(active_ids)} candidate models...")
     scans = {
         "小施汽車": scan_vehica_dealer("小施汽車", "https://sscars.com.tw"),
         "阿慈車庫": scan_vehica_dealer("阿慈車庫", "https://www.twgc91.com"),
         "杰運汽車": scan_jwincar(),
         "兩千好車": scan_2000car(),
+        "福川車業": scan_fulltrust(),
+        "鑫總汽車": scan_piopro(),
     }
     for dname, res in scans.items():
         print(f"  - {dname}: ok={res['ok']}, scanned={res['scanned']}, fetched={len(res['items'])}")
@@ -704,8 +882,15 @@ def main():
                 changed = True
             updated_listings.append(item)
 
-    # 2. Discover new matching listings across all 4 dealers
-    dealer_prefix = {"小施汽車": "sscars", "阿慈車庫": "twgc91", "杰運汽車": "jwincar", "兩千好車": "2000car"}
+    # 2. Discover new matching listings across all 6 dealers
+    dealer_prefix = {
+        "小施汽車": "sscars",
+        "阿慈車庫": "twgc91",
+        "杰運汽車": "jwincar",
+        "兩千好車": "2000car",
+        "福川車業": "fulltrust",
+        "鑫總汽車": "piopro",
+    }
     existing_ids = {x["id"] for x in updated_listings}
 
     for dealer, scan in scans.items():
@@ -771,9 +956,9 @@ def main():
 
     # Build summary
     lines = [
-        f"## 🚗 四家中古車行定時巡檢報告（{now_str}）",
+        f"## 🚗 六家中古車行定時巡檢報告（{now_str}）",
         "",
-        f"- **掃描車行**：小施汽車 ({scans['小施汽車']['scanned']})、阿慈車庫 ({scans['阿慈車庫']['scanned']})、杰運汽車 ({scans['杰運汽車']['scanned']})、兩千好車 ({scans['兩千好車']['scanned']})",
+        f"- **掃描車行**：小施汽車 ({scans['小施汽車']['scanned']})、阿慈車庫 ({scans['阿慈車庫']['scanned']})、杰運汽車 ({scans['杰運汽車']['scanned']})、兩千好車 ({scans['兩千好車']['scanned']})、福川車業 ({scans['福川車業']['scanned']})、鑫總汽車 ({scans['鑫總汽車']['scanned']})",
         f"- **目前追蹤**：在庫 **{active_cnt}** 輛／歷史已下架保留 **{delisted_cnt}** 輛（共 {len(updated_listings)} 輛）",
         f"- **新上架**：{len(events['new_listings'])} 輛｜**降價**：{len(events['price_drops'])} 輛｜**新下架（已保留）**：{len(events['delisted'])} 輛",
         "",
@@ -814,6 +999,8 @@ def main():
         {"name": "阿慈車庫", "url": "https://www.twgc91.com/search/?current-page=1&sort-by=newest", "scanned": scans["阿慈車庫"]["scanned"]},
         {"name": "杰運汽車", "url": "https://www.jwincar.com.tw/p1_buy.php", "scanned": scans["杰運汽車"]["scanned"]},
         {"name": "兩千好車", "url": "https://www.2000car.tw/usedcar/", "scanned": scans["兩千好車"]["scanned"]},
+        {"name": "福川車業", "url": "https://fulltrust.com.tw/for-sale-vehicles?sold=exclude", "scanned": scans["福川車業"]["scanned"]},
+        {"name": "鑫總汽車", "url": "https://piopro.com.tw/car-list", "scanned": scans["鑫總汽車"]["scanned"]},
     ]
     market_data["meta"]["tracked_candidate_ids"] = [c["id"] for c in cars]
     market_data["meta"]["zero_inventory_models"] = [
