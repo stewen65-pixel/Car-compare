@@ -1,22 +1,22 @@
 // Auto-generated market listings data
 window.MARKET_DATA = {
   "meta": {
-    "updated_at": "2026-12-28 11:13",
+    "updated_at": "2026-12-28 17:02",
     "dealerships": [
       {
         "name": "小施汽車",
         "url": "https://sscars.com.tw/search/?current-page=1&sort-by=newest",
-        "scanned": 100
+        "scanned": 111
       },
       {
         "name": "阿慈車庫",
         "url": "https://www.twgc91.com/search/?current-page=1&sort-by=newest",
-        "scanned": 237
+        "scanned": 227
       },
       {
         "name": "杰運汽車",
         "url": "https://www.jwincar.com.tw/p1_buy.php",
-        "scanned": 439
+        "scanned": 433
       },
       {
         "name": "兩千好車",
@@ -237,12 +237,13 @@ window.MARKET_DATA = {
       "mods": "迎風面犀牛皮含前擋、全段排氣管（不亮燈直通當派＋中尾段閥門尾桶）、小鴨尾、3M 極黑頂級隔熱紙、日本 PMU H+ 來令片／金屬油管／PMU 煞車油、MST 進氣組、Forge 外洩裝置、全車鍍膜含玻璃",
       "has_mods": true,
       "has_warranty": false,
-      "status": "在庫",
+      "status": "已下架",
       "url": "https://www.twgc91.com/listing/2026-volkswagen-golf-gti/",
       "image": "images/market/twgc91-2026-golf-gti.jpg",
       "image_source_url": "https://www.twgc91.com/wp-content/uploads/2026/12/S__104202301_0.jpg",
       "original_price_wan": 139.8,
-      "price_dropped": true
+      "price_dropped": true,
+      "delisted_at": "2026-12-28"
     },
     {
       "id": "twgc91-2024-golf-gti-3w",
@@ -285,10 +286,11 @@ window.MARKET_DATA = {
       "mods": "無標註改裝",
       "has_mods": false,
       "has_warranty": false,
-      "status": "在庫",
+      "status": "已下架",
       "url": "https://www.twgc91.com/listing/2021-volkswagen-golf-gti/",
       "image": "images/market/twgc91-2021-golf-gti.jpg",
-      "image_source_url": "https://www.twgc91.com/wp-content/uploads/2026/12/S__1686953987_0.jpg"
+      "image_source_url": "https://www.twgc91.com/wp-content/uploads/2026/12/S__1686953987_0.jpg",
+      "delisted_at": "2026-12-28"
     },
     {
       "id": "jwincar-47890-golf-gti",
@@ -654,11 +656,10 @@ window.MARKET_DATA = {
       "mods": "無改裝；升級 360 度環景系統、M Sport 套件、電動尾門、CarPlay",
       "has_mods": true,
       "has_warranty": false,
-      "status": "已下架",
+      "status": "在庫",
       "url": "https://www.2000car.tw/car/2019%e5%b9%b4-bmw-330i-touring-2-0/",
       "image": "images/market/2000car-2019-bmw-g21-330i.webp",
-      "image_source_url": "https://www.2000car.tw/wp-content/uploads/%E5%B0%81%E9%9D%A2-1-768x432.webp",
-      "delisted_at": "2026-12-23"
+      "image_source_url": "https://www.2000car.tw/wp-content/uploads/%E5%B0%81%E9%9D%A2-1-768x432.webp"
     }
   ]
 };
