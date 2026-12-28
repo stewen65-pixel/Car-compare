@@ -566,14 +566,14 @@ def download_image(img_url: str, dest_path: str, referer: str = "") -> bool:
         return False
 
 
-def update_html_badges(count: int, ver: str):
+def update_html_badges(active_count: int, total_count: int, ver: str):
     for path in HTML_FILES:
         if not os.path.exists(path):
             continue
         txt = open(path, encoding="utf-8").read()
-        txt = re.sub(r"市面二手車（\d+）", f"市面二手車（{count}）", txt)
-        txt = re.sub(r'id="market-count-tab">\d+<', f'id="market-count-tab">{count}<', txt)
-        txt = re.sub(r"顯示全部 \d+ 輛追蹤紀錄", f"顯示全部 {count} 輛追蹤紀錄", txt)
+        txt = re.sub(r"市面二手車（\d+）", f"市面二手車（{active_count}）", txt)
+        txt = re.sub(r'id="market-count-tab">\d+<', f'id="market-count-tab">{total_count}<', txt)
+        txt = re.sub(r"顯示全部 \d+ 輛追蹤紀錄", f"顯示全部 {total_count} 輛追蹤紀錄", txt)
         txt = re.sub(r"\?v=2026\d{4}-\d{4}", f"?v={ver}", txt)
         open(path, "w", encoding="utf-8").write(txt)
 
@@ -605,7 +605,6 @@ def notify_webhook(market_data: dict, events: dict):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--dry-run", action="store_true", help="Scan & print diff without writing files")
-    ap.add_argument("--keep-delisted", action="store_true", help="Mark expired cars as 已下架 instead of removing")
     ap.add_argument("--summary-out", default="", help="Write Markdown patrol summary to this file")
     args = ap.parse_args()
 
@@ -635,29 +634,20 @@ def main():
     events = {
         "new_listings": [],
         "price_drops": [],
-        "removed": [],
+        "delisted": [],
         "restored": [],
     }
     changed = False
 
     existing_urls = set()
     updated_listings = []
-    images_to_delete = []
 
-    # 1. Check all existing tracked listings
+    # 1. Check all existing tracked listings (NEVER delete sold/delisted history!)
     for item in old_listings:
         dealer = item.get("dealer", "")
         nurl = norm_url(item.get("url", ""))
         existing_urls.add(nurl)
         scan = scans.get(dealer)
-
-        # If candidate was removed from cars.json, drop it
-        if item.get("candidate_id") not in active_ids:
-            events["removed"].append(f"{dealer} {item['trim']}（候選清單已移除）")
-            if item.get("image"):
-                images_to_delete.append(os.path.join(ROOT, "site", item["image"].split("?")[0]))
-            changed = True
-            continue
 
         if not scan or not scan["ok"]:
             # Dealer temporarily unreachable — keep unchanged
@@ -701,24 +691,18 @@ def main():
 
             updated_listings.append(item)
         else:
-            # Missing from dealer list — double-verify direct URL before removing/delisting!
-            v = verify_live_page(dealer, item["url"])
-            if v["alive"]:
-                # Still live on its own page (e.g. pagination miss); keep it
+            # Already marked 已下架 — preserve as-is for depreciation tracking
+            if item.get("status") == "已下架":
                 updated_listings.append(item)
-            else:
-                if args.keep_delisted:
-                    if item.get("status") != "已下架":
-                        item["status"] = "已下架"
-                        item["delisted_at"] = today
-                        events["removed"].append(f"{dealer} {item['trim']}（已標記下架）")
-                        changed = True
-                    updated_listings.append(item)
-                else:
-                    events["removed"].append(f"{dealer} {item['trim']}（已售出／下架，已移除）")
-                    if item.get("image"):
-                        images_to_delete.append(os.path.join(ROOT, "site", item["image"].split("?")[0]))
-                    changed = True
+                continue
+            # Missing from dealer list — double-verify direct URL before marking 已下架
+            v = verify_live_page(dealer, item["url"])
+            if not v["alive"]:
+                item["status"] = "已下架"
+                item["delisted_at"] = today
+                events["delisted"].append(f"{dealer} {item['trim']}（已標記下架，保留紀錄）")
+                changed = True
+            updated_listings.append(item)
 
     # 2. Discover new matching listings across all 4 dealers
     dealer_prefix = {"小施汽車": "sscars", "阿慈車庫": "twgc91", "杰運汽車": "jwincar", "兩千好車": "2000car"}
@@ -782,16 +766,19 @@ def main():
             events["new_listings"].append(f"{dealer} {live['title']}（{price_wan}萬）")
             changed = True
 
+    active_cnt = len([x for x in updated_listings if x.get("status") == "在庫"])
+    delisted_cnt = len(updated_listings) - active_cnt
+
     # Build summary
     lines = [
         f"## 🚗 四家中古車行定時巡檢報告（{now_str}）",
         "",
         f"- **掃描車行**：小施汽車 ({scans['小施汽車']['scanned']})、阿慈車庫 ({scans['阿慈車庫']['scanned']})、杰運汽車 ({scans['杰運汽車']['scanned']})、兩千好車 ({scans['兩千好車']['scanned']})",
-        f"- **目前追蹤在庫**：**{len([x for x in updated_listings if x.get('status') == '在庫'])}** 輛（總筆數 {len(updated_listings)}）",
-        f"- **新上架**：{len(events['new_listings'])} 輛｜**降價**：{len(events['price_drops'])} 輛｜**移除過期／下架**：{len(events['removed'])} 輛",
+        f"- **目前追蹤**：在庫 **{active_cnt}** 輛／歷史已下架保留 **{delisted_cnt}** 輛（共 {len(updated_listings)} 輛）",
+        f"- **新上架**：{len(events['new_listings'])} 輛｜**降價**：{len(events['price_drops'])} 輛｜**新下架（已保留）**：{len(events['delisted'])} 輛",
         "",
     ]
-    for label, key in [("🆕 新上架", "new_listings"), ("🔻 確認降價", "price_drops"), ("🗑️ 過期／已下架", "removed"), ("🔄 恢復在庫", "restored")]:
+    for label, key in [("🆕 新上架", "new_listings"), ("🔻 確認降價", "price_drops"), ("🏷️ 已下架（保留紀錄）", "delisted"), ("🔄 恢復在庫", "restored")]:
         if events[key]:
             lines.append(f"### {label}")
             for msg in events[key]:
@@ -816,17 +803,8 @@ def main():
         return
 
     if not changed:
-        # No listing changes; skip noisy commits
         print("\nNo data changes — skipping file writes and commit.")
         return
-
-    # Delete orphaned images of pruned listings
-    referenced_imgs = {x.get("image", "").split("?")[0] for x in updated_listings if x.get("image")}
-    for img_path in images_to_delete:
-        rel = os.path.relpath(img_path, os.path.join(ROOT, "site"))
-        if rel not in referenced_imgs and os.path.exists(img_path):
-            os.remove(img_path)
-            print(f"  ✓ Removed expired image: {rel}")
 
     # Update metadata & save
     active_cand_ids = {x["candidate_id"] for x in updated_listings if x.get("status") == "在庫"}
@@ -850,9 +828,9 @@ def main():
         json.dump(market_data, f, ensure_ascii=False, indent=2)
         f.write(";\n")
 
-    update_html_badges(len(updated_listings), ver_str)
+    update_html_badges(active_cnt, len(updated_listings), ver_str)
     notify_webhook(market_data, events)
-    print(f"\n✓ Updated market.json / market.js ({len(updated_listings)} listings) and HTML cache-busters.")
+    print(f"\n✓ Updated market.json / market.js (active={active_cnt}, delisted={delisted_cnt}) and HTML cache-busters.")
 
 
 if __name__ == "__main__":
