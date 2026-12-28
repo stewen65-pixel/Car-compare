@@ -1,0 +1,103 @@
+name: Used-Car Market Patrol (4 Dealers, 0-Cost Cloud)
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Dry run only (inspect 4 dealers without committing)"
+        type: boolean
+        required: false
+        default: false
+  schedule:
+    # 每日台灣時間 10:00（UTC 02:00）與 17:00（UTC 09:00）自動巡檢 4 家車行
+    # 完全於 GitHub Actions 雲端執行，不會在 Antigravity 開啟任何新對話
+    - cron: "0 2,9 * * *"
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: market-scan
+  cancel-in-progress: false
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    outputs:
+      pushed: ${{ steps.commit_push.outputs.pushed }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Set up Node.js (for JS syntax check)
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Run 4-dealership market patrol
+        env:
+          MARKET_WEBHOOK_URL: ${{ secrets.MARKET_WEBHOOK_URL }}
+          MARKET_WEBHOOK_SECRET: ${{ secrets.MARKET_WEBHOOK_SECRET }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          if [ "$DRY_RUN" = "true" ]; then
+            python3 scripts/market_scan.py --dry-run
+          else
+            python3 scripts/market_scan.py
+          fi
+
+      - name: Validate generated JSON & JS
+        run: |
+          node --check site/data/market.js
+          node --check site/market.js
+          python3 -c "import json; d=json.load(open('site/data/market.json')); print('Validated listings:', len(d['listings']))"
+
+      - name: Commit and push if market data changed
+        id: commit_push
+        run: |
+          if [ -z "$(git status --porcelain site/)" ]; then
+            echo "pushed=false" >> "$GITHUB_OUTPUT"
+            echo "No market changes to commit."
+            exit 0
+          fi
+          git config user.name "car-compare-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add site/
+          git commit -m "Market patrol: sync 4-dealer inventory"
+          git pull --rebase origin main
+          git push origin main
+          echo "pushed=true" >> "$GITHUB_OUTPUT"
+
+  deploy_pages:
+    needs: scan
+    if: needs.scan.outputs.pushed == 'true'
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    concurrency:
+      group: "pages"
+      cancel-in-progress: false
+    steps:
+      - name: Checkout latest main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+      - name: Upload site artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: "./site"
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

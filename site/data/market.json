@@ -1,6 +1,6 @@
 {
   "meta": {
-    "updated_at": "2026-12-25 10:00",
+    "updated_at": "2026-12-28 10:52",
     "dealerships": [
       {
         "name": "小施汽車",
@@ -10,27 +10,26 @@
       {
         "name": "阿慈車庫",
         "url": "https://www.twgc91.com/search/?current-page=1&sort-by=newest",
-        "scanned": 254
+        "scanned": 237
       },
       {
         "name": "杰運汽車",
         "url": "https://www.jwincar.com.tw/p1_buy.php",
-        "scanned": 438
+        "scanned": 439
       },
       {
         "name": "兩千好車",
         "url": "https://www.2000car.tw/usedcar/",
-        "scanned": 34
+        "scanned": 36
       }
     ],
     "sheet_url": "https://docs.google.com/spreadsheets/d/1LWw7CCIp7U3L7szH9B_1hR6nxiJtMkG21ENfKABwi0o/edit",
     "zero_inventory_models": [
-      "Volkswagen Golf R Variant",
-      "Volkswagen Passat 430 TSI R-Line Performance",
-      "Subaru WRX tS Wagon 2.4 ES",
+      "WRX tS Wagon 2.4 ES",
+      "Passat 430 TSI R-Line Performance",
+      "The Golf R Variant（Mk8.5）",
       "MAZDA CX-60 33T AWD Premium Sport",
-      "TOYOTA GR YARIS",
-      "Audi A4 Avant 40 TFSI S line 運動版（含 45 TFSI quattro S line 以上）"
+      "GR YARIS AT（暴力鴨・8速自排）"
     ],
     "tracked_candidate_ids": [
       "audi-a4-avant-40-tfsi-s-line",
@@ -48,6 +47,52 @@
     ]
   },
   "listings": [
+    {
+      "id": "jwincar-audi-a4-avant-2021-40-tfsi-s-line-acc-y47617",
+      "recorded_at": "2026-12-28",
+      "dealer": "杰運汽車",
+      "candidate_model": "Audi A4 Avant",
+      "candidate_id": "audi-a4-avant-40-tfsi-s-line",
+      "trim": "2021年式 Audi A4 Avant 40 TFSI S line（2020出廠）",
+      "year": 2020,
+      "price_wan": 81.99,
+      "price_note": "",
+      "msrp_wan": 230.0,
+      "mileage_km": 108381,
+      "color": "灰",
+      "color_hex": "#6b7280",
+      "condition": "杰運新竹、實車實價、第三方認證書、五大保證",
+      "mods": "S line 空力套件、雙前跑車座椅；ACC 跟車 / 車道維持輔助 / 盲點偵測",
+      "has_mods": false,
+      "has_warranty": false,
+      "status": "在庫",
+      "url": "https://www.jwincar.com.tw/p1_buy_detail.php?detail_PKey=47617",
+      "image": "images/market/jwincar-audi-a4-avant-2021-40-tfsi-s-line-acc-y47617.jpg",
+      "image_source_url": "https://photo.8891.com.tw/2026/07/30/17853955691031983162.jpg"
+    },
+    {
+      "id": "jwincar-2023-bmw-330i-touring-m-sport-rp-idrive-y49009",
+      "recorded_at": "2026-12-28",
+      "dealer": "杰運汽車",
+      "candidate_model": "BMW 3 Series Touring",
+      "candidate_id": "bmw-320i-touring-m-racing",
+      "trim": "2023 BMW G21 330i Touring M Sport（Racing Package・更高階）",
+      "year": 2023,
+      "price_wan": 179.99,
+      "price_note": "",
+      "msrp_wan": 297.0,
+      "mileage_km": 102522,
+      "color": "白",
+      "color_hex": "#f2f2ef",
+      "condition": "杰運濱江、實車實價、第三方認證書、五大保證",
+      "mods": "原廠選配 Racing Package（黑化水箱罩／輪圈／紅色 M 煞車）；iDrive 8.0 / 全景天窗 / HUD / HK 音響 / 360 環景",
+      "has_mods": true,
+      "has_warranty": false,
+      "status": "在庫",
+      "url": "https://www.jwincar.com.tw/p1_buy_detail.php?detail_PKey=49009",
+      "image": "images/market/jwincar-2023-bmw-330i-touring-m-sport-rp-idrive-y49009.jpg",
+      "image_source_url": "https://photo.8891.com.tw/2026/12/22/17979343953898515567.jpg"
+    },
     {
       "id": "sscars-2024-golf-gti",
       "recorded_at": "2026-12-25",
@@ -102,7 +147,7 @@
       "candidate_id": "volkswagen-golf-gti",
       "trim": "2026 Volkswagen Golf GTI (Mk8.5)",
       "year": 2026,
-      "price_wan": 138.8,
+      "price_wan": 139.8,
       "price_note": "",
       "msrp_wan": 159.8,
       "mileage_km": 4000,
@@ -141,29 +186,6 @@
       "url": "https://www.twgc91.com/listing/2024-volkswagen-golf-gti/",
       "image": "images/market/twgc91-2024-golf-gti-3w.jpg",
       "image_source_url": "https://www.twgc91.com/wp-content/uploads/2026/11/gc91-sale_gti_24_01.jpg"
-    },
-    {
-      "id": "twgc91-2024-golf-gti-6w",
-      "recorded_at": "2026-12-21",
-      "dealer": "阿慈車庫",
-      "candidate_model": "Golf GTI / R",
-      "candidate_id": "volkswagen-golf-gti",
-      "trim": "2024 Volkswagen Golf GTI",
-      "year": 2024,
-      "price_wan": 115.8,
-      "price_note": "",
-      "msrp_wan": 173.8,
-      "mileage_km": 60000,
-      "color": "白",
-      "color_hex": "#f2f2ef",
-      "condition": "原鈑件、新車原廠保固至 2028/12/28、已做大保養、五大保證",
-      "mods": "無標註改裝；HK 音響 / HUD / 駕駛座電動椅 / ACC 全速域",
-      "has_mods": false,
-      "has_warranty": true,
-      "status": "在庫",
-      "url": "https://www.twgc91.com/listing/2024-volkswagen-gti/",
-      "image": "images/market/twgc91-2024-golf-gti-6w.jpg",
-      "image_source_url": "https://www.twgc91.com/wp-content/uploads/2026/10/176392_0.jpg"
     },
     {
       "id": "twgc91-2021-golf-gti",
@@ -208,7 +230,7 @@
       "has_warranty": false,
       "status": "在庫",
       "url": "https://www.jwincar.com.tw/p1_buy_detail.php?detail_PKey=47890",
-      "image": "images/market/jwincar-47890-golf-gti.jpg?v=20261222-0151",
+      "image": "images/market/jwincar-47890-golf-gti.jpg",
       "image_source_url": "https://www.jwincar.com.tw/Upload/publish/20260720/publish_202607201248024.jpg"
     },
     {
@@ -390,11 +412,10 @@
       "mods": "升級空力套件、360 環景、麂皮方向盤、Brembo 卡鉗、VIP FF550 鋁圈；B&O 音響 / HUD",
       "has_mods": true,
       "has_warranty": true,
-      "status": "已下架",
+      "status": "在庫",
       "url": "https://www.twgc91.com/listing/2023-ford-focus-wagon-ecoboost-182-st-line-vignale/",
       "image": "images/market/twgc91-2023-focus-wagon-vignale-mod.jpg",
-      "image_source_url": "https://www.twgc91.com/wp-content/uploads/2026/11/IMG_2661-e1795866746186.jpg",
-      "delisted_at": "2026-12-23"
+      "image_source_url": "https://www.twgc91.com/wp-content/uploads/2026/11/IMG_2661-e1795866746186.jpg"
     },
     {
       "id": "twgc91-2023-focus-wagon-vignale-blue",
@@ -414,11 +435,10 @@
       "mods": "無標註改裝；B&O 音響 / HUD / 電動尾門 / 主動轉向頭燈 / Level 2",
       "has_mods": false,
       "has_warranty": false,
-      "status": "已下架",
+      "status": "在庫",
       "url": "https://www.twgc91.com/listing/2023-ford-focus-st-line-wagon-vignale/",
       "image": "images/market/twgc91-2023-focus-wagon-vignale-blue.jpg",
-      "image_source_url": "https://www.twgc91.com/wp-content/uploads/2026/12/LINE_ALBUM_2023Focus-ST-Line-Wagon-%E8%B7%918.7%E8%90%AC-1.jpg",
-      "delisted_at": "2026-12-23"
+      "image_source_url": "https://www.twgc91.com/wp-content/uploads/2026/12/LINE_ALBUM_2023Focus-ST-Line-Wagon-%E8%B7%918.7%E8%90%AC-1.jpg"
     },
     {
       "id": "twgc91-2024-octavia-combi-rs",
@@ -507,34 +527,10 @@
       "mods": "原廠選配 Racing Package（M 跑車化電子懸吊、791M 輪圈、紅色 M 煞車套件、黑化外觀／窗框／車頂架、燻黑頭燈、M 雙前跑車椅、M 縫線安全帶、Sprint 衝刺功能）",
       "has_mods": true,
       "has_warranty": false,
-      "status": "已下架",
+      "status": "在庫",
       "url": "https://www.twgc91.com/listing/2024-bmw-g21-330i-touring-m-sport/",
       "image": "images/market/twgc91-2024-bmw-g21-330i.jpg",
-      "image_source_url": "https://www.twgc91.com/wp-content/uploads/2026/11/LINE_ALBUM_2024%E5%BA%95%E8%89%B2%E9%BB%91330T%E8%B7%912.9%E8%90%AC%E5%8E%9F%E9%88%91%E4%BB%B6%E9%81%B8Rp%E9%96%8B238_261118_1.jpg",
-      "delisted_at": "2026-12-23"
-    },
-    {
-      "id": "2000car-2019-bmw-g21-330i",
-      "recorded_at": "2026-12-21",
-      "dealer": "兩千好車",
-      "candidate_model": "BMW 3 Series Touring",
-      "candidate_id": "bmw-320i-touring-m-racing",
-      "trim": "2019 BMW G21 330i M Sport Touring（歐規外匯・更高階）",
-      "year": 2019,
-      "price_wan": 136.8,
-      "price_note": "",
-      "msrp_wan": 285.0,
-      "mileage_km": 70000,
-      "color": "水泥灰",
-      "color_hex": "#8c9298",
-      "condition": "歐規外匯、保證無重大事故／無泡水／無改裝／里程保證",
-      "mods": "無改裝；升級 360 度環景系統、M Sport 套件、電動尾門、CarPlay",
-      "has_mods": true,
-      "has_warranty": false,
-      "status": "在庫",
-      "url": "https://www.2000car.tw/car/2019%e5%b9%b4-bmw-330i-touring-2-0/",
-      "image": "images/market/2000car-2019-bmw-g21-330i.webp",
-      "image_source_url": "https://www.2000car.tw/wp-content/uploads/%E5%B0%81%E9%9D%A2-1-768x432.webp"
+      "image_source_url": "https://www.twgc91.com/wp-content/uploads/2026/11/LINE_ALBUM_2024%E5%BA%95%E8%89%B2%E9%BB%91330T%E8%B7%912.9%E8%90%AC%E5%8E%9F%E9%88%91%E4%BB%B6%E9%81%B8Rp%E9%96%8B238_261118_1.jpg"
     }
   ]
 }

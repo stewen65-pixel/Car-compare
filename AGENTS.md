@@ -72,5 +72,5 @@
      - 更新 `site/data/market.json` 與 `site/data/market.js`（並將新車 `id` 加入 `meta.tracked_candidate_ids`）、同步更新 `site/index.html` / `site/add.html` 的在庫筆數與快取版本號，推送部署 GitHub Pages。
      - 將找到的車輛補登至 Google Sheet `車輛候選清單` 的 `二手行情追蹤` 分頁（含車齡／殘值率／年均折舊公式），並在 `車齡折舊統計` 分頁新增該車款列。
   3. **寄信通知**：若該新車款在 4 家車行有找到現車，依使用者明確授權寄信至 `stewen65@gmail.com`；若 0 台則不寄信。
-  4. **自動納入每日定時巡檢**：每日 **10:00 / 17:00**（`Asia/Taipei`）排程會自動讀取最新版 `site/data/cars.json` 持續追蹤新上架、降價（紅字標示並寄信）與已售出／消失（保留最後狀態，於 `market.json` 標記 `status: "已下架"` 與 `delisted_at`，網頁自動疊上大紅 X 與「已下架」印章）。
-     - **防誤報與同步鐵則**：判定「降價」前必須以程式直接抓取該車原頁面最新 HTML 精準核對開價（不得憑記憶或猜測）；任何新車／降價／下架更新都必須**先更新 `site/data/market.json` 與 `site/data/market.js`、`git push origin main` 並確認 GitHub Pages 部署成功後，才寄出通知信**（寄信指令的 `--subject` 請用單引號避免 shell 展開 `NT$`）。
+  4. **自動納入每日定時巡檢（GitHub Actions 零對話雲端排程）**：已整合至 `.github/workflows/market-scan.yml`（執行 `scripts/market_scan.py`），每日台灣時間 **10:00 / 17:00**（UTC `0 2,9 * * *`）自動於 GitHub Actions 雲端執行，**完全不會在 Antigravity 開啟新對話**；自動讀取最新版 `site/data/cars.json`、精準比對 4 家車行 API／HTML、自動移除已售出／下架的過期車輛與其圖片，有異動才 commit 並部署 GitHub Pages（選配透過 `MARKET_WEBHOOK_URL` 呼叫 `scripts/apps_script_market_sync.gs` 同步 Google Sheet 與寄送 Gmail 通知）。
+     - **防誤報與同步鐵則**：判定「降價」或「下架」前必須由程式直接抓取該車原頁面最新 HTML 雙重核對開價與在庫狀態（不得憑記憶或猜測）；任何異動都必須先推送部署 GitHub Pages 成功後才通知。
