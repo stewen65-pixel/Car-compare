@@ -1,26 +1,26 @@
 {
   "meta": {
-    "updated_at": "2026-12-28 17:02",
+    "updated_at": "2026-12-29 16:55",
     "dealerships": [
       {
         "name": "小施汽車",
         "url": "https://sscars.com.tw/search/?current-page=1&sort-by=newest",
-        "scanned": 111
+        "scanned": 107
       },
       {
         "name": "阿慈車庫",
         "url": "https://www.twgc91.com/search/?current-page=1&sort-by=newest",
-        "scanned": 227
+        "scanned": 216
       },
       {
         "name": "杰運汽車",
         "url": "https://www.jwincar.com.tw/p1_buy.php",
-        "scanned": 433
+        "scanned": 446
       },
       {
         "name": "兩千好車",
         "url": "https://www.2000car.tw/usedcar/",
-        "scanned": 36
+        "scanned": 31
       },
       {
         "name": "福川車業",
@@ -30,7 +30,7 @@
       {
         "name": "鑫總汽車",
         "url": "https://piopro.com.tw/car-list",
-        "scanned": 110
+        "scanned": 112
       }
     ],
     "sheet_url": "https://docs.google.com/spreadsheets/d/1LWw7CCIp7U3L7szH9B_1hR6nxiJtMkG21ENfKABwi0o/edit",
@@ -213,10 +213,11 @@
       "mods": "正 BBS 輪框、全車犀牛皮、克里隔熱紙；HK 環繞音響 / HUD 抬頭顯示 / ACC 全速域",
       "has_mods": true,
       "has_warranty": true,
-      "status": "在庫",
+      "status": "已下架",
       "url": "https://www.twgc91.com/listing/2026-vw-golf-gti-edition-50/",
       "image": "images/market/twgc91-2026-golf-gti-edition-50.jpg",
-      "image_source_url": "https://www.twgc91.com/wp-content/uploads/2026/12/196600_0.jpg"
+      "image_source_url": "https://www.twgc91.com/wp-content/uploads/2026/12/196600_0.jpg",
+      "delisted_at": "2026-12-29"
     },
     {
       "id": "twgc91-2026-golf-gti",
