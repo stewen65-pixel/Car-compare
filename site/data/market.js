@@ -1,7 +1,7 @@
 // Auto-generated market listings data
 window.MARKET_DATA = {
   "meta": {
-    "updated_at": "2026-12-31 16:45",
+    "updated_at": "2026-12-31 17:01",
     "dealerships": [
       {
         "name": "小施汽車",
@@ -26,7 +26,7 @@ window.MARKET_DATA = {
       {
         "name": "福川車業",
         "url": "https://fulltrust.com.tw/for-sale-vehicles?sold=exclude",
-        "scanned": 17
+        "scanned": 21
       },
       {
         "name": "鑫總汽車",
@@ -58,6 +58,29 @@ window.MARKET_DATA = {
     ]
   },
   "listings": [
+    {
+      "id": "fulltrust-volkswagen-vw-golf-gti-mk8-imk832",
+      "recorded_at": "2026-12-31",
+      "dealer": "福川車業",
+      "candidate_model": "Golf GTI / R",
+      "candidate_id": "volkswagen-golf-gti",
+      "trim": "Volkswagen福斯 新北市五股區 VW Golf GTI MK8 皮椅 通風椅",
+      "year": 2022,
+      "price_wan": 105.8,
+      "price_note": "",
+      "msrp_wan": 159.8,
+      "mileage_km": 37000,
+      "color": "未標示",
+      "color_hex": "#6b7280",
+      "condition": "福川車業在庫實車（自動巡檢收錄）",
+      "mods": "詳見車行原頁面",
+      "has_mods": false,
+      "has_warranty": false,
+      "status": "在庫",
+      "url": "https://fulltrust.com.tw/for-sale-vehicles/vw-golf-gti-mk8-3-2",
+      "image": "images/market/fulltrust-volkswagen-vw-golf-gti-mk8-imk832.jpg",
+      "image_source_url": "https://fulltrust.com.tw/wp-content/uploads/2026/12/1-4ae3e916.jpg"
+    },
     {
       "id": "fulltrust-2024-golf-gti-mk8",
       "recorded_at": "2026-12-28",
