@@ -1,5 +1,35 @@
 (() => {
   const DATA = window.MARKET_DATA || { meta: {}, listings: [] };
+
+  function getTodayTaipeiStr() {
+    try {
+      return new Intl.DateTimeFormat("en-CA", {
+        timeZone: "Asia/Taipei",
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit",
+      }).format(new Date());
+    } catch {
+      const now = new Date(Date.now() + 8 * 3600 * 1000);
+      return now.toISOString().slice(0, 10);
+    }
+  }
+
+  function parseYmdUtcMs(ymd) {
+    const m = String(ymd || "").match(/^(\d{4})-(\d{2})-(\d{2})/);
+    if (!m) return null;
+    return Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+  }
+
+  function diffDays(fromYmd, toYmd) {
+    const a = parseYmdUtcMs(fromYmd);
+    const b = parseYmdUtcMs(toYmd);
+    if (a == null || b == null) return null;
+    return Math.max(0, Math.round((b - a) / 86400000));
+  }
+
+  let todayTaipei = getTodayTaipeiStr();
+
   const listings = (DATA.listings || []).map((item, idx) => {
     const recYear = parseInt((item.recorded_at || "2026").slice(0, 4), 10) || 2026;
     const age = Math.max(0, recYear - Number(item.year || recYear));
@@ -23,14 +53,23 @@
         ? Number(item.original_price_wan)
         : item.previous_price_wan != null
           ? Number(item.previous_price_wan)
-          : null;
+          : item.prev_price_wan != null
+            ? Number(item.prev_price_wan)
+            : null;
     const isPriceDrop = Boolean(
-      item.price_dropped || (origPrice != null && Number(item.price_wan) < origPrice)
+      item.price_dropped ||
+      item.price_drop ||
+      (origPrice != null && Number(item.price_wan) < origPrice)
     );
     const dropWan =
-      origPrice != null && Number(item.price_wan) < origPrice
-        ? Number((origPrice - Number(item.price_wan)).toFixed(2))
-        : null;
+      item.price_drop_wan != null
+        ? Number(item.price_drop_wan)
+        : origPrice != null && Number(item.price_wan) < origPrice
+          ? Number((origPrice - Number(item.price_wan)).toFixed(2))
+          : null;
+    const daysListed = isDelisted
+      ? (item.delisted_at ? diffDays(item.recorded_at, item.delisted_at) : null)
+      : diffDays(item.recorded_at, todayTaipei);
     return {
       ...item,
       _idx: idx,
@@ -43,8 +82,21 @@
       origPrice,
       isPriceDrop,
       dropWan,
+      daysListed,
     };
   });
+
+  function refreshDaysListed() {
+    const nextToday = getTodayTaipeiStr();
+    if (nextToday === todayTaipei) return false;
+    todayTaipei = nextToday;
+    listings.forEach((c) => {
+      if (!c.isDelisted) {
+        c.daysListed = diffDays(c.recorded_at, todayTaipei);
+      }
+    });
+    return true;
+  }
 
   const state = {
     view: "cards",
@@ -110,7 +162,7 @@
     const zeroModels = meta.zero_inventory_models || [];
     if (zeroModels.length) {
       $("#market-zero-box").innerHTML = `
-        <div class="market-zero-title">目前 4 家車行皆「0 輛在庫」的候選車款（排程持續盯盤中）：</div>
+        <div class="market-zero-title">目前 ${(meta.dealerships || []).length} 家車行皆「0 輛在庫」的候選車款（排程持續盯盤中）：</div>
         <div class="market-zero-tags">
           ${zeroModels.map((m) => `<span class="zero-tag">${esc(m)}</span>`).join("")}
         </div>
@@ -164,6 +216,8 @@
     });
 
     if (state.sort === "default") arr.sort((a, b) => String(b.recorded_at || "").localeCompare(String(a.recorded_at || "")) || b._idx - a._idx);
+    else if (state.sort === "days-asc") arr.sort((a, b) => (a.daysListed ?? 99999) - (b.daysListed ?? 99999) || b._idx - a._idx);
+    else if (state.sort === "days-desc") arr.sort((a, b) => (b.daysListed ?? -1) - (a.daysListed ?? -1) || b._idx - a._idx);
     else if (state.sort === "price-asc") arr.sort((a, b) => a.price_wan - b.price_wan);
     else if (state.sort === "price-desc") arr.sort((a, b) => b.price_wan - a.price_wan);
     else if (state.sort === "year-desc") arr.sort((a, b) => b.year - a.year || a.price_wan - b.price_wan);
@@ -181,6 +235,23 @@
     if (dealer === "福川車業") return "dealer-badge-fulltrust";
     if (dealer === "鑫總汽車") return "dealer-badge-piopro";
     return "dealer-badge-ss";
+  }
+
+  function renderDaysBadge(c) {
+    if (c.daysListed == null) return "";
+    if (c.isDelisted) {
+      const tip = c.delisted_at
+        ? `收錄：${c.recorded_at} → 下架：${c.delisted_at}（下架後天數固定不變）`
+        : `收錄：${c.recorded_at}（下架後天數固定不變）`;
+      return `<span class="days-badge is-delisted mono" title="${esc(tip)}">⏱ 曾上架 ${c.daysListed} 天</span>`;
+    }
+    const cls =
+      c.daysListed === 0 ? "is-today" :
+      c.daysListed <= 6 ? "is-fresh" :
+      c.daysListed >= 30 ? "is-aged" : "";
+    const label = c.daysListed === 0 ? "🆕 今日上架" : `⏱ 已上架 ${c.daysListed} 天`;
+    const tip = `收錄日期：${c.recorded_at}（依台灣時間每日自動更新）`;
+    return `<span class="days-badge ${cls} mono" title="${esc(tip)}">${label}</span>`;
   }
 
   function delistedOverlayHtml(compact = false) {
@@ -244,6 +315,7 @@
                     <span class="color-dot ${isLightColor ? "is-light" : ""}" style="background:${esc(c.color_hex || "#999")};"></span>
                     ${esc(c.color)}
                   </span>
+                  ${renderDaysBadge(c)}
                   ${c.isDelisted ? `<span class="flag-delisted">已下架${c.delisted_at ? ` · ${esc(c.delisted_at)}` : ""}</span>` : ""}
                 </div>
                 <div class="market-flags">
@@ -309,6 +381,7 @@
         <tr class="${c.isDelisted ? "is-delisted-row" : ""}">
           <td>
             <span class="dealer-badge ${dealerBadgeClass(c.dealer)}">${esc(c.dealer)}</span>
+            ${c.daysListed != null ? `<div style="margin-top:4px;">${renderDaysBadge(c)}</div>` : ""}
             ${c.isDelisted ? `<div style="margin-top:4px;"><span class="flag-delisted">已下架</span></div>` : ""}
           </td>
           <td>
@@ -494,9 +567,23 @@
     });
   }
 
+  function scheduleDailyRefresh() {
+    setInterval(() => {
+      if (refreshDaysListed()) {
+        render();
+      }
+    }, 60 * 1000);
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible" && refreshDaysListed()) {
+        render();
+      }
+    });
+  }
+
   renderHeaderAndKpis();
   renderPills();
   renderAnalytics();
   render();
   bindEvents();
+  scheduleDailyRefresh();
 })();

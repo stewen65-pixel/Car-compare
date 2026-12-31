@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261231-1701" />
+  <link rel="stylesheet" href="styles.css?v=20261231-1905" />
 </head>
 <body>
   <header class="site-header">
@@ -71,6 +71,8 @@
         </div>
         <select id="market-sort" class="sort-select" aria-label="排序方式">
           <option value="default" selected>排序：最新入庫優先（依入庫時間）</option>
+          <option value="days-asc">上架天數：新 → 舊（剛上架優先）</option>
+          <option value="days-desc">上架天數：久 → 新（上架最久優先）</option>
           <option value="price-asc">車價：低 → 高</option>
           <option value="price-desc">車價：高 → 低</option>
           <option value="year-desc">年份：新 → 舊</option>
@@ -150,7 +152,7 @@
     <section class="market-zero-box" id="market-zero-box"></section>
   </main>
 
-  <script src="data/market.js?v=20261231-1701"></script>
-  <script src="market.js?v=20261231-1701"></script>
+  <script src="data/market.js?v=20261231-1905"></script>
+  <script src="market.js?v=20261231-1905"></script>
 </body>
 </html>
