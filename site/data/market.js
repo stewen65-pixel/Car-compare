@@ -1,27 +1,27 @@
 // Auto-generated market listings data
 window.MARKET_DATA = {
   "meta": {
-    "updated_at": "2026-12-29 16:55",
+    "updated_at": "2026-12-31 16:45",
     "dealerships": [
       {
         "name": "小施汽車",
         "url": "https://sscars.com.tw/search/?current-page=1&sort-by=newest",
-        "scanned": 107
+        "scanned": 109
       },
       {
         "name": "阿慈車庫",
         "url": "https://www.twgc91.com/search/?current-page=1&sort-by=newest",
-        "scanned": 216
+        "scanned": 198
       },
       {
         "name": "杰運汽車",
         "url": "https://www.jwincar.com.tw/p1_buy.php",
-        "scanned": 446
+        "scanned": 449
       },
       {
         "name": "兩千好車",
         "url": "https://www.2000car.tw/usedcar/",
-        "scanned": 31
+        "scanned": 29
       },
       {
         "name": "福川車業",
@@ -31,7 +31,7 @@ window.MARKET_DATA = {
       {
         "name": "鑫總汽車",
         "url": "https://piopro.com.tw/car-list",
-        "scanned": 112
+        "scanned": 107
       }
     ],
     "sheet_url": "https://docs.google.com/spreadsheets/d/1LWw7CCIp7U3L7szH9B_1hR6nxiJtMkG21ENfKABwi0o/edit",
@@ -135,7 +135,7 @@ window.MARKET_DATA = {
       "candidate_id": "audi-a4-avant-40-tfsi-s-line",
       "trim": "2021年式 Audi A4 Avant 40 TFSI S line（2020出廠）",
       "year": 2020,
-      "price_wan": 81.99,
+      "price_wan": 80.99,
       "price_note": "",
       "msrp_wan": 230.0,
       "mileage_km": 108381,
@@ -148,7 +148,11 @@ window.MARKET_DATA = {
       "status": "在庫",
       "url": "https://www.jwincar.com.tw/p1_buy_detail.php?detail_PKey=47617",
       "image": "images/market/jwincar-audi-a4-avant-2021-40-tfsi-s-line-acc-y47617.jpg",
-      "image_source_url": "https://photo.8891.com.tw/2026/07/30/17853955691031983162.jpg"
+      "image_source_url": "https://photo.8891.com.tw/2026/07/30/17853955691031983162.jpg",
+      "prev_price_wan": 81.99,
+      "price_drop": true,
+      "price_drop_wan": 1.0,
+      "price_dropped_at": "2026-12-31"
     },
     {
       "id": "jwincar-2023-bmw-330i-touring-m-sport-rp-idrive-y49009",
@@ -301,7 +305,7 @@ window.MARKET_DATA = {
       "candidate_id": "volkswagen-golf-gti",
       "trim": "2023年式 VW Golf GTI 經典駕馭版（22.07出廠）",
       "year": 2022,
-      "price_wan": 81.99,
+      "price_wan": 80.99,
       "price_note": "網路促銷價（店面價 84.99 萬）",
       "msrp_wan": 159.8,
       "mileage_km": 59263,
@@ -314,7 +318,11 @@ window.MARKET_DATA = {
       "status": "在庫",
       "url": "https://www.jwincar.com.tw/p1_buy_detail.php?detail_PKey=47890",
       "image": "images/market/jwincar-47890-golf-gti.jpg",
-      "image_source_url": "https://www.jwincar.com.tw/Upload/publish/20260720/publish_202607201248024.jpg"
+      "image_source_url": "https://www.jwincar.com.tw/Upload/publish/20260720/publish_202607201248024.jpg",
+      "prev_price_wan": 81.99,
+      "price_drop": true,
+      "price_drop_wan": 1.0,
+      "price_dropped_at": "2026-12-31"
     },
     {
       "id": "twgc91-2016-golf-gti-clubsport",
@@ -347,7 +355,7 @@ window.MARKET_DATA = {
       "candidate_id": "volkswagen-golf-gti",
       "trim": "2011 Volkswagen Golf GTI (Mk6)",
       "year": 2011,
-      "price_wan": 22.99,
+      "price_wan": 21.99,
       "price_note": "網路促銷價（店面價 25.99 萬）",
       "msrp_wan": 143.8,
       "mileage_km": 76877,
@@ -360,7 +368,11 @@ window.MARKET_DATA = {
       "status": "在庫",
       "url": "https://www.jwincar.com.tw/p1_buy_detail.php?detail_PKey=47915",
       "image": "images/market/jwincar-47915-golf-gti-2011.jpg",
-      "image_source_url": "https://photo.8891.com.tw/2026/12/04/17963802441442937183.jpg"
+      "image_source_url": "https://photo.8891.com.tw/2026/12/04/17963802441442937183.jpg",
+      "prev_price_wan": 22.99,
+      "price_drop": true,
+      "price_drop_wan": 1.0,
+      "price_dropped_at": "2026-12-31"
     },
     {
       "id": "twgc91-2024-golf-8r",
@@ -462,7 +474,7 @@ window.MARKET_DATA = {
       "candidate_id": "focus-wagon-stline",
       "trim": "2023 Ford Focus Wagon EcoBoost 182 ST-Line Vignale（23.06出廠）",
       "year": 2023,
-      "price_wan": 78.99,
+      "price_wan": 77.99,
       "price_note": "網路促銷價（店面價 81.99 萬）",
       "msrp_wan": 105.9,
       "mileage_km": 24040,
@@ -475,7 +487,11 @@ window.MARKET_DATA = {
       "status": "在庫",
       "url": "https://www.jwincar.com.tw/p1_buy_detail.php?detail_PKey=48950",
       "image": "images/market/jwincar-48950-focus-wagon-vignale.jpg",
-      "image_source_url": "https://photo.8891.com.tw/2026/12/11/17969786720470176686.jpg"
+      "image_source_url": "https://photo.8891.com.tw/2026/12/11/17969786720470176686.jpg",
+      "prev_price_wan": 78.99,
+      "price_drop": true,
+      "price_drop_wan": 1.0,
+      "price_dropped_at": "2026-12-31"
     },
     {
       "id": "twgc91-2023-focus-wagon-vignale-mod",
